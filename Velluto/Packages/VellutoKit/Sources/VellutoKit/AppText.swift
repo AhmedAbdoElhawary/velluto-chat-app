@@ -50,6 +50,7 @@ public extension Text {
 }
 public extension AppText {
     static func largeTitle(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .largeTitle, tone: tone) }
+    static func boldDisplay(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .boldDisplay, tone: tone) }
     static func display(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .display, tone: tone) }
     static func storyCaption(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .storyCaption, tone: tone) }
     static func headerName(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .headerName, tone: tone) }
@@ -67,7 +68,7 @@ public extension AppText {
 
 
 public enum TextRole: CaseIterable {
-    case largeTitle, display, storyCaption, headerName,subName, wordmark
+    case largeTitle, boldDisplay, display, storyCaption, headerName,subName, wordmark
     case headline, message, subhead, footnote, caption, button
     case timestamp, timer, code
 
@@ -75,6 +76,7 @@ public enum TextRole: CaseIterable {
         switch self {
         case .largeTitle:
             Font.system(.largeTitle, design: .serif, weight: .medium)
+        case .boldDisplay: Font.system(.title, design: .serif, weight: .semibold)
         case .display: Font.system(.title, design: .serif)
         case .storyCaption: Font.system(.title2, design: .serif)
         case .headerName: Font.system(.headline, design: .serif)
