@@ -9,40 +9,46 @@ import SwiftUI
 import VellutoKit
 
 struct ChatList: View {
-
+    @State private var text: String = ""
+    @State private var hideBar: Bool = false
+    let glowSize: CGSize = CGSize(width: 420, height: 260)
     var body: some View {
-        List{
+        VStack {
             HStack {
-                AppText.subName("AR")
-                    .fontWeight(.thin)
-                    .frame(width: 34, height: 34)
-                    .background(.vRaised, in: .circle)
+                AppText.boldDisplay("Velluto")
 
                 Spacer()
 
                 Image(systemName: "square.and.pencil")
                     .fontWeight(.medium)
+                    .font(.system(size: 18))
+                    .padding(.horizontal, 8)
+
+                AppText.subName("AR")
+                    .fontWeight(.thin)
+                    .frame(width: 34, height: 34)
+                    .background(.vRaised, in: .circle)
+
             }
             .padding(.all, VSpace.m)
-            .listRowInsets(EdgeInsets())
-            .listRowSeparator(.hidden)
 
             SearchField()
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets())
 
-
-            ForEach(1...1000, id: \.self) { chat in
+            List(1...1000, id: \.self) { chat in
                 ChatRow()
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
             }
-       
-        }
-        
-        .listStyle(.plain)
+            .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .scrollDismissesKeyboard(.immediately)
+        }
+        .background(alignment: .topLeading) {
+            VAmbientGlow(size: glowSize)
+                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
+                .ignoresSafeArea(edges: .top)
+        }
+
     }
 }
 
