@@ -4,26 +4,32 @@ public struct AppText: View {
     let text: Text
     let role: TextRole
     let tone: TextTone
+    let lineLimit: Int?
 
     public init(
         _ text: LocalizedStringResource,
         role: TextRole = .message,
-        tone: TextTone? = nil
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
     ) {
         self.text = Text(text)
         self.role = role
         self.tone = tone ?? role.tone
+        self.lineLimit = lineLimit
     }
 
     /// for runtime values like code digits and timers, they have no key to translate
     public init(
         verbatim text: String,
         role: TextRole = .message,
-        tone: TextTone? = nil
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
     ) {
         self.text = Text(verbatim: text)
         self.role = role
         self.tone = tone ?? role.tone
+        self.lineLimit = lineLimit
+
     }
 
     public var body: some View {
@@ -31,6 +37,7 @@ public struct AppText: View {
             .font(role.font)
             .tracking(role.tracking)
             .foregroundStyle(tone.color)
+            .lineLimit(lineLimit)
     }
 }
 public extension Text {
@@ -44,12 +51,13 @@ public extension Text {
 public extension AppText {
     static func largeTitle(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .largeTitle, tone: tone) }
     static func display(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .display, tone: tone) }
-    static func headerName(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .headerName, tone: tone) }
     static func storyCaption(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .storyCaption, tone: tone) }
+    static func headerName(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .headerName, tone: tone) }
+    static func subName(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .subName, tone: tone) }
     static func wordmark(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .wordmark, tone: tone) }
     static func headline(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .headline, tone: tone) }
     static func message(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .message, tone: tone) }
-    static func subhead(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .subhead, tone: tone) }
+    static func subhead(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .subhead, tone: tone,lineLimit: 1) }
     static func footnote(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .footnote, tone: tone) }
     static func caption(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .caption, tone: tone) }
     static func button(_ text: LocalizedStringResource, tone: TextTone? = nil) -> AppText { AppText(text, role: .button, tone: tone) }
@@ -59,7 +67,7 @@ public extension AppText {
 
 
 public enum TextRole: CaseIterable {
-    case largeTitle, display, headerName, storyCaption, wordmark
+    case largeTitle, display, storyCaption, headerName,subName, wordmark
     case headline, message, subhead, footnote, caption, button
     case timestamp, timer, code
 
@@ -68,8 +76,9 @@ public enum TextRole: CaseIterable {
         case .largeTitle:
             Font.system(.largeTitle, design: .serif, weight: .medium)
         case .display: Font.system(.title, design: .serif)
+        case .storyCaption: Font.system(.title2, design: .serif)
         case .headerName: Font.system(.headline, design: .serif)
-        case .storyCaption: Font.system(.title2, design: .serif).italic()
+        case .subName: Font.system(size: 12, design: .serif)
         case .wordmark: Font.system(.footnote, design: .serif)
 
         case .headline: Font.system(.headline)
@@ -77,7 +86,7 @@ public enum TextRole: CaseIterable {
         case .subhead: Font.system(.subheadline)
         case .footnote: Font.system(.footnote)
         case .caption: Font.system(.caption2)
-        case .button: Font.system(.headline)
+        case .button: Font.system(size: 13,weight: .semibold)
 
         case .timestamp: Font.system(.caption, design: .monospaced)
         case .timer: Font.system(.body, design: .monospaced)
@@ -123,7 +132,7 @@ public enum TextTone {
 #Preview("Obsidian") {
     VStack(alignment: .leading) {
         ForEach(TextRole.allCases, id: \.self) { role in
-            AppText("Conversations, kept close.", role: role)
+            AppText("Conversations, Main.", role: role)
         }
     }
     .padding()
@@ -134,7 +143,7 @@ public enum TextTone {
 #Preview("Pearl") {
     VStack(alignment: .leading) {
         ForEach(TextRole.allCases, id: \.self) { role in
-            AppText("Conversations, kept close.", role: role)
+            AppText("Conversations, Main.", role: role)
         }
     }
     .padding()
