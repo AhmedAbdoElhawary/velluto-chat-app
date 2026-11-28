@@ -9,11 +9,107 @@ import SwiftUI
 import VellutoKit
 
 struct ChatList: View {
+
     var body: some View {
-        Color.vBackground.ignoresSafeArea()
+        HStack {
+            AppText.subName("AR")
+                .fontWeight(.thin)
+                .frame(width: 34, height: 34)
+                .background(.vRaised, in: .circle)
+
+            Spacer()
+
+            Image(systemName: "square.and.pencil")
+                .fontWeight(.medium)
+        }
+        .padding(.all, VSpace.m)
+
+        SearchField()
+
+        List(1...1000, id: \.self) { chat in
+            ChatRow()
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets())
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 }
 
+private struct SearchField: View {
+    @State private var text: String = ""
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 16))
+                .foregroundStyle(.vTextSecondary)
+                .padding(.horizontal, VSpace.s)
+            TextField(text: $text, prompt: Text("Search")) {
+            }
+            .tint(.vAccent)
+            Image(systemName: "xmark")
+                .font(.system(size: 16))
+                .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
+                .padding(.horizontal, VSpace.s)
+                .onTapGesture {
+                    text = ""
+                }
+        }
+        .frame(height: VSize.xl2)
+        .background(
+            .vSurface,
+            in: .rect(cornerRadius: VRadius.field, style: .continuous)
+        )
+        .padding(.horizontal, VSpace.m)
+
+    }
+}
+
+private struct ChatRow: View {
+
+    let hPadding: Double = VSpace.m
+    let circle: Double = 56
+
+    var body: some View {
+        HStack(spacing: 16) {
+            AppText.storyCaption("EM")
+                .fontWeight(.thin)
+                .frame(width: circle, height: circle)
+                .background(.vRaised, in: .circle)
+
+            VStack(alignment: .leading, spacing: 3) {
+                HStack {
+                    AppText.headline("Elena Marchetti")
+                    Spacer()
+                    AppText.button("18:24", tone: .primary)
+                        .fontWeight(.regular)
+                }
+
+                HStack {
+                    AppText.subhead(
+                        "I’ll book Volta for eight. Wear the grey coat. I’ll book Volta for eight. Wear the grey coat."
+                    )
+                    Spacer()
+                    AppText.button("2", tone: .onAccent)
+                        .padding(.horizontal, 6)
+                        .frame(minWidth: 20, minHeight: 20)
+                        .background(.vAccent, in: .capsule)
+                }
+            }
+
+        }
+        .padding(.horizontal, hPadding)
+        .padding(.vertical, hPadding)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(.vSurface)
+                .frame(height: 1)
+                .padding(.horizontal, hPadding)
+                .padding(.leading, circle + hPadding)
+        }
+    }
+}
 #Preview("Obsidian") {
     ChatList()
         .preferredColorScheme(.dark)
