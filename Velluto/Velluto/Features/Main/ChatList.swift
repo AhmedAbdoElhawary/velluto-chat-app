@@ -11,28 +11,38 @@ import VellutoKit
 struct ChatList: View {
 
     var body: some View {
-        HStack {
-            AppText.subName("AR")
-                .fontWeight(.thin)
-                .frame(width: 34, height: 34)
-                .background(.vRaised, in: .circle)
+        List{
+            HStack {
+                AppText.subName("AR")
+                    .fontWeight(.thin)
+                    .frame(width: 34, height: 34)
+                    .background(.vRaised, in: .circle)
 
-            Spacer()
+                Spacer()
 
-            Image(systemName: "square.and.pencil")
-                .fontWeight(.medium)
-        }
-        .padding(.all, VSpace.m)
+                Image(systemName: "square.and.pencil")
+                    .fontWeight(.medium)
+            }
+            .padding(.all, VSpace.m)
+            .listRowInsets(EdgeInsets())
+            .listRowSeparator(.hidden)
 
-        SearchField()
-
-        List(1...1000, id: \.self) { chat in
-            ChatRow()
+            SearchField()
                 .listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets())
+
+
+            ForEach(1...1000, id: \.self) { chat in
+                ChatRow()
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets())
+            }
+       
         }
+        
         .listStyle(.plain)
-        .scrollContentBackground(.hidden)
+            .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.immediately)
     }
 }
 
