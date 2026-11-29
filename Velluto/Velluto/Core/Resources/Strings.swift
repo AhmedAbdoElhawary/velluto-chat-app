@@ -52,5 +52,18 @@ struct Strings {
     static let phoneLabel = LocalizedStringResource("field.phoneLabel", defaultValue: "Phone label")
     static let velluto = LocalizedStringResource("appname", defaultValue: "Velluto")
     static let search = LocalizedStringResource("search", defaultValue: "Search")
+
+    static let settingsStarred = LocalizedStringResource("settings.starred", defaultValue: "Starred messages")
+    static let settingsNotifications = LocalizedStringResource("settings.notifications", defaultValue: "Notifications")
+    static let settingsAppearance = LocalizedStringResource("settings.appearance", defaultValue: "Appearance")
+    static let settingsBlocked = LocalizedStringResource("settings.blocked", defaultValue: "Blocked users")
+    static let settingsPrivacy = LocalizedStringResource("settings.privacy", defaultValue: "Privacy policy")
+    static let settingsTerms = LocalizedStringResource("settings.terms", defaultValue: "Terms of service")
+    static let settingsSupport = LocalizedStringResource("settings.support", defaultValue: "Contact support")
+    static let settingsInvite = LocalizedStringResource("settings.invite", defaultValue: "Invite a friend")
+    static let settingsSignOut = LocalizedStringResource("settings.signOut", defaultValue: "Sign out")
+    static let settingsDelete = LocalizedStringResource("settings.delete", defaultValue: "Delete account")
+    static let settingsDeleteTitle = LocalizedStringResource("settings.deleteTitle", defaultValue: "Delete your account?")
+    static let themeObsidian = LocalizedStringResource("theme.obsidian", defaultValue: "Obsidian")
     //
 }
