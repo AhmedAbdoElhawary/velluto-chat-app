@@ -106,7 +106,8 @@ private struct ProfileCard: View {
 
             Spacer()
         }
-        .padding(.all, VSpace.m)
+        .padding(.horizontal, VSpace.m)
+        .padding(.vertical, VSpace.s)
         .background(.vSurface, in: .rect(cornerRadius: VRadius.group, style: .continuous))
         .accessibilityElement(children: .combine)
     }
