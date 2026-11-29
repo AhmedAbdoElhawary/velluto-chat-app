@@ -12,9 +12,9 @@ struct HomePage: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
     let glowSize: CGSize = CGSize(width: 420, height: 260)
-    
+
     @Environment(AppRouter.self) private var router
-    
+
     var body: some View {
         VStack {
             HStack {
@@ -26,7 +26,7 @@ struct HomePage: View {
                     .fontWeight(.medium)
                     .font(.system(size: 18))
                     .padding(.horizontal, 8)
-                
+
                 AppText.subName("AR")
                     .fontWeight(.thin)
                     .frame(width: 34, height: 34)
@@ -70,8 +70,10 @@ private struct SearchField: View {
                 .font(.system(size: 16))
                 .foregroundStyle(.vTextSecondary)
                 .padding(.horizontal, VSpace.s)
+            
             TextField(Strings.search, text: $text)
-            .tint(.vAccent)
+                .tint(.vAccent)
+            
             Image(systemName: VImagePath.close)
                 .font(.system(size: 16))
                 .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
