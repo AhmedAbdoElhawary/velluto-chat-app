@@ -20,31 +20,72 @@ struct RootView: View {
             switch router.phase {
             case .splash:
                 SplashView {
-                    withAnimation(reduceMotion ? .easeInOut(duration: VMotion.launchReducedFade) : VMotion.launch) {
+                    withAnimation(
+                        reduceMotion
+                            ? .easeInOut(duration: VMotion.launchReducedFade)
+                            : VMotion.launch
+                    ) {
                         router.phase = .onBoadring
                     }
                 }
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: VMotion.launchScale)))
+                .transition(
+                    reduceMotion
+                        ? .opacity
+                        : .opacity.combined(
+                            with: .scale(scale: VMotion.launchScale)
+                        )
+                )
                 .zIndex(1)
-            
+
             case .onBoadring:
                 OnBoarding()
-                    .transition(reduceMotion ? .identity : .offset(y: VMotion.launchRise))
-            
+                    .transition(
+                        reduceMotion
+                            ? .identity : .offset(y: VMotion.launchRise)
+                    )
+
             case .auth:
                 NavigationStack(path: $router.authPath) {
                     PhoneSignInPage()
-                        .navigationDestination(for: AuthRoute.self) { _ in VerfiyCodePage() }
+                        .navigationDestination(for: AuthRoute.self) { _ in
+                            VerfiyCodePage()
+                        }
                 }
                 .tint(.vAccent)
-                .transition(reduceMotion ? .identity : .offset(y: VMotion.launchRise))
+                .transition(
+                    reduceMotion ? .identity : .offset(y: VMotion.launchRise)
+                )
 
             case .profileSetup:
                 ProfileSetupPage()
-                    .transition(reduceMotion ? .identity : .offset(y: VMotion.launchRise))
-            
+                    .transition(
+                        reduceMotion
+                            ? .identity : .offset(y: VMotion.launchRise)
+                    )
+
             case .main:
-                MainTabs()
+                NavigationStack(path: $router.homePath) {
+                    HomePage()
+                        .navigationDestination(for: HomeRoute.self) { route in
+
+                            switch route {
+                            case .chat:
+                                ChatPage()
+                            case .chatInfo:
+                                ChatInfoPage()
+                            case .settings:
+                                SettingsPage()
+                            case .themePage:
+                                ThemePage()
+                            case .blockedUsers:
+                                BlockedUsersPage()
+                            }
+                        }
+                }
+                .tint(.vAccent)
+                .transition(
+                    reduceMotion ? .identity : .offset(y: VMotion.launchRise)
+                )
             }
         }
         .environment(router)
