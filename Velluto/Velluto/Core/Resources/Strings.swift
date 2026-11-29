@@ -50,5 +50,7 @@ struct Strings {
     static let profileName = LocalizedStringResource("profile.name", defaultValue: "Your name")
     static let profileAbout = LocalizedStringResource("profile.about", defaultValue: "About (optional)")
     static let phoneLabel = LocalizedStringResource("field.phoneLabel", defaultValue: "Phone label")
+    static let velluto = LocalizedStringResource("appname", defaultValue: "Velluto")
+    static let search = LocalizedStringResource("search", defaultValue: "Search")
     //
 }
