@@ -15,12 +15,12 @@ struct ChatPage: View {
 }
 
 #Preview("Obsidian") {
-    ThemePage()
+    ChatPage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    ThemePage()
+    ChatPage()
         .preferredColorScheme(.light)
 }
 
