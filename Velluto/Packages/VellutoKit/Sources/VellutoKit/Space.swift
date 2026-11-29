@@ -17,6 +17,7 @@ public enum VRadius {
     public static let card: CGFloat = 16
     public static let button: CGFloat = 14
     public static let group: CGFloat = 14
+    public static let tile: CGFloat = 7
     public static let field: CGFloat = 12
     public static let segmented: CGFloat = 10
     public static let sheet: CGFloat = 28
@@ -30,9 +31,11 @@ public enum VSize {
     public static let m: CGFloat = 16
     public static let mx: CGFloat = 18
     public static let l: CGFloat = 24
+    public static let tile: CGFloat = 28
     public static let xl: CGFloat = 32
     public static let xl2: CGFloat = 38
     public static let xxl: CGFloat = 48
+    public static let avatar: CGFloat = 56
     public static let codeBox: CGFloat = 60
     public static let caretWidth: CGFloat = 2
     public static let caretHeight: CGFloat = 26
