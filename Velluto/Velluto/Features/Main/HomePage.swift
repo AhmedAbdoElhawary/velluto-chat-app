@@ -69,7 +69,7 @@ struct HomePage: View {
                     .font(.system(size: 18))
                     .padding(.horizontal, 8)
 
-                UserImage()
+                UserImage(size: .small)
                     .onTapGesture {
                         router.homePath.append(.settings)
                     }
@@ -91,9 +91,11 @@ struct HomePage: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
         }
+     
+        .buttonStyle(.plain)
         .background(alignment: .topLeading) {
-            VAmbientGlow(size: glowSize)
-                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
+            VAmbientGlow()
+                .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
 
