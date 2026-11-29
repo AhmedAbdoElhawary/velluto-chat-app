@@ -8,18 +8,18 @@
 import SwiftUI
 import VellutoKit
 
-struct ChatList: View {
+struct HomePage: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
     let glowSize: CGSize = CGSize(width: 420, height: 260)
     var body: some View {
         VStack {
             HStack {
-                AppText.boldDisplay("Velluto")
+                AppText.boldDisplay(Strings.velluto)
 
                 Spacer()
 
-                Image(systemName: "square.and.pencil")
+                Image(systemName: VImagePath.edit)
                     .fontWeight(.medium)
                     .font(.system(size: 18))
                     .padding(.horizontal, 8)
@@ -57,14 +57,14 @@ private struct SearchField: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Image(systemName: "magnifyingglass")
+            Image(systemName: VImagePath.search)
                 .font(.system(size: 16))
                 .foregroundStyle(.vTextSecondary)
                 .padding(.horizontal, VSpace.s)
-            TextField(text: $text, prompt: Text("Search")) {
+            TextField(text: $text, prompt: Text(Strings.search)) {
             }
             .tint(.vAccent)
-            Image(systemName: "xmark")
+            Image(systemName: VImagePath.close)
                 .font(.system(size: 16))
                 .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
                 .padding(.horizontal, VSpace.s)
@@ -127,11 +127,11 @@ private struct ChatRow: View {
     }
 }
 #Preview("Obsidian") {
-    ChatList()
+    HomePage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    ChatList()
+    HomePage()
         .preferredColorScheme(.light)
 }

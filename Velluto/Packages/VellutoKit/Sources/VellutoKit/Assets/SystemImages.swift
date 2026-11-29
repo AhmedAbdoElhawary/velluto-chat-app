@@ -13,5 +13,8 @@ public enum VImagePath {
     public static let rightArrow: String = "chevron.right"
     public static let person: String = "person"
     public static let camera: String = "camera"
+    public static let search: String = "magnifyingglass"
+    public static let close: String = "xmark"
+    public static let edit: String = "square.and.pencil"
 }
 
