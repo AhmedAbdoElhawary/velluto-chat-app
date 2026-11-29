@@ -8,9 +8,10 @@
 import SwiftUI
 import VellutoKit
 
-struct HomePage: View {
-    @State private var text: String = ""
-    @State private var hideBar: Bool = false
+struct MainSkiltone<Body: View>: View {
+    let content: Body
+    let title: Body
+    let trailingView: Body
     let glowSize: CGSize = CGSize(width: 420, height: 260)
 
     @Environment(AppRouter.self) private var router
@@ -31,6 +32,44 @@ struct HomePage: View {
                     .fontWeight(.thin)
                     .frame(width: 34, height: 34)
                     .background(.vRaised, in: .circle)
+                    .onTapGesture {
+                        router.homePath.append(.settings)
+                    }
+
+            }
+            .padding(.all, VSpace.m)
+            
+            content
+        }
+        .background(alignment: .topLeading) {
+            VAmbientGlow(size: glowSize)
+                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
+                .ignoresSafeArea(edges: .top)
+        }
+
+    }
+}
+
+struct HomePage: View {
+    @State private var text: String = ""
+    @State private var hideBar: Bool = false
+    let glowSize: CGSize = CGSize(width: 420, height: 260)
+
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        VStack {
+            HStack {
+                AppText.boldDisplay(Strings.velluto)
+
+                Spacer()
+
+                Image(systemName: VImagePath.edit)
+                    .fontWeight(.medium)
+                    .font(.system(size: 18))
+                    .padding(.horizontal, 8)
+
+                UserImage()
                     .onTapGesture {
                         router.homePath.append(.settings)
                     }
@@ -70,10 +109,10 @@ private struct SearchField: View {
                 .font(.system(size: 16))
                 .foregroundStyle(.vTextSecondary)
                 .padding(.horizontal, VSpace.s)
-            
+
             TextField(Strings.search, text: $text)
                 .tint(.vAccent)
-            
+
             Image(systemName: VImagePath.close)
                 .font(.system(size: 16))
                 .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
@@ -95,15 +134,12 @@ private struct SearchField: View {
 private struct ChatRow: View {
 
     let hPadding: Double = VSpace.m
-    let circle: Double = 56
+    let circle: Double = VSize.avatar
 
     var body: some View {
         HStack(spacing: 16) {
-            AppText.storyCaption("EM")
-                .fontWeight(.thin)
-                .frame(width: circle, height: circle)
-                .background(.vRaised, in: .circle)
-
+            UserImage()
+            
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     AppText.headline("Elena Marchetti")
