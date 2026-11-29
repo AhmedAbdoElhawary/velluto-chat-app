@@ -15,12 +15,12 @@ struct BlockedUsersPage: View {
 }
 
 #Preview("Obsidian") {
-    BlockedUsers()
+    BlockedUsersPage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    BlockedUsers()
+    BlockedUsersPage()
         .preferredColorScheme(.light)
 }
 
