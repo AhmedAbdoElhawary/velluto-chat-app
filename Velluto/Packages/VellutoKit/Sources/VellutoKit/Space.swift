@@ -8,6 +8,7 @@ public enum VSpace {
     public static let x24: CGFloat = 24
     public static let xl: CGFloat = 32
     public static let xxl: CGFloat = 48
+    public static let xxxl: CGFloat = 52
     public static let listDividerInset: CGFloat = 84
 }
 
@@ -35,7 +36,7 @@ public enum VSize {
     public static let xl: CGFloat = 32
     public static let xl2: CGFloat = 38
     public static let xxl: CGFloat = 48
-    public static let avatar: CGFloat = 56
+    public static let avatar: CGFloat = 52
     public static let codeBox: CGFloat = 60
     public static let caretWidth: CGFloat = 2
     public static let caretHeight: CGFloat = 26
