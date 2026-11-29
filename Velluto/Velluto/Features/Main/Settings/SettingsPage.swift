@@ -8,18 +8,18 @@
 import SwiftUI
 import VellutoKit
 
-struct SettingsList: View {
+struct SettingsPage: View {
     var body: some View {
         Color.vBackground.ignoresSafeArea()
     }
 }
 
 #Preview("Obsidian") {
-    SettingsList()
+    SettingsPage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    SettingsList()
+    SettingsPage()
         .preferredColorScheme(.light)
 }
