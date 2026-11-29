@@ -16,5 +16,15 @@ public enum VImagePath {
     public static let search: String = "magnifyingglass"
     public static let close: String = "xmark"
     public static let edit: String = "square.and.pencil"
+    public static let star: String = "star"
+    public static let bell: String = "bell"
+    public static let appearance: String = "circle.lefthalf.filled"
+    public static let blocked: String = "hand.raised"
+    public static let lock: String = "lock"
+    public static let document: String = "doc"
+    public static let support: String = "questionmark.circle"
+    public static let invite: String = "person.badge.plus"
+    public static let signOut: String = "person.crop.circle"
+    public static let delete: String = "trash"
 }
 
