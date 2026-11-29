@@ -12,6 +12,9 @@ struct HomePage: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
     let glowSize: CGSize = CGSize(width: 420, height: 260)
+    
+    @Environment(AppRouter.self) private var router
+    
     var body: some View {
         VStack {
             HStack {
@@ -23,11 +26,14 @@ struct HomePage: View {
                     .fontWeight(.medium)
                     .font(.system(size: 18))
                     .padding(.horizontal, 8)
-
+                
                 AppText.subName("AR")
                     .fontWeight(.thin)
                     .frame(width: 34, height: 34)
                     .background(.vRaised, in: .circle)
+                    .onTapGesture {
+                        router.homePath.append(.settings)
+                    }
 
             }
             .padding(.all, VSpace.m)
@@ -39,6 +45,9 @@ struct HomePage: View {
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                    .onTapGesture {
+                        router.homePath.append(.chat)
+                    }
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -61,8 +70,7 @@ private struct SearchField: View {
                 .font(.system(size: 16))
                 .foregroundStyle(.vTextSecondary)
                 .padding(.horizontal, VSpace.s)
-            TextField(text: $text, prompt: Text(Strings.search)) {
-            }
+            TextField(Strings.search, text: $text)
             .tint(.vAccent)
             Image(systemName: VImagePath.close)
                 .font(.system(size: 16))
@@ -129,9 +137,13 @@ private struct ChatRow: View {
 #Preview("Obsidian") {
     HomePage()
         .preferredColorScheme(.dark)
+        .environment(AppRouter())
+
 }
 
 #Preview("Pearl") {
     HomePage()
         .preferredColorScheme(.light)
+        .environment(AppRouter())
+
 }
