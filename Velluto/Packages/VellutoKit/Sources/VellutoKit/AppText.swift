@@ -87,8 +87,9 @@ extension AppText {
     ) -> AppText { AppText(text, role: .headline, tone: tone) }
     public static func message(
         _ text: LocalizedStringResource,
-        tone: TextTone? = nil
-    ) -> AppText { AppText(text, role: .message, tone: tone) }
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
+    ) -> AppText { AppText(text, role: .message, tone: tone, lineLimit: lineLimit) }
     public static func subhead(
         _ text: LocalizedStringResource,
         tone: TextTone? = nil
