@@ -37,6 +37,9 @@ public enum VSize {
     public static let xl2: CGFloat = 38
     public static let xxl: CGFloat = 48
     public static let avatar: CGFloat = 52
+    public static let lock: CGFloat = 92
+    public static let lockRing: CGFloat = 136
+    public static let profileAvatar: CGFloat = 120
     public static let codeBox: CGFloat = 60
     public static let caretWidth: CGFloat = 2
     public static let caretHeight: CGFloat = 26
