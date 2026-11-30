@@ -2,6 +2,7 @@ import SwiftUI
 
 /// on ShapeStyle so both `Color.vAccent` and `.foregroundStyle(.vAccent)` work
 public extension ShapeStyle where Self == Color {
+    static var vError: Color { Color(.vError) }
     static var vBackground: Color { Color(.vBackground) }
     static var vSurface: Color { Color(.vSurface) }
     static var vRaised: Color { Color(.vRaised) }

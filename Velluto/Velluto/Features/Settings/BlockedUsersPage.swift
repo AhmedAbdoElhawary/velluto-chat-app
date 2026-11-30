@@ -1,25 +1,26 @@
 //
-//  CallHistory.swift
+//  BlockedUsers.swift
 //  Velluto
 //
-//  Created by ahmed elhawary on 26/11/2026.
+//  Created by ahmed elhawary on 29/11/2026.
 //
 
 import SwiftUI
 import VellutoKit
 
-struct CallHistory: View {
+struct BlockedUsersPage: View {
     var body: some View {
         Color.vBackground.ignoresSafeArea()
     }
 }
 
 #Preview("Obsidian") {
-    CallHistory()
+    BlockedUsersPage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    CallHistory()
+    BlockedUsersPage()
         .preferredColorScheme(.light)
 }
+

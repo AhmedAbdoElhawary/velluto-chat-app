@@ -17,13 +17,16 @@ struct Strings {
     static let welcome1Bubble1 = LocalizedStringResource("welcome1.bubble1", defaultValue: "Dinner on Friday?")
     static let welcome1Bubble2 = LocalizedStringResource("welcome1.bubble2", defaultValue: "Only if it's Volta.")
 
-    static let welcome2Title = LocalizedStringResource("welcome2.title", defaultValue: "Moments that\nfade by morning.")
-    static let welcome2Subtitle = LocalizedStringResource("welcome2.subtitle", defaultValue: "Share a photo or a line of text with close friends. Stories disappear after 24 hours.")
+    static let welcome2Title = LocalizedStringResource("welcome2.title", defaultValue: "React in\na single tap.")
+    static let welcome2Subtitle = LocalizedStringResource("welcome2.subtitle", defaultValue: "Long-press any message to react, reply, forward or star it.")
+    static let welcome2Bubble = LocalizedStringResource("welcome2.bubble", defaultValue: "Dinner at Volta on Friday?")
 
     static let welcome3Title = LocalizedStringResource("welcome3.title", defaultValue: "Private,\nwithout effort.")
-    static let welcome3Subtitle = LocalizedStringResource("welcome3.subtitle", defaultValue: "Messages and calls are end-to-end encrypted. Only you and the people you talk to can read them.")
+    static let welcome3Subtitle = LocalizedStringResource("welcome3.subtitle", defaultValue: "Messages are end-to-end encrypted. Only you and the people you talk to can read them.")
 
     static let continueText = LocalizedStringResource("continue", defaultValue: "Continue")
+    static let getStarted = LocalizedStringResource("getStarted", defaultValue: "Get started")
+    static let done = LocalizedStringResource("done", defaultValue: "Done")
 
     static let workInProgress = LocalizedStringResource("placeholder.wip", defaultValue: "Work in progress")
 
@@ -32,23 +35,38 @@ struct Strings {
     static let tabCalls = LocalizedStringResource("tab.calls", defaultValue: "Calls")
     static let tabSettings = LocalizedStringResource("tab.settings", defaultValue: "Settings")
 
-    static let authTitle = LocalizedStringResource("auth.title", defaultValue: "Your number")
-    static let authSubtitle = LocalizedStringResource("auth.subtitle", defaultValue: "We'll text a six-digit code to confirm it's you.")
-
-    static let verifyTitle = LocalizedStringResource("verify.title", defaultValue: "Enter the code")
-    static func verifySubtitle(_ phoneNumber: String) -> LocalizedStringResource {
-        LocalizedStringResource("verify.subtitle", defaultValue: "Sent to \(phoneNumber).")
-    }
-    static let verifyEdit = LocalizedStringResource("verify.edit", defaultValue: "Edit")
-    static let verifyResend = LocalizedStringResource("verify.resend", defaultValue: "Resend code in")
-    static let verifyResendNow = LocalizedStringResource("verify.resendNow", defaultValue: "Resend code")
+    static let signInTitle = LocalizedStringResource("signIn.title", defaultValue: "Welcome to Velluto")
+    static let signInSubtitle = LocalizedStringResource("signIn.subtitle", defaultValue: "Sign in with your Apple ID. No phone number, no passwords.")
+    static let signInApple = LocalizedStringResource("signIn.apple", defaultValue: "Continue with Apple")
+    // TODO(ahmed): swap both placeholder links for the real terms and privacy pages, also in the ar column, App Review opens them.
+    static let signInTerms = LocalizedStringResource("signIn.terms", defaultValue: "By continuing you agree to the [Terms of Service](https://velluto.app/terms) and [Privacy Policy](https://velluto.app/privacy).")
 
     static let profileSetupTitle = LocalizedStringResource("profileSetup.title", defaultValue: "Your profile")
-    static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name and photo are visible to your contacts.")
+    static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name, photo and @username are visible to people you chat with.")
     //
-    static let numbersExample = LocalizedStringResource("example.number", defaultValue: "104 340 2139")
     static let profileName = LocalizedStringResource("profile.name", defaultValue: "Your name")
+    static let profileUsername = LocalizedStringResource("profile.username", defaultValue: "username")
+    static let profileUsernameFooter = LocalizedStringResource("profile.usernameFooter", defaultValue: "Your @username is how people find you on Velluto.")
+    static let profilePhoto = LocalizedStringResource("profile.photo", defaultValue: "Choose profile photo")
     static let profileAbout = LocalizedStringResource("profile.about", defaultValue: "About (optional)")
-    static let phoneLabel = LocalizedStringResource("field.phoneLabel", defaultValue: "Phone label")
+    static let velluto = LocalizedStringResource("appname", defaultValue: "Velluto")
+    static let search = LocalizedStringResource("search", defaultValue: "Search")
+
+    static let settingsStarred = LocalizedStringResource("settings.starred", defaultValue: "Starred messages")
+    static let settingsNotifications = LocalizedStringResource("settings.notifications", defaultValue: "Notifications")
+    static let settingsAppearance = LocalizedStringResource("settings.appearance", defaultValue: "Appearance")
+    static let settingsBlocked = LocalizedStringResource("settings.blocked", defaultValue: "Blocked users")
+    static let settingsPrivacy = LocalizedStringResource("settings.privacy", defaultValue: "Privacy policy")
+    static let settingsTerms = LocalizedStringResource("settings.terms", defaultValue: "Terms of service")
+    static let settingsSupport = LocalizedStringResource("settings.support", defaultValue: "Contact support")
+    static let settingsInvite = LocalizedStringResource("settings.invite", defaultValue: "Invite a friend")
+    static let settingsSignOut = LocalizedStringResource("settings.signOut", defaultValue: "Sign out")
+    static let settingsDelete = LocalizedStringResource("settings.delete", defaultValue: "Delete account")
+    static let settingsDeleteTitle = LocalizedStringResource("settings.deleteTitle", defaultValue: "Delete your account?")
+    static let themeObsidian = LocalizedStringResource("theme.obsidian", defaultValue: "Obsidian")
+    static let cancel = LocalizedStringResource("cancel", defaultValue: "Cancel")
+    static let next = LocalizedStringResource("next", defaultValue: "Next")
+    static let newChat = LocalizedStringResource("newChat", defaultValue: "New Chat")
+    static let newGroup = LocalizedStringResource("newGroup", defaultValue: "New group")
     //
 }

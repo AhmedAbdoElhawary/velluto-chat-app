@@ -1,25 +1,26 @@
 //
-//  ChatList.swift
+//  BlockedUsers.swift
 //  Velluto
 //
-//  Created by ahmed elhawary on 26/11/2026.
+//  Created by ahmed elhawary on 29/11/2026.
 //
 
 import SwiftUI
 import VellutoKit
 
-struct ChatList: View {
+struct ThemePage: View {
     var body: some View {
         Color.vBackground.ignoresSafeArea()
     }
 }
 
 #Preview("Obsidian") {
-    ChatList()
+    ThemePage()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    ChatList()
+    ThemePage()
         .preferredColorScheme(.light)
 }
+

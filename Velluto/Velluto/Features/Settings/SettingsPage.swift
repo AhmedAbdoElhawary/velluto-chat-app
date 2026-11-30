@@ -1,0 +1,199 @@
+//
+//  SettingsList.swift
+//  Velluto
+//
+//  Created by ahmed elhawary on 26/11/2026.
+//
+
+import SwiftUI
+import VellutoKit
+
+struct SettingsPage: View {
+    @State private var notifications: Bool = true
+    @State private var isDeleting: Bool = false
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: VSpace.m) {
+                ProfileCard()
+
+                SettingsGroup {
+                    SettingsRow(Strings.settingsStarred, icon: VImagePath.star)
+
+                    SettingsRow(Strings.settingsNotifications, icon: VImagePath.bell) {
+                        Toggle(isOn: $notifications) {
+                            Text(Strings.settingsNotifications)
+                        }
+                        .labelsHidden()
+                        .tint(.vAccent)
+                        .vHaptic(VHaptic.onToggle, trigger: notifications)
+                    }
+
+                    NavigationLink(value: HomeRoute.themePage) {
+                        SettingsRow(Strings.settingsAppearance, icon: VImagePath.appearance) {
+                            AppText.message(Strings.themeObsidian, tone: .secondary)
+                            Chevron()
+                        }
+                    }
+
+                    NavigationLink(value: HomeRoute.blockedUsers) {
+                        SettingsRow(Strings.settingsBlocked, icon: VImagePath.blocked) {
+                            AppText(verbatim: "2", tone: .secondary)
+                                .monospacedDigit()
+                            Chevron()
+                        }
+                    }
+                }
+
+                SettingsGroup {
+                    SettingsRow(Strings.settingsPrivacy, icon: VImagePath.lock)
+                    SettingsRow(Strings.settingsTerms, icon: VImagePath.document)
+                }
+
+                SettingsGroup {
+                    SettingsRow(Strings.settingsSupport, icon: VImagePath.support)
+                    SettingsRow(Strings.settingsInvite, icon: VImagePath.invite)
+                }
+
+                SettingsGroup {
+                    SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut) {}
+
+                    Button {
+                        isDeleting = true
+                    } label: {
+                        SettingsRow(Strings.settingsDelete,titleTone: .error, icon: VImagePath.delete) {}
+                    }
+                }
+            }
+            .padding(.all, VSpace.m)
+        }
+
+        .buttonStyle(.plain)
+        .background(alignment: .topLeading) {
+            VAmbientGlow()
+                .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
+                .ignoresSafeArea(edges: .top)
+        }
+        .background(.vBackground)
+        .navigationTitle(Text(Strings.tabSettings))
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .largeTitle) {
+                AppText.largeTitle(Strings.tabSettings)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 10)
+            }
+        }
+        .alert(Text(Strings.settingsDeleteTitle), isPresented: $isDeleting) {
+            Button(role: .cancel) {}
+            Button(role: .destructive) {
+            } label: {
+                Text(Strings.settingsDelete)
+            }
+        }
+    }
+}
+
+private struct ProfileCard: View {
+    var body: some View {
+        HStack(spacing: VSpace.m) {
+            UserImage()
+            
+            VStack(alignment: .leading, spacing: VSpace.xs) {
+                AppText(verbatim: "Sofia Conti", role: .storyCaption)
+                AppText(verbatim: "Designing, slowly", role: .subhead)
+            }
+
+            Spacer()
+        }
+        .padding(.horizontal, VSpace.m)
+        .padding(.vertical, VSpace.s)
+        .background(.vSurface, in: .rect(cornerRadius: VRadius.group, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct SettingsGroup<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group(subviews: content) { rows in
+                ForEach(rows) { row in
+                    row
+
+                    if row.id != rows.last?.id {
+                        Rectangle()
+                            .fill(.vHairline)
+                            .frame(height: VSize.outline)
+                            .padding(.leading, VSpace.m + VSize.tile + VSpace.xm)
+                    }
+                }
+            }
+        }
+        .background(.vSurface, in: .rect(cornerRadius: VRadius.group, style: .continuous))
+    }
+}
+
+private struct SettingsRow<Trailing: View>: View {
+    let title: LocalizedStringResource
+    let titleTone: TextTone?
+    let icon: String
+    let trailing: Trailing
+
+    init(_ title: LocalizedStringResource,titleTone: TextTone? = nil, icon: String, @ViewBuilder trailing: () -> Trailing) {
+        self.title = title
+        self.titleTone = titleTone
+        self.icon = icon
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        HStack(spacing: VSpace.xm) {
+            Image(systemName: icon)
+                .font(.footnote)
+                .foregroundStyle(.vTextPrimary)
+                .frame(width: VSize.tile, height: VSize.tile)
+                .background(.vRaised, in: .rect(cornerRadius: VRadius.tile, style: .continuous))
+                .accessibilityHidden(true)
+
+            AppText.message(title, tone: titleTone)
+
+            Spacer()
+
+            trailing
+        }
+        .padding(.horizontal, VSpace.m)
+        .frame(minHeight: VSize.xxl)
+        .contentShape(.rect)
+    }
+}
+
+extension SettingsRow where Trailing == Chevron {
+    init(_ title: LocalizedStringResource, icon: String) {
+        self.init(title, icon: icon) { Chevron() }
+    }
+}
+
+private struct Chevron: View {
+    var body: some View {
+        Image(systemName: VImagePath.rightArrow)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.vTextSecondary)
+            .accessibilityHidden(true)
+    }
+}
+
+#Preview("Obsidian") {
+    NavigationStack {
+        SettingsPage()
+    }
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Pearl") {
+    NavigationStack {
+        SettingsPage()
+    }
+    .preferredColorScheme(.light)
+}

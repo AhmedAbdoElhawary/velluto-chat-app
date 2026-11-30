@@ -40,7 +40,7 @@ Alive, never busy.
 
 Other transitions from the screens:
 - Onboarding page indicator: capsule slides on `.spring(0.4, 0.86)`. The button label crossfades "Continue" → "Get started".
-- Sign-in: the button crossfades raised → pearl at 9+ digits. A wrong OTP shakes the row (`KeyframeAnimator`) with `VHaptic.error`.
+- Profile setup: "Done" crossfades raised → pearl once name and username are valid.
 - Chips in the new-group picker insert with `.scale.combined(with: .opacity)`. The check bounces with `VHaptic.selection`.
 - Appearance change: whole-window crossfade 0.35s.
 - Storage bars grow from 0 on appear, `.spring(0.5, 0.88)`.
@@ -60,7 +60,7 @@ Other transitions from the screens:
 | Send voice note | `onRecordSend` | `.success` |
 | Incoming call ring | `onRingBirth` | `.impact(flexibility: .soft)` |
 | Toggle / select / check | `onToggle` | `.selection` |
-| Wrong OTP, failed send toast | `onWrongCode` / `error` | `.error` |
+| Failed send toast | `onWrongCode` / `error` | `.error` |
 | Profile done | `success` | `.success` |
 
 Always fire them through `.vHaptic(_:trigger:)`. It checks the Settings → Notifications → **Haptics** toggle (`@AppStorage("velluto.haptics")`).

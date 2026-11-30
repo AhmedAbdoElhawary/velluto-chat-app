@@ -10,7 +10,7 @@ public struct ChatBubble: View {
     }
 
     public var body: some View {
-        AppText.message(text, tone: isSent ? .onAccent : .primary)
+        AppText.message(text, tone: isSent ? .onAccent : .primary, lineLimit: nil)
             .padding(.vertical, VSpace.s)
             .padding(.horizontal, VSpace.m)
             .background(

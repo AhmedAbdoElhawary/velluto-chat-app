@@ -10,7 +10,10 @@ import VellutoKit
 
 struct OnBoarding: View {
     @Environment(AppRouter.self) private var router
-    @State var page: Int = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var page: Int = 0
+    private var isLastPage: Bool { page == 2 }
+
     var body: some View {
         VStack {
             Button {
@@ -23,6 +26,8 @@ struct OnBoarding: View {
                 alignment: .trailing
             )
             .padding(.horizontal, VSpace.x24)
+            .opacity(isLastPage ? 0 : 1)
+            .disabled(isLastPage)
 
             TabView(selection: $page) {
                 Welcome1().tag(0)
@@ -37,20 +42,20 @@ struct OnBoarding: View {
                     ForEach(0..<3) { i in
                         Capsule()
                             .frame(width: i == page ? 20 : 6, height: 6)
-                            .foregroundColor(i == page ? .vAccent : .vHairline)
+                            .foregroundStyle(i == page ? .vAccent : .vHairline)
                     }
                 }.frame(
                     maxWidth: .infinity,
                     alignment: .leading
                 ).padding(.bottom, VSpace.m)
-                    .animation(.spring, value: page)
+                    .animation(VMotion.resolved(VMotion.pageIndicator, reduce: reduceMotion), value: page)
 
                 //
-                PrimaryButton(label: Strings.continueText){
-                    if page < 2 {
-                        withAnimation { page += 1 }
-                    } else {
+                PrimaryButton(label: isLastPage ? Strings.getStarted : Strings.continueText) {
+                    if isLastPage {
                         router.phase = .auth
+                    } else {
+                        withAnimation { page += 1 }
                     }
                 }
             }.padding(.horizontal, VSpace.x24)
@@ -58,11 +63,19 @@ struct OnBoarding: View {
         }
         .padding(.vertical, VSpace.x24)
         .background(.vBackground)
+        .animation(VMotion.resolved(VMotion.standard, reduce: reduceMotion), value: page)
 
     }
 }
 
-#Preview {
+#Preview("Obsidian") {
     OnBoarding()
         .environment(AppRouter())
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Pearl") {
+    OnBoarding()
+        .environment(AppRouter())
+        .preferredColorScheme(.light)
 }

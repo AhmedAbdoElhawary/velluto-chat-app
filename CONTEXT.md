@@ -7,12 +7,16 @@ A private iPhone messenger: 1:1 and group chats, voice notes, media, 24-hour sto
 ### People
 
 **Account**:
-The person signed in on this device, identified by their phone number and session.
+The person signed in on this device, identified by their Apple ID and session.
 _Avoid_: User, Me
 
 **Profile**:
-What contacts see of the Account: name, photo and about line.
+What contacts see of the Account: name, @username, photo and about line.
 _Avoid_: Bio, user info
+
+**Username**:
+The unique @name people use to find an Account: lowercase a–z, 0–9 and _, 3 to 20 characters.
+_Avoid_: Handle, nickname
 
 **Contact**:
 Another person the Account can chat with.
