@@ -33,5 +33,6 @@ public enum VImagePath {
     public static let flame: String = "flame"
     public static let exclamation: String = "exclamationmark.2"
     public static let question: String = "questionmark"
+    public static let userGroup: String = "person.2"
 }
 
