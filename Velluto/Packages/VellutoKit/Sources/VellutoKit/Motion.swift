@@ -4,6 +4,12 @@ public enum VMotion {
     public static let standard = Animation.spring(response: 0.42, dampingFraction: 0.86)
     public static let launch = Animation.spring(response: 0.5, dampingFraction: 0.9)
     public static let counter = Animation.spring(response: 0.4, dampingFraction: 0.88)
+    public static let reactionBarItem = Animation.spring(response: 0.4, dampingFraction: 0.82)
+
+    public static let pageIndicator = Animation.spring(response: 0.4, dampingFraction: 0.86)
+
+    public static let reactionStagger = 0.03
+    public static let reactionStartScale: CGFloat = 0.5
 
     public static let shakeOffset: CGFloat = 8
     public static let shakeStep = 0.06
