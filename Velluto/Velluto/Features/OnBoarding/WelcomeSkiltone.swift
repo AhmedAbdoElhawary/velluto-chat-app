@@ -27,7 +27,7 @@ struct WelcomeSkiltone<Content: View>: View {
 
             //
             VStack {
-                AppText.display(title)
+                AppText.display(title, lineLimit: nil)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.trailing, VSpace.x24)
                     .padding(.bottom, VSpace.m)
@@ -37,7 +37,7 @@ struct WelcomeSkiltone<Content: View>: View {
                     )
 
                 //
-                AppText.subhead(subtitle)
+                AppText.subhead(subtitle, lineLimit: nil)
                     .fixedSize(horizontal: false, vertical: true)
 
                     .frame(
