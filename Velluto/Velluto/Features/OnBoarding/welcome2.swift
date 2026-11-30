@@ -7,15 +7,18 @@
 
 import Playgrounds
 import SwiftUI
+import VellutoKit
 
 struct Welcome2: View {
     var body: some View {
         WelcomeSkiltone(
             title: Strings.welcome2Title,
             subtitle: Strings.welcome2Subtitle,
-            content: VStack {
-              
+            content: VStack(alignment: .leading, spacing: VSpace.xm) {
+                ReactionBar(selected: VImagePath.heart)
+                ChatBubble(Strings.welcome2Bubble)
             }
+            .accessibilityHidden(true)
         )
 
     }
