@@ -5,6 +5,7 @@ public enum VSpace {
     public static let s: CGFloat = 8
     public static let xm: CGFloat = 12
     public static let m: CGFloat = 16
+    public static let x20: CGFloat = 20
     public static let x24: CGFloat = 24
     public static let xl: CGFloat = 32
     public static let xxl: CGFloat = 48
