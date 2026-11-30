@@ -38,7 +38,7 @@ struct MainSkiltone<Body: View>: View {
 
             }
             .padding(.all, VSpace.m)
-            
+
             content
         }
         .background(alignment: .topLeading) {
@@ -53,6 +53,8 @@ struct MainSkiltone<Body: View>: View {
 struct HomePage: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
+    @State private var isPresented = false
+
     let glowSize: CGSize = CGSize(width: 420, height: 260)
 
     @Environment(AppRouter.self) private var router
@@ -67,7 +69,12 @@ struct HomePage: View {
                 Image(systemName: VImagePath.edit)
                     .fontWeight(.medium)
                     .font(.system(size: 18))
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 8) .onTapGesture { isPresented = true }
+                    .sheet(isPresented: $isPresented) {
+                        NewChatBottomSheet()
+                            .presentationDetents([.large])  // 5.4 uses [.medium, .large]
+                            .presentationCornerRadius(VRadius.sheet)
+                    }
 
                 UserImage(size: .small)
                     .onTapGesture {
@@ -77,7 +84,7 @@ struct HomePage: View {
             }
             .padding(.all, VSpace.m)
 
-            SearchField()
+            SearchField(text: $text)
 
             List(1...1000, id: \.self) { chat in
                 ChatRow()
@@ -91,7 +98,7 @@ struct HomePage: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
         }
-     
+
         .buttonStyle(.plain)
         .background(alignment: .topLeading) {
             VAmbientGlow()
@@ -102,8 +109,17 @@ struct HomePage: View {
     }
 }
 
-private struct SearchField: View {
+private struct NewChatBottomSheet: View {
     @State private var text: String = ""
+
+    var body: some View {
+        
+        SearchField(text: $text)
+    }
+}
+
+private struct SearchField: View {
+    @Binding var text: String
 
     var body: some View {
         HStack(spacing: 0) {
@@ -116,7 +132,7 @@ private struct SearchField: View {
                 .tint(.vAccent)
 
             Image(systemName: VImagePath.close)
-                .font(.system(size: 16))
+                .font(.system(size: 14))
                 .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
                 .padding(.horizontal, VSpace.s)
                 .onTapGesture {
@@ -141,7 +157,7 @@ private struct ChatRow: View {
     var body: some View {
         HStack(spacing: 16) {
             UserImage()
-            
+
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     AppText.headline("Elena Marchetti")
