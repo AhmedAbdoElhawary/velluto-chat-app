@@ -32,6 +32,19 @@ public struct AppText: View {
 
     }
 
+    /// a markdown link in the string only turns tappable through AttributedString
+    public init(
+        markdown text: LocalizedStringResource,
+        role: TextRole = .message,
+        tone: TextTone? = nil,
+        lineLimit: Int? = nil
+    ) {
+        self.text = Text(AttributedString(localized: text))
+        self.role = role
+        self.tone = tone ?? role.tone
+        self.lineLimit = lineLimit
+    }
+
     public var body: some View {
         text
             .font(role.font)
@@ -63,8 +76,9 @@ extension AppText {
     ) -> AppText { AppText(text, role: .boldDisplay, tone: tone) }
     public static func display(
         _ text: LocalizedStringResource,
-        tone: TextTone? = nil
-    ) -> AppText { AppText(text, role: .display, tone: tone) }
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
+    ) -> AppText { AppText(text, role: .display, tone: tone, lineLimit: lineLimit) }
     public static func storyCaption(
         _ text: LocalizedStringResource,
         tone: TextTone? = nil
@@ -92,16 +106,18 @@ extension AppText {
     ) -> AppText { AppText(text, role: .message, tone: tone, lineLimit: lineLimit) }
     public static func subhead(
         _ text: LocalizedStringResource,
-        tone: TextTone? = nil
-    ) -> AppText { AppText(text, role: .subhead, tone: tone, lineLimit: 1) }
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
+    ) -> AppText { AppText(text, role: .subhead, tone: tone, lineLimit: lineLimit) }
     public static func footnote(
         _ text: LocalizedStringResource,
         tone: TextTone? = nil
     ) -> AppText { AppText(text, role: .footnote, tone: tone) }
     public static func caption(
         _ text: LocalizedStringResource,
-        tone: TextTone? = nil
-    ) -> AppText { AppText(text, role: .caption, tone: tone) }
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
+    ) -> AppText { AppText(text, role: .caption, tone: tone, lineLimit: lineLimit) }
     public static func button(
         _ text: LocalizedStringResource,
         tone: TextTone? = nil
