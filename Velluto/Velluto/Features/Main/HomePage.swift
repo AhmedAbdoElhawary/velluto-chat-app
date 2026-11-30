@@ -69,11 +69,12 @@ struct HomePage: View {
                 Image(systemName: VImagePath.edit)
                     .fontWeight(.medium)
                     .font(.system(size: 18))
-                    .padding(.horizontal, 8) .onTapGesture { isPresented = true }
+                    .padding(.horizontal, 8).onTapGesture { isPresented = true }
                     .sheet(isPresented: $isPresented) {
                         NewChatBottomSheet()
-                            .presentationDetents([.large])  // 5.4 uses [.medium, .large]
+                            .presentationDetents([.large])
                             .presentationCornerRadius(VRadius.sheet)
+                            .presentationBackground(.vSurface)
                     }
 
                 UserImage(size: .small)
@@ -105,46 +106,6 @@ struct HomePage: View {
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
-
-    }
-}
-
-private struct NewChatBottomSheet: View {
-    @State private var text: String = ""
-
-    var body: some View {
-        
-        SearchField(text: $text)
-    }
-}
-
-private struct SearchField: View {
-    @Binding var text: String
-
-    var body: some View {
-        HStack(spacing: 0) {
-            Image(systemName: VImagePath.search)
-                .font(.system(size: 16))
-                .foregroundStyle(.vTextSecondary)
-                .padding(.horizontal, VSpace.s)
-
-            TextField(Strings.search, text: $text)
-                .tint(.vAccent)
-
-            Image(systemName: VImagePath.close)
-                .font(.system(size: 14))
-                .foregroundStyle(text.isEmpty ? .vTextSecondary : .vAccent)
-                .padding(.horizontal, VSpace.s)
-                .onTapGesture {
-                    text = ""
-                }
-        }
-        .frame(height: VSize.xl2)
-        .background(
-            .vSurface,
-            in: .rect(cornerRadius: VRadius.field, style: .continuous)
-        )
-        .padding(.horizontal, VSpace.m)
 
     }
 }
