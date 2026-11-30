@@ -64,5 +64,9 @@ struct Strings {
     static let settingsDelete = LocalizedStringResource("settings.delete", defaultValue: "Delete account")
     static let settingsDeleteTitle = LocalizedStringResource("settings.deleteTitle", defaultValue: "Delete your account?")
     static let themeObsidian = LocalizedStringResource("theme.obsidian", defaultValue: "Obsidian")
+    static let cancel = LocalizedStringResource("cancel", defaultValue: "Cancel")
+    static let next = LocalizedStringResource("next", defaultValue: "Next")
+    static let newChat = LocalizedStringResource("newChat", defaultValue: "New Chat")
+    static let newGroup = LocalizedStringResource("newGroup", defaultValue: "New group")
     //
 }
