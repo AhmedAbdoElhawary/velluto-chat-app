@@ -8,10 +8,10 @@
 import Observation
 
 enum AppPhase {
-    case splash, onBoadring, auth, profileSetup, main
+    case splash, onBoadring, auth, main
 }
 
-enum AuthRoute: Hashable { case verify }
+enum AuthRoute: Hashable { case profileSetup }
 enum HomeRoute: Hashable {
     case chat; case chatInfo;
     case settings; case themePage; case blockedUsers;
