@@ -99,6 +99,10 @@ extension AppText {
         _ text: LocalizedStringResource,
         tone: TextTone? = nil
     ) -> AppText { AppText(text, role: .headline, tone: tone) }
+    public static func subHeadline(
+        _ text: LocalizedStringResource,
+        tone: TextTone? = nil
+    ) -> AppText { AppText(text, role: .subHeadline, tone: tone) }
     public static func message(
         _ text: LocalizedStringResource,
         tone: TextTone? = nil,
@@ -135,7 +139,7 @@ extension AppText {
 public enum TextRole: CaseIterable {
     case largeTitle, boldDisplay, display, storyCaption, headerName, subName,
         wordmark
-    case headline, message, subhead, footnote, caption, button
+    case headline,subHeadline, message, subhead, footnote, caption, button
     case timestamp, timer, code
 
     var font: Font {
@@ -151,6 +155,7 @@ public enum TextRole: CaseIterable {
         case .wordmark: Font.system(.footnote, design: .serif)
 
         case .headline: Font.system(.headline)
+        case .subHeadline: Font.system(size: 16, weight: .semibold)
         case .message: Font.system(.callout)
         case .subhead: Font.system(.subheadline)
         case .footnote: Font.system(.footnote)
