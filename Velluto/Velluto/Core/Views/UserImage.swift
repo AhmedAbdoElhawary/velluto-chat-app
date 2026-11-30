@@ -25,7 +25,7 @@ struct UserImage: View {
                 )
 
         } else if size == .small {
-            AppText.headerName("SC")
+            Text("SC").font(.system(size: 15,weight: .medium, design: .serif))
                 .frame(width: VSize.avatar / 1.5, height: VSize.avatar / 1.5)
                 .background(.vRaised, in: .circle)
 
@@ -39,7 +39,7 @@ struct UserImage: View {
 }
 
 #Preview("Obsidian") {
-    UserImage(size: .large)
+    UserImage(size: .small)
         .preferredColorScheme(.dark)
 }
 
