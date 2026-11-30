@@ -46,22 +46,17 @@ struct RootView: View {
 
             case .auth:
                 NavigationStack(path: $router.authPath) {
-                    PhoneSignInPage()
+                    AppleSignInPage()
                         .navigationDestination(for: AuthRoute.self) { _ in
-                            VerfiyCodePage()
+                            ProfileSetupPage()
                         }
                 }
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
                 )
-
-            case .profileSetup:
-                ProfileSetupPage()
-                    .transition(
-                        reduceMotion
-                            ? .identity : .offset(y: VMotion.launchRise)
-                    )
+                /// a later sign-out would reopen the stack on profile setup
+                .onDisappear { router.authPath = [] }
 
             case .main:
                 NavigationStack(path: $router.homePath) {
