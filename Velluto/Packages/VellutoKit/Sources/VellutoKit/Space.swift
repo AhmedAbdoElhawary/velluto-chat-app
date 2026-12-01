@@ -16,6 +16,7 @@ public enum VSpace {
 public enum VRadius {
     public static let bubble: CGFloat = 20
     public static let bubbleTail: CGFloat = 6
+    public static let x8: CGFloat = 8
     public static let card: CGFloat = 16
     public static let button: CGFloat = 14
     public static let group: CGFloat = 14
@@ -23,6 +24,7 @@ public enum VRadius {
     public static let field: CGFloat = 12
     public static let segmented: CGFloat = 10
     public static let sheet: CGFloat = 28
+    public static let appIcon: CGFloat = 14
     public static let max: CGFloat = 999
 }
 
@@ -42,9 +44,12 @@ public enum VSize {
     public static let lockRing: CGFloat = 136
     public static let profileAvatar: CGFloat = 120
     public static let codeBox: CGFloat = 60
+    public static let appIcon: CGFloat = 64
+    public static let themeCard: CGFloat = 136
     public static let caretWidth: CGFloat = 2
     public static let caretHeight: CGFloat = 26
     public static let outline: CGFloat = 1
+    public static let selectedOutline: CGFloat = 2
     public static let glowWidth: CGFloat = 420
     public static let glowHeight: CGFloat = 360
 }
