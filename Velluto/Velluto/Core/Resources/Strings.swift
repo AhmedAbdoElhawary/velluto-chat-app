@@ -68,5 +68,26 @@ struct Strings {
     static let next = LocalizedStringResource("next", defaultValue: "Next")
     static let newChat = LocalizedStringResource("newChat", defaultValue: "New Chat")
     static let newGroup = LocalizedStringResource("newGroup", defaultValue: "New group")
+
+    static let appearanceTheme = LocalizedStringResource("appearance.theme", defaultValue: "Theme")
+    static let themePearl = LocalizedStringResource("theme.pearl", defaultValue: "Pearl")
+    static let themeAutomatic = LocalizedStringResource("theme.automatic", defaultValue: "Automatic")
+    static let appearanceTextSize = LocalizedStringResource("appearance.textSize", defaultValue: "Text size")
+    static let appearanceSample = LocalizedStringResource("appearance.sample", defaultValue: "This is how messages will look.")
+    static let appearanceAppIcon = LocalizedStringResource("appearance.appIcon", defaultValue: "App icon")
+    static let appIconGraphite = LocalizedStringResource("appIcon.graphite", defaultValue: "Graphite")
+    static let appearanceFooter = LocalizedStringResource("appearance.footer", defaultValue: "Motion follows Reduce Motion in iOS Settings → Accessibility.")
+
+    static let blockedTitle = LocalizedStringResource("blocked.title", defaultValue: "Blocked")
+    static func blockedCount(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("blocked.count", defaultValue: "\(count) blocked")
+    }
+    static let blockedUnblock = LocalizedStringResource("blocked.unblock", defaultValue: "Unblock")
+    static let blockedFooter = LocalizedStringResource("blocked.footer", defaultValue: "Blocked people can't message you or see your profile. They aren't told that you blocked them.")
+
+    static let chatsEmptyTitle = LocalizedStringResource("chats.emptyTitle", defaultValue: "No conversations yet")
+    static let chatsEmptyBody = LocalizedStringResource("chats.emptyBody", defaultValue: "Search for someone's @username to start your first chat.")
+    static let chatsStartChat = LocalizedStringResource("chats.startChat", defaultValue: "Start a chat")
+    static let chatsLoading = LocalizedStringResource("chats.loading", defaultValue: "Loading chats")
     //
 }
