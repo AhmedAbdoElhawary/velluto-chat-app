@@ -25,6 +25,12 @@ public enum VMotion {
     public static let glowDriftPeriod = 16.0
     public static let glowDriftX: CGFloat = 1
     public static let glowDriftY: CGFloat = 1
+
+    public static let float = Animation.easeInOut(duration: 6)
+    public static let floatOffset: CGFloat = 4
+
+    public static let skeletonPulse = Animation.easeInOut(duration: 1.6)
+    public static let skeletonDim = 0.6
     
     public static func resolved(_ animation: Animation, reduce: Bool) -> Animation {
         reduce ? .easeInOut(duration: reducedFade) : animation
