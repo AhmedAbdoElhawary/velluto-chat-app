@@ -35,5 +35,6 @@ public enum VImagePath {
     public static let question: String = "questionmark"
     public static let userGroup: String = "person.2"
     public static let checkCircle: String = "checkmark.circle.fill"
+    public static let circle: String = "circle"
 }
 
