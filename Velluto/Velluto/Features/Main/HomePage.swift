@@ -110,10 +110,12 @@ struct HomePage: View {
     }
 }
 
-private struct ChatRow: View {
+struct ChatRow: View {
 
     let hPadding: Double = VSpace.m
     let circle: Double = VSize.avatar
+
+    @Environment(\.redactionReasons) private var redactionReasons
 
     var body: some View {
         HStack(spacing: 16) {
@@ -132,10 +134,13 @@ private struct ChatRow: View {
                         "I’ll book Volta for eight. Wear the grey coat. I’ll book Volta for eight. Wear the grey coat."
                     )
                     Spacer()
-                    AppText.button("2", tone: .onAccent)
-                        .padding(.horizontal, 6)
-                        .frame(minWidth: 20, minHeight: 20)
-                        .background(.vAccent, in: .capsule)
+                    /// redacted keeps backgrounds, so the pearl badge would glow in the skeleton
+                    if redactionReasons.isEmpty {
+                        AppText.button("2", tone: .onAccent)
+                            .padding(.horizontal, 6)
+                            .frame(minWidth: 20, minHeight: 20)
+                            .background(.vAccent, in: .capsule)
+                    }
                 }
             }
 

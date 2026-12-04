@@ -41,6 +41,8 @@ private struct Test: View {
 
 struct NewChatBottomSheet: View {
     @State private var text: String = ""
+    @State private var isGrouped: Bool = false
+
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
 
@@ -55,28 +57,31 @@ struct NewChatBottomSheet: View {
                 } label: {
                     AppText.headline(Strings.cancel)
                 }.frame(maxWidth: .infinity, alignment: .leading)
-                Button {
-                    dismiss()
-                } label: {
-                    AppText.headline(Strings.next)
-                }.frame(maxWidth: .infinity, alignment: .trailing)
+                if isGrouped {
+                    Button {
+                        dismiss()
+                    } label: {
+                        AppText.headline(Strings.next)
+                    }.frame(maxWidth: .infinity, alignment: .trailing)
+                }
+
             }
             .padding(.horizontal, VSpace.m)
 
         SearchField(text: $text)
 
-        NewGroupButton()
+        if !isGrouped { NewGroupButton() }
 
         List(1...1000, id: \.self) { chat in
-            Button {
-                router.homePath.append(.chat)
-            } label: {
-                UserRow()
 
-            }.listRowSeparator(.hidden)
+            UserRow(isGrouped: $isGrouped)
+                .onLongPressGesture(minimumDuration: 0.35) {
+                    withAnimation {
+                        isGrouped = !isGrouped
+                    }
+                }.listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
-
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
@@ -118,12 +123,16 @@ private struct NewGroupButton: View {
 }
 
 private struct UserRow: View {
-
     let hPadding: Double = VSpace.m
     let circle: Double = VSize.avatar
+    @Binding var isGrouped: Bool
+    @State var selected: Bool = false
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         HStack(spacing: 8) {
+            if isGrouped { SelectedCircle(selected: $selected) }
+
             UserImage(size: .small)
 
             VStack(alignment: .leading, spacing: 0) {
@@ -133,17 +142,51 @@ private struct UserRow: View {
                 AppText.footnote("I’ll book Volta for eight.")
 
             }
-
+            Spacer()
         }
         .padding(.horizontal, hPadding)
         .padding(.vertical, hPadding)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(.vSurface)
-                .frame(height: 1)
+                .fill(.vTextSecondary)
+                .frame(height: 0.2)
                 .padding(.horizontal, hPadding)
-                .padding(.leading, circle + hPadding)
+                .padding(.leading, 43)
         }
+        .onTapGesture {
+            if isGrouped {
+                selected = !selected
+            } else {
+                router.homePath.append(.chat)
+
+            }
+        }
+    }
+}
+
+private struct SelectedCircle: View {
+    @Binding var selected: Bool
+
+    var body: some View {
+        Button {
+            selected = !selected
+        } label: {
+            if selected {
+                Image(systemName: VImagePath.checkCircle)
+                    .font(.system(size: VSpace.x20))
+                    .foregroundStyle(.vAccent)
+
+            } else {
+
+                Circle()
+                    .fill(.vSurface)
+                    .strokeBorder(.vTextSecondary, lineWidth: 1)
+                    .frame(width: VSpace.x20, height: VSpace.x20)
+            }
+
+        }
+        .frame(width: VSpace.x24, height: VSpace.x24)
+
     }
 }
 
