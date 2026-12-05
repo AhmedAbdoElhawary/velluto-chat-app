@@ -5,7 +5,17 @@ public struct AppText: View {
     let role: TextRole
     let tone: TextTone
     let lineLimit: Int?
-
+    public init(
+        _ text: Text,
+        role: TextRole = .message,
+        tone: TextTone? = nil,
+        lineLimit: Int? = 1
+    ) {
+        self.text = text
+        self.role = role
+        self.tone = tone ?? role.tone
+        self.lineLimit = lineLimit
+    }
     public init(
         _ text: LocalizedStringResource,
         role: TextRole = .message,
