@@ -44,6 +44,7 @@ private struct MessageField: View {
     @State var text: String = ""
     let hint: LocalizedStringResource = Strings.message
     @Binding var messages: [String]
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         HStack(spacing: 0) {
@@ -65,14 +66,21 @@ private struct MessageField: View {
                 RoundedRectangle(cornerRadius: VRadius.max, style: .continuous)
                     .stroke(.vRaised, lineWidth: 1)
             }
-            .padding(.horizontal, VSpace.m)
+            .padding(.leading, VSpace.m)
+            .padding(.trailing, VSpace.s)
 
+            
             Button {
-                messages.append(text)
-
+                if text.isEmpty {return}
+                    messages.append(text)
+                
+                text = ""
             } label: {
+                let isRtl = layoutDirection == .rightToLeft
+
                 Image(systemName: "paperplane.fill")
-                    .foregroundStyle(text.isEmpty ? .vRaised : .vGlow)
+                    .foregroundStyle(text.isEmpty ? .vRaised : .vTextPrimary)
+                    .rotationEffect(.degrees(isRtl ? 135 : 45))
                     .padding(.trailing, VSpace.m)
             }
         }
@@ -107,32 +115,55 @@ private struct ChatInfoBar: View {
 }
 
 private struct Messages: View {
+
     @Binding var messages: [String]
 
+    private func scrollToLastMessage(using proxy: ScrollViewProxy) {
+        guard let lastIndex = messages.indices.last else { return }
+
+        withAnimation(.easeOut(duration: 0.5)) {
+            proxy.scrollTo(lastIndex, anchor: .bottom)
+        }
+        
+    }
+    
     var body: some View {
         GeometryReader { proxy in
+
             let messagePadding = proxy.size.width / 3
 
-            List(Array(messages.enumerated()), id: \.offset) { index, chat in
-                let iAmSender = index % 2 == 0
-                ChatBubble(chat, isSent: iAmSender)
-                    .transition(
-                        .move(edge: .bottom)
-                            .combined(with: .opacity)
-                    )
+            ScrollViewReader { scrollProxy in
+                List(Array(messages.enumerated()), id: \.offset) {
+                    index,
+                    chat in
 
-                    .padding(iAmSender ? .leading : .trailing, messagePadding)
-                    .listRowSeparator(.hidden)
-                    .listRowInsets(.vertical, VSpace.xs)
-                    .listRowInsets(.horizontal, VSpace.m)
-                    .listRowBackground(Color.clear)
+                    let iAmSender = index % 2 == 0
+
+                    ChatBubble(chat, isSent: iAmSender)
+                        .id(index)
+                        .padding(
+                            iAmSender ? .leading : .trailing,
+                            messagePadding
+                        )
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(.vertical, VSpace.xs)
+                        .listRowInsets(.horizontal, VSpace.m)
+                        .listRowBackground(Color.clear)
+                }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
+                .onChange(of: messages.count) { _, _ in
+                    scrollToLastMessage(using: scrollProxy)
+                }
+                .onAppear {
+                    scrollToLastMessage(using: scrollProxy)
+                }
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
         }
-
     }
+
 }
+
 #Preview("Obsidian") {
     ChatPage()
         .preferredColorScheme(.dark)
