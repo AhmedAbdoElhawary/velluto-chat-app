@@ -69,11 +69,10 @@ private struct MessageField: View {
             .padding(.leading, VSpace.m)
             .padding(.trailing, VSpace.s)
 
-            
             Button {
-                if text.isEmpty {return}
-                    messages.append(text)
-                
+                if text.isEmpty { return }
+                messages.append(text)
+
                 text = ""
             } label: {
                 let isRtl = layoutDirection == .rightToLeft
@@ -83,7 +82,7 @@ private struct MessageField: View {
                     .rotationEffect(.degrees(isRtl ? 135 : 45))
                     .padding(.trailing, VSpace.m)
             }
-        }
+        }.padding(.bottom, VSpace.xs)
 
     }
 }
@@ -124,9 +123,9 @@ private struct Messages: View {
         withAnimation(.easeOut(duration: 0.5)) {
             proxy.scrollTo(lastIndex, anchor: .bottom)
         }
-        
+
     }
-    
+
     var body: some View {
         GeometryReader { proxy in
 
