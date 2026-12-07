@@ -9,7 +9,7 @@ import SwiftUI
 import VellutoKit
 
 struct ChatPage: View {
-    @Environment(\.dismiss) private var dismiss
+    @State var highlightedMessageIndex: Int?
     @State var messages: [String] = [
         "The Rothko catalogue finally arrived.",
         "Heavier than I expected. Like a tombstone, but nicer. Heavier than I expected. Like a tombstone, but nicer.",
@@ -21,22 +21,42 @@ struct ChatPage: View {
         "The Rothko catalogue finally arrived. The Rothko catalogue finally arrived.The Rothko catalogue finally arrived. The Rothko catalogue finally arrived.The Rothko catalogue finally arrived. The Rothko catalogue finally arrived. The Rothko catalogue finally arrived. The Rothko catalogue finally arrived.The Rothko catalogue finally arrived. The Rothko catalogue finally arrived.The Rothko catalogue finally arrived. The Rothko catalogue finally arrived.",
     ]
     var body: some View {
-        VStack {
-            ChatInfoBar()
-            Messages(messages: $messages)
-            MessageField(messages: $messages)
-        }
-
-        .background(.vBackground)
-        .navigationBarBackButtonHidden()
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20).onEnded { value in
-                let isRightSwipe =
-                    value.translation.width > 80
-                    && abs(value.translation.height) < 50
-                if isRightSwipe { dismiss() }
+        ZStack(alignment: .center) {
+            VStack(spacing: 0) {
+                ChatInfoBar()
+                Messages(
+                    highlightedMessageIndex: $highlightedMessageIndex,
+                    messages: $messages
+                )
+                MessageField(messages: $messages)
             }
-        )
+            .background(.vBackground)
+
+            if let index = highlightedMessageIndex {
+
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .overlay { Color.black.opacity(0.7) }
+                    .ignoresSafeArea()
+                    .onTapGesture { highlightedMessageIndex = nil }
+
+                GeometryReader { proxy in
+
+                    let messagePadding = proxy.size.width / 3
+
+                    SingleMessage(
+                        message: messages[index],
+                        index: index,
+                        messagePadding: messagePadding,
+                        highlightedMessageIndex: index,
+                        maxLines: 10,
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    .padding(.vertical, VSpace.xs)
+                    .padding(.horizontal, VSpace.m)
+                }
+            }
+        }
     }
 }
 
@@ -88,33 +108,23 @@ private struct MessageField: View {
 }
 
 private struct ChatInfoBar: View {
-    @Environment(\.dismiss) private var dismiss
     var body: some View {
-        HStack(spacing: VSpace.s) {
-            Image(systemName: "chevron.backward")
-                .padding(.trailing, VSpace.s)
-                .onTapGesture {
-                    dismiss()
-                }
-
+        HStack {
             UserImage(size: .small)
-
             AppText.headerName("Sofia Conti")
-
-            Spacer()
         }
         .padding(.vertical, VSpace.s)
         .padding(.leading, VSpace.m)
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(.vSurface)
-                .frame(height: 1)
-        }
+        //        .overlay(alignment: .bottom) {
+        //            Rectangle()
+        //                .fill(.vSurface)
+        //                .frame(height: 1)
+        //        }
     }
 }
 
 private struct Messages: View {
-
+    @Binding var highlightedMessageIndex: Int?
     @Binding var messages: [String]
 
     private func scrollToLastMessage(using proxy: ScrollViewProxy) {
@@ -123,7 +133,6 @@ private struct Messages: View {
         withAnimation(.easeOut(duration: 0.5)) {
             proxy.scrollTo(lastIndex, anchor: .bottom)
         }
-
     }
 
     var body: some View {
@@ -136,18 +145,20 @@ private struct Messages: View {
                     index,
                     chat in
 
-                    let iAmSender = index % 2 == 0
-
-                    ChatBubble(chat, isSent: iAmSender)
-                        .id(index)
-                        .padding(
-                            iAmSender ? .leading : .trailing,
-                            messagePadding
-                        )
-                        .listRowSeparator(.hidden)
-                        .listRowInsets(.vertical, VSpace.xs)
-                        .listRowInsets(.horizontal, VSpace.m)
-                        .listRowBackground(Color.clear)
+                    SingleMessage(
+                        message: chat,
+                        index: index,
+                        messagePadding: messagePadding
+                    )
+                    .listRowInsets(.vertical, VSpace.xs)
+                    .listRowInsets(.horizontal, VSpace.m)
+                    .onLongPressGesture {
+                        withAnimation(
+                            .spring(response: 0.35, dampingFraction: 0.8)
+                        ) {
+                            highlightedMessageIndex = index
+                        }
+                    }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
@@ -159,10 +170,88 @@ private struct Messages: View {
                 }
             }
         }
-    }
 
+    }
 }
 
+private struct SingleMessage: View {
+    let message: String
+    let index: Int
+    let messagePadding: Double
+    var highlightedMessageIndex: Int?
+    var maxLines: Int? = nil
+    
+    var body: some View {
+
+        let iAmSender = index % 2 == 0
+
+        VStack {
+            if highlightedMessageIndex != nil {
+                ReactionBar(selected: VImagePath.heart)
+            }
+
+            ChatBubble(message, isSent: iAmSender,maxLines: maxLines)
+                .id(index)
+
+            if highlightedMessageIndex != nil {
+                VStack(spacing: 0) {
+                    PopupInstructionRow(
+                        message: "Reply",
+                        iconName: "arrowshape.turn.up.left"
+                    )
+                    Divider()
+
+                    PopupInstructionRow(message: "Copy", iconName: "doc.on.doc")
+                    Divider()
+
+                    PopupInstructionRow(message: "Star", iconName: "star")
+                    Divider()
+
+                    PopupInstructionRow(
+                        message: "Report",
+                        iconName: "exclamationmark.triangle"
+                    )
+                    Divider()
+
+                    PopupInstructionRow(message: "Delete", iconName: "trash")
+                }
+                .background(.vRaised, in: .rect(cornerRadius: VRadius.button))
+                .overlay {
+                    RoundedRectangle(cornerRadius: VRadius.button)
+                        .stroke(.vHairline, lineWidth: 1)
+                }
+            }
+
+        }
+        .padding(iAmSender ? .leading : .trailing, messagePadding)
+
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.clear)
+
+    }
+}
+
+private struct PopupInstructionRow: View {
+    let message: LocalizedStringResource
+    let iconName: String
+
+    var body: some View {
+        Button {
+
+        } label: {
+            HStack {
+                AppText.message(message)
+                Spacer()
+                Image(systemName: iconName)
+                    .foregroundStyle(.vTextPrimary)
+            }
+            .padding(.horizontal, VSpace.m)
+            .padding(.vertical, VSpace.xm)
+
+        }
+
+    }
+}
 #Preview("Obsidian") {
     ChatPage()
         .preferredColorScheme(.dark)
