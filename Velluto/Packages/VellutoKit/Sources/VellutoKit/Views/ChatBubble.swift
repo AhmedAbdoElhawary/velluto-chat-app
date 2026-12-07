@@ -3,20 +3,22 @@ import SwiftUI
 public struct ChatBubble: View {
     let text: Text
     let isSent: Bool
+    let maxLines: Int?
 
-    public init(_ text: String, isSent: Bool = false) {
+    public init(_ text: String, isSent: Bool = false, maxLines: Int? = nil) {
         self.text = Text(text)
         self.isSent = isSent
+        self.maxLines = maxLines
     }
 
-    public init( _ text: LocalizedStringResource, isSent: Bool = false) {
+    public init( _ text: LocalizedStringResource, isSent: Bool = false, maxLines: Int? = nil) {
         self.text = Text(text)
         self.isSent = isSent
-
+        self.maxLines = maxLines
     }
 
     public var body: some View {
-        AppText(text, tone: isSent ? .onAccent : .primary, lineLimit: nil)
+        AppText(text, tone: isSent ? .onAccent : .primary, lineLimit: maxLines)
             .padding(.vertical, VSpace.s)
             .padding(.horizontal, VSpace.m)
             .background(
