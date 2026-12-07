@@ -35,6 +35,7 @@ struct ChatPage: View {
             if let index = highlightedMessageIndex {
 
                 Rectangle()
+
                     .fill(.ultraThinMaterial)
                     .overlay { Color.black.opacity(0.7) }
                     .ignoresSafeArea()
@@ -51,7 +52,11 @@ struct ChatPage: View {
                         highlightedMessageIndex: index,
                         maxLines: 10,
                     )
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    .frame(
+                        maxWidth: .infinity,
+                        maxHeight: .infinity,
+                        alignment: .center
+                    )
                     .padding(.vertical, VSpace.xs)
                     .padding(.horizontal, VSpace.m)
                 }
@@ -180,17 +185,19 @@ private struct SingleMessage: View {
     let messagePadding: Double
     var highlightedMessageIndex: Int?
     var maxLines: Int? = nil
-    
+
     var body: some View {
 
         let iAmSender = index % 2 == 0
 
         VStack {
             if highlightedMessageIndex != nil {
-                ReactionBar(selected: VImagePath.heart)
+                ReactionBar(reactions: .heart) { reac in
+
+                }
             }
 
-            ChatBubble(message, isSent: iAmSender,maxLines: maxLines)
+            ChatBubble(message, isSent: iAmSender, maxLines: maxLines)
                 .id(index)
 
             if highlightedMessageIndex != nil {
