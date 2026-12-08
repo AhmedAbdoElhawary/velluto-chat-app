@@ -15,7 +15,9 @@ struct Welcome2: View {
             title: Strings.welcome2Title,
             subtitle: Strings.welcome2Subtitle,
             content: VStack(alignment: .leading, spacing: VSpace.xm) {
-                ReactionBar(selected: VImagePath.heart)
+                ReactionBar(reactions: .heart){reac in
+                    
+                }
                 ChatBubble(Strings.welcome2Bubble)
             }
             .accessibilityHidden(true)
