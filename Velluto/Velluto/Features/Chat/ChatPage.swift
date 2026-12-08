@@ -23,7 +23,6 @@ struct ChatPage: View {
     var body: some View {
         ZStack(alignment: .center) {
             VStack(spacing: 0) {
-                ChatInfoBar()
                 Messages(
                     highlightedMessageIndex: $highlightedMessageIndex,
                     messages: $messages
@@ -39,7 +38,9 @@ struct ChatPage: View {
                     .fill(.ultraThinMaterial)
                     .overlay { Color.black.opacity(0.7) }
                     .ignoresSafeArea()
-                    .onTapGesture { highlightedMessageIndex = nil }
+                    .onTapGesture {
+                        highlightedMessageIndex = nil
+                    }
 
                 GeometryReader { proxy in
 
@@ -62,6 +63,14 @@ struct ChatPage: View {
                 }
             }
         }
+        .toolbar {
+            if highlightedMessageIndex == nil {
+                ToolbarItem(placement: .principal) { ChatInfoBar() }
+            }
+
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(highlightedMessageIndex != nil)
     }
 }
 
