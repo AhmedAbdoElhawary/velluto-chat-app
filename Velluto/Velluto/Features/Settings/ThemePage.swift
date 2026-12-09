@@ -42,7 +42,7 @@ private enum AppIcon: CaseIterable {
 }
 
 struct ThemePage: View {
-    @State private var theme: AppTheme = .obsidian
+    @State private var theme: AppTheme = .automatic
     @State private var textSize: Double = 3
     @State private var icon: AppIcon = .obsidian
 
@@ -103,6 +103,7 @@ struct ThemePage: View {
                 AppText.headerName(Strings.settingsAppearance)
             }
         }
+        .preferredColorScheme(theme.scheme)
     }
 }
 
