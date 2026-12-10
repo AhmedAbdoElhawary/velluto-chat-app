@@ -26,7 +26,6 @@ public enum VImagePath {
     public static let invite: String = "person.badge.plus"
     public static let signOut: String = "person.crop.circle"
     public static let delete: String = "trash"
-    public static let apple: String = "apple.logo"
     public static let heart: String = "heart.fill"
     public static let thumbsUp: String = "hand.thumbsup"
     public static let smile: String = "face.smiling"

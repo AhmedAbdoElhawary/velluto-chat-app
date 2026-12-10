@@ -46,9 +46,14 @@ struct RootView: View {
 
             case .auth:
                 NavigationStack(path: $router.authPath) {
-                    AppleSignInPage()
-                        .navigationDestination(for: AuthRoute.self) { _ in
-                            ProfileSetupPage()
+                    CreateAccountPage()
+                        .navigationDestination(for: AuthRoute.self) { route in
+                            switch route {
+                            case .profileSetup:
+                                ProfileSetupPage()
+                            case .code, .signIn, .forgotPassword, .password:
+                                AppText.subhead(Strings.workInProgress)
+                            }
                         }
                 }
                 .tint(.vAccent)

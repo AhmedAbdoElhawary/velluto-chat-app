@@ -36,11 +36,12 @@ struct Strings {
     static let tabCalls = LocalizedStringResource("tab.calls", defaultValue: "Calls")
     static let tabSettings = LocalizedStringResource("tab.settings", defaultValue: "Settings")
 
-    static let signInTitle = LocalizedStringResource("signIn.title", defaultValue: "Welcome to Velluto")
-    static let signInSubtitle = LocalizedStringResource("signIn.subtitle", defaultValue: "Sign in with your Apple ID. No phone number, no passwords.")
-    static let signInApple = LocalizedStringResource("signIn.apple", defaultValue: "Continue with Apple")
+    static let createAccountTitle = LocalizedStringResource("createAccount.title", defaultValue: "Welcome to Velluto")
+    static let createAccountSubtitle = LocalizedStringResource("createAccount.subtitle", defaultValue: "Enter your email and we'll send you a six-digit code.")
     // TODO(ahmed): swap both placeholder links for the real terms and privacy pages, also in the ar column, App Review opens them.
-    static let signInTerms = LocalizedStringResource("signIn.terms", defaultValue: "By continuing you agree to the [Terms of Service](https://velluto.app/terms) and [Privacy Policy](https://velluto.app/privacy).")
+    static let createAccountTerms = LocalizedStringResource("createAccount.terms", defaultValue: "By continuing you agree to the [Terms of Service](https://velluto.app/terms) and [Privacy Policy](https://velluto.app/privacy).")
+    static let signIn = LocalizedStringResource("signIn", defaultValue: "Sign in")
+    static let fieldEmail = LocalizedStringResource("field.email", defaultValue: "Email")
 
     static let profileSetupTitle = LocalizedStringResource("profileSetup.title", defaultValue: "Your profile")
     static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name, photo and @username are visible to people you chat with.")
