@@ -12,7 +12,6 @@ import VellutoKit
 
 struct ProfileSetupPage: View {
     @Environment(AppRouter.self) private var router
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
     @State private var name: String = ""
     @State private var username: String = ""
@@ -20,7 +19,7 @@ struct ProfileSetupPage: View {
     @State private var isPicking = false
     @State private var photo: PhotosPickerItem?
     @State private var image: Image?
-    @State private var isDone = false
+    @FocusState private var field: Field?
     private var isComplete: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty && Username.isValid(username)
     }
@@ -66,17 +65,17 @@ struct ProfileSetupPage: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, VSpace.m)
 
-            VStack(alignment: .leading, spacing: 0) {
+            FieldCard {
                 TextField(
                     text: $name,
                     prompt: Text(Strings.profileName, role: .subhead)
                 ) {
                 }
-                .padding(.all, VSpace.m)
                 .textContentType(.name)
                 .tint(.vAccent)
-
-                Divider()
+                .focused($field, equals: .name)
+                .submitLabel(.next)
+                .onSubmit { field = .username }
 
                 HStack(spacing: 0) {
                     AppText(verbatim: "@")
@@ -89,40 +88,31 @@ struct ProfileSetupPage: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .tint(.vAccent)
+                    .focused($field, equals: .username)
+                    .submitLabel(.next)
+                    .onSubmit { field = .about }
                     .onChange(of: username) { _, typed in
                         username = Username.normalized(typed)
                     }
                 }
-                .padding(.all, VSpace.m)
-
-                Divider()
 
                 TextField(
                     text: $about,
                     prompt: Text(Strings.profileAbout, role: .subhead)
                 ) {
                 }
-                .padding(.all, VSpace.m)
                 .tint(.vAccent)
-
+                .focused($field, equals: .about)
+                .submitLabel(.continue)
+                .onSubmit(next)
             }
-            .background(.vSurface, in: .rect(cornerRadius: VRadius.button))
 
             AppText.caption(Strings.profileUsernameFooter, lineLimit: nil)
                 .padding(.horizontal, VSpace.m)
 
             Spacer()
 
-            PrimaryButton(label: Strings.done, enable: isComplete) {
-                isDone = true
-                withAnimation(
-                    reduceMotion
-                        ? .easeInOut(duration: VMotion.launchReducedFade)
-                        : VMotion.launch
-                ) {
-                    router.phase = .main
-                }
-            }
+            PrimaryButton(label: Strings.continueText, enable: isComplete, onTap: next)
 
         }.frame(
             maxWidth: .infinity,
@@ -131,7 +121,7 @@ struct ProfileSetupPage: View {
         )
         .padding(.all, VSpace.x24)
         .background(.vBackground)
-        .vHaptic(VHaptic.onProfileDone, trigger: isDone)
+        .onAppear { field = .name }
         .task(id: photo) {
             guard let data = try? await photo?.loadTransferable(type: Data.self),
                 let picked = UIImage(data: data)
@@ -145,7 +135,14 @@ struct ProfileSetupPage: View {
         }
 
     }
+
+    private func next() {
+        guard isComplete else { return }
+        router.authPath.append(.password(.create))
+    }
 }
+
+private enum Field { case name, username, about }
 
 #Preview("Obsidian") {
     ProfileSetupPage()

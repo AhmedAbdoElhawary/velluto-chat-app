@@ -53,7 +53,9 @@ struct RootView: View {
                                 CodePage(email: email, flow: flow)
                             case .profileSetup:
                                 ProfileSetupPage()
-                            case .signIn, .forgotPassword, .password:
+                            case .password(let flow):
+                                PasswordPage(flow: flow)
+                            case .signIn, .forgotPassword:
                                 AppText.subhead(Strings.workInProgress)
                             }
                         }

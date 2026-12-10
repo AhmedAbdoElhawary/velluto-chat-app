@@ -28,6 +28,7 @@ struct Strings {
     static let continueText = LocalizedStringResource("continue", defaultValue: "Continue")
     static let getStarted = LocalizedStringResource("getStarted", defaultValue: "Get started")
     static let done = LocalizedStringResource("done", defaultValue: "Done")
+    static let save = LocalizedStringResource("save", defaultValue: "Save")
 
     static let workInProgress = LocalizedStringResource("placeholder.wip", defaultValue: "Work in progress")
 
@@ -61,6 +62,17 @@ struct Strings {
     static let profileUsernameFooter = LocalizedStringResource("profile.usernameFooter", defaultValue: "Your @username is how people find you on Velluto.")
     static let profilePhoto = LocalizedStringResource("profile.photo", defaultValue: "Choose profile photo")
     static let profileAbout = LocalizedStringResource("profile.about", defaultValue: "About (optional)")
+
+    static let passwordCreateTitle = LocalizedStringResource("password.createTitle", defaultValue: "Create a password")
+    static let passwordCreateSubtitle = LocalizedStringResource("password.createSubtitle", defaultValue: "You'll sign in with your email or @username and this password.")
+    static let passwordNewTitle = LocalizedStringResource("password.newTitle", defaultValue: "New password")
+    static func passwordNewSubtitle(_ email: String) -> LocalizedStringResource {
+        LocalizedStringResource("password.newSubtitle", defaultValue: "Choose a new password for \(email).")
+    }
+    static let passwordFooter = LocalizedStringResource("password.footer", defaultValue: "At least 8 characters.")
+    static let passwordShow = LocalizedStringResource("password.show", defaultValue: "Show password")
+    static let passwordHide = LocalizedStringResource("password.hide", defaultValue: "Hide password")
+    static let fieldPassword = LocalizedStringResource("field.password", defaultValue: "Password")
     static let velluto = LocalizedStringResource("appname", defaultValue: "Velluto")
     static let search = LocalizedStringResource("search", defaultValue: "Search")
 
