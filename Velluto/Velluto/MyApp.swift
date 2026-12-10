@@ -58,7 +58,7 @@ struct RootView: View {
                             case .signIn:
                                 SignInPage()
                             case .forgotPassword:
-                                AppText.subhead(Strings.workInProgress)
+                                ForgotPasswordPage()
                             }
                         }
                 }

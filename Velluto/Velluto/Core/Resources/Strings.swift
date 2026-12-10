@@ -50,6 +50,10 @@ struct Strings {
     static let welcomeBackWrong = LocalizedStringResource("welcomeBack.wrong", defaultValue: "Wrong email, @username or password.")
     static let fieldEmailOrUsername = LocalizedStringResource("field.emailOrUsername", defaultValue: "Email or @username")
 
+    static let forgotTitle = LocalizedStringResource("forgot.title", defaultValue: "Reset password")
+    static let forgotSubtitle = LocalizedStringResource("forgot.subtitle", defaultValue: "Enter your email and we'll send you a code.")
+    static let forgotSendCode = LocalizedStringResource("forgot.sendCode", defaultValue: "Send code")
+
     static let codeTitle = LocalizedStringResource("code.title", defaultValue: "Enter the code")
     static func codeSubtitle(_ email: String) -> LocalizedStringResource {
         LocalizedStringResource("code.subtitle", defaultValue: "Sent to \(email).")
