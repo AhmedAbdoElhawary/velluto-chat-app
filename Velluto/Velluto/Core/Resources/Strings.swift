@@ -13,9 +13,10 @@ struct Strings {
     static let skip = LocalizedStringResource("skip", defaultValue: "Skip")
 
     static let welcome1Title = LocalizedStringResource("welcome1.title", defaultValue: "Conversations,\nkept close.")
-    static let welcome1Subtitle = LocalizedStringResource("welcome1.subtitle", defaultValue: "Messages, voice and calls with the people who matter, in one quiet place.")
+    static let welcome1Subtitle = LocalizedStringResource("welcome1.subtitle", defaultValue: "Messages, photos and GIFs with the people who matter, in one quiet place.")
     static let welcome1Bubble1 = LocalizedStringResource("welcome1.bubble1", defaultValue: "Dinner on Friday?")
     static let welcome1Bubble2 = LocalizedStringResource("welcome1.bubble2", defaultValue: "Only if it's Volta.")
+    static let receiptRead = LocalizedStringResource("receipt.read", defaultValue: "Read")
 
     static let welcome2Title = LocalizedStringResource("welcome2.title", defaultValue: "React in\na single tap.")
     static let welcome2Subtitle = LocalizedStringResource("welcome2.subtitle", defaultValue: "Long-press any message to react, reply, forward or star it.")
