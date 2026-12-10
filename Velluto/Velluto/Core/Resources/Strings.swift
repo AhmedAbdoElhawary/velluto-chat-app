@@ -43,6 +43,16 @@ struct Strings {
     static let signIn = LocalizedStringResource("signIn", defaultValue: "Sign in")
     static let fieldEmail = LocalizedStringResource("field.email", defaultValue: "Email")
 
+    static let codeTitle = LocalizedStringResource("code.title", defaultValue: "Enter the code")
+    static func codeSubtitle(_ email: String) -> LocalizedStringResource {
+        LocalizedStringResource("code.subtitle", defaultValue: "Sent to \(email).")
+    }
+    static let codeEdit = LocalizedStringResource("code.edit", defaultValue: "Edit")
+    static let codeResendIn = LocalizedStringResource("code.resendIn", defaultValue: "Resend code in")
+    static let codeResend = LocalizedStringResource("code.resend", defaultValue: "Resend code")
+    static let codeLabel = LocalizedStringResource("code.label", defaultValue: "Verification code")
+    static let codeWrong = LocalizedStringResource("code.wrong", defaultValue: "Wrong code. Try again.")
+
     static let profileSetupTitle = LocalizedStringResource("profileSetup.title", defaultValue: "Your profile")
     static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name, photo and @username are visible to people you chat with.")
     //

@@ -49,9 +49,11 @@ struct RootView: View {
                     CreateAccountPage()
                         .navigationDestination(for: AuthRoute.self) { route in
                             switch route {
+                            case .code(let email, let flow):
+                                CodePage(email: email, flow: flow)
                             case .profileSetup:
                                 ProfileSetupPage()
-                            case .code, .signIn, .forgotPassword, .password:
+                            case .signIn, .forgotPassword, .password:
                                 AppText.subhead(Strings.workInProgress)
                             }
                         }
