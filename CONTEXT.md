@@ -7,8 +7,12 @@ A private iPhone messenger: 1:1 and group chats, voice notes, media, 24-hour sto
 ### People
 
 **Account**:
-The person signed in on this device, identified by their Apple ID and session.
+The person signed in on this device, identified by their verified email. They sign in with that email or their @username, plus a password.
 _Avoid_: User, Me
+
+**Verification code**:
+The six-digit code emailed to prove the Account owns its email, at sign-up and when resetting the password.
+_Avoid_: OTP, PIN, token
 
 **Profile**:
 What contacts see of the Account: name, @username, photo and about line.
@@ -19,8 +23,12 @@ The unique @name people use to find an Account: lowercase a–z, 0–9 and _, 3 
 _Avoid_: Handle, nickname
 
 **Contact**:
-Another person the Account can chat with.
+Another person the Account can chat with, found by their @username. Velluto has no phone numbers.
 _Avoid_: Friend, user, peer
+
+**Presence**:
+Whether a Contact is online right now, or when they were last seen.
+_Avoid_: Status, activity
 
 ### Chats
 
@@ -31,6 +39,14 @@ _Avoid_: Conversation (only the name of the screen that shows a Chat), thread, r
 **Group**:
 A Chat of kind group: it has a title and members can be added to it. A Group with only two people in it is still a Group.
 _Avoid_: Group chat as a separate thing, channel
+
+**Message**:
+One thing sent in a Chat, like a line of text or an image. Only the people in the Chat can read it.
+_Avoid_: Post, text (it can be an image)
+
+**Receipt**:
+The Sending, Delivered or Read mark on an outgoing Message.
+_Avoid_: Tick, check, status
 
 **Story**:
 A photo or a line of text shared with contacts that disappears after 24 hours.

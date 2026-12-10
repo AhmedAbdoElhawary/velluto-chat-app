@@ -11,7 +11,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 ## How we work
 
-1. **Order.** We go through Figma section by section (`01 Onboarding` → `10 States`). A **task card** is one screen ID (`1.5 Sign in with Apple`). A **milestone** is one Figma section. Raw UI on mock data, no real backend in v1.
+1. **Order.** We go through Figma section by section (`01 Onboarding` → `10 States`). A **task card** is one screen ID (`1.5 Create account`). A **milestone** is one Figma section. Raw UI on mock data, no real backend in v1.
 2. **I write the code.** When I'm stuck, help one rung at a time: hint → API name → small snippet → full answer only when I ask for it.
 3. **Review** before I move to the next screen or feature. Look for wrong code, a shorter way to build the UI, and anything that breaks the rules below. I want clean code with a clean architecture.
 4. **Quiz** at the end of each milestone: 3 short questions on what it used.
@@ -39,8 +39,8 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 ### Git
 
-- A branch and a PR per task card: `feat/1.5-phone-sign-in`. Other work uses `chore/`, `fix/`, `docs/`.
-- Conventional Commits, scoped by section: `feat(onboarding): add sign in with Apple`.
+- A branch and a PR per task card: `feat/1.5-create-account`. Other work uses `chore/`, `fix/`, `docs/`.
+- Conventional Commits, scoped by section: `feat(onboarding): add email sign-up`.
 - A tag at each milestone end: `m01-onboarding`. `v1.0.0` is saved for the App Store build.
 - `11 Pearl · light theme` isn't a milestone: every screen ships with its Pearl preview.
 
@@ -48,7 +48,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 | Need | Source |
 |---|---|
-| Layout, sizes, colours of a screen | Figma https://www.figma.com/design/8pa0v6RWvKrA2wScZV5quA, page **Screens**, sections `01 Onboarding` … `11 Pearl · light theme`. Figma wins. |
+| Layout, sizes, colours of a screen | Figma https://www.figma.com/design/HywZFFybpDFi3BdMlVfc1K, page **Screens**, sections `01 Onboarding` … `11 Pearl · light theme`. Figma wins. |
 | Motion values, haptic map, copy, screen IDs | `docs/design/` (copied from the design handoff https://claude.ai/artifact/9MyvzeoReQk3nUhX5d627t): `01-foundations`, `02-components`, `03-motion-and-haptics`, `04-screens`, `05-flutter-to-swiftui` |
 | Course and roadmap | Course https://claude.ai/artifact/GaYXYdnq3WkAoqBAPAxnZn, roadmap https://claude.ai/artifact/LCWE6aantftHXNnVXsRz17 |
 | Domain words | `CONTEXT.md` |
@@ -65,7 +65,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 - iPhone only, portrait only. A version that ships with iPad support can't drop it later, so iPad waits for its own milestone.
 - System Liquid Glass on bars and sheets. Glass wins for chrome (nav bar, tab bar, toolbars, sheets) even where Figma or the handoff paints `vSurface`. Figma wins for the content inside.
 - SwiftUI only (no UIKit UI). Apple frameworks only, no third-party dependencies.
-- No backend: mock repos, a mock Sign in with Apple button. No CallKit / WebRTC / push in v1.
+- No backend: mock repos, a mock email sign-up and sign-in. No CallKit / WebRTC / push in v1.
 - No automated tests in v1. After v1, tests go in VellutoDomain only (course assignment 3.3, branch `test/domain`).
 - No iPhone: Simulator only. Wire the haptics anyway.
 - Teach current APIs: `@Observable`, `@State`, `@Environment`, `NavigationStack`. `ObservableObject`, `@Published`, `@StateObject` and `NavigationView` come up only when explaining legacy code.

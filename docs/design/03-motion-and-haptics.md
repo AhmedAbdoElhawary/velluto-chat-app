@@ -61,6 +61,6 @@ Other transitions from the screens:
 | Incoming call ring | `onRingBirth` | `.impact(flexibility: .soft)` |
 | Toggle / select / check | `onToggle` | `.selection` |
 | Failed send toast | `onWrongCode` / `error` | `.error` |
-| Profile done | `success` | `.success` |
+| Password saved (1.8 Done, 1.11 Save) | `success` | `.success` |
 
 Always fire them through `.vHaptic(_:trigger:)`. It checks the Settings → Notifications → **Haptics** toggle (`@AppStorage("velluto.haptics")`).
