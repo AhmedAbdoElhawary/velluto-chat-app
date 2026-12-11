@@ -9,14 +9,23 @@ import Observation
 
 @Observable
 final class AuthViewModel {
-    let emailValidation: EmailValidationUseCase
+    private let emailValidation: EmailValidationUseCase
     init(emailValidation: EmailValidationUseCase) { self.emailValidation = emailValidation }
 
     // ----------------------
     var emailValidationState: AuthState<String> = AuthState.initial
     var toast: AppError?
     // ----------------------
-    func validateEmail(email: String) async {
+    func validateEmail(email: String) -> Bool {
+        do {
+            let _ = try emailValidation.validate(rawEmail: email)
+            return true;
+        } catch {
+           return false
+        }
+    }
+    
+    func sendEmail(email: String) async {
         emailValidationState = .loading
 
         do {
