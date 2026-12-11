@@ -14,13 +14,10 @@ struct CreateAccountPage: View {
     @State private var email: String = ""
     @FocusState private var isFocused: Bool
     private var isValid: Bool { auth.validateEmail(email: email) }
+    private var isLoading: Bool { auth.emailValidationState.isLoading }
 
     var body: some View {
-        let enable =
-            switch auth.emailValidationState {
-            case .success(let value): true
-            default: false
-            }
+        @Bindable var auth = auth
 
         VStack(alignment: .leading, spacing: VSpace.xm) {
             AppText.display(Strings.createAccountTitle, lineLimit: nil)
@@ -63,11 +60,17 @@ struct CreateAccountPage: View {
             }
         }
         .onAppear { isFocused = true }
+        .loadingIndicator(isLoading)
+        .toast($auth.toast)
     }
 
     private func next() {
-        guard auth.validateEmail(email: email) else { return }
-        router.authPath.append(.code(email: email, flow: .signUp))
+        Task {
+            await auth.sendEmail(email: email)
+            if case .success = auth.emailValidationState {
+                router.authPath.append(.code(email: email, flow: .signUp))
+            }
+        }
     }
 }
 
