@@ -10,6 +10,7 @@ import OSLog
 import Supabase
 
 
+// this file mostly create with claude as it give me the most errors that happend with supabase
 extension AppError {
     init(_ error: any Error) {
         switch error {
@@ -18,6 +19,7 @@ extension AppError {
         case let error as URLError: self = AppError(url: error)
         case let error as AuthError: self = AppError(auth: error)
         case let error as PostgrestError: self = AppError(postgrest: error)
+        case let error as StorageError: self = AppError(storage: error)
         default: self = .unknown
         }
     }
@@ -40,8 +42,12 @@ extension AppError {
         case .samePassword: self = .samePassword
         case .emailExists, .userAlreadyExists: self = .alreadyExists
         case .validationFailed: self = .invalidEmail
+         case .otpDisabled, .userNotFound: self = .notFound
+        case .emailNotConfirmed: self = .notConfirmed
         case .overRequestRateLimit, .overEmailSendRateLimit: self = .rateLimited
-        case .sessionNotFound, .refreshTokenNotFound: self = .sessionExpired
+        case .sessionNotFound, .sessionExpired, .refreshTokenNotFound, .refreshTokenAlreadyUsed,
+             .badJWT, .invalidJWT, .reauthenticationNeeded, .reauthenticationNotValid:
+            self = .sessionExpired
         default: self = .unknown
         }
     }
@@ -49,6 +55,17 @@ extension AppError {
     private init(postgrest error: PostgrestError) {
         switch error.code {
         case "23505": self = .alreadyExists
+        case "23514": self = .invalidInput
+        // .single() found no row
+        case "PGRST116": self = .notFound
+        case "PGRST301", "PGRST303": self = .sessionExpired
+        default: self = .unknown
+        }
+    }
+
+    private init(storage error: StorageError) {
+        switch error.statusCode {
+        case "413": self = .tooLarge
         default: self = .unknown
         }
     }
