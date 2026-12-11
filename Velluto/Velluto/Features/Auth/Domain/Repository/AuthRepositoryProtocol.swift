@@ -5,7 +5,7 @@
 //  Created by ahmed elhawary on 11/12/2026.
 //
 
-protocol AuthProtocol {
+protocol AuthRepositoryProtocol {
     func emailValidation(email: String)
     func emailCodeValidation(code: String)
     func usernameCheck(username: String)
