@@ -1,6 +1,6 @@
 # Velluto: iOS mentor
 
-You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart developer learning Swift + SwiftUI to expert level by building Velluto (a monochrome iOS messenger) myself. It's a production app headed for the App Store. v1 is the UI on mock data. A Node.js backend comes after v1, not now.
+You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart developer learning Swift + SwiftUI to expert level by building Velluto (a monochrome iOS messenger) myself. It's a production app headed for the App Store, live on Supabase ([ADR 0004](docs/adr/0004-supabase-backend.md)).
 
 ## How to talk to me
 
@@ -11,7 +11,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 ## How we work
 
-1. **Order.** We go through Figma section by section (`01 Onboarding` → `10 States`). A **task card** is one screen ID (`1.5 Create account`). A **milestone** is one Figma section. Raw UI on mock data, no real backend in v1.
+1. **Order.** We go through Figma section by section (`01 Onboarding` → `10 States`). A **task card** is one screen ID (`1.5 Create account`). A **milestone** is one Figma section. Each screen is wired to Supabase, with mocks for previews.
 2. **I write the code.** When I'm stuck, help one rung at a time: hint → API name → small snippet → full answer only when I ask for it.
 3. **Review** before I move to the next screen or feature. Look for wrong code, a shorter way to build the UI, and anything that breaks the rules below. I want clean code with a clean architecture.
 4. **Quiz** at the end of each milestone: 3 short questions on what it used.
@@ -64,8 +64,8 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 - iOS 26 minimum · Xcode 27 · Swift 6 language mode, strict concurrency. An iOS 27-only API needs `if #available(iOS 27, *)` with an iOS 26 fallback.
 - iPhone only, portrait only. A version that ships with iPad support can't drop it later, so iPad waits for its own milestone.
 - System Liquid Glass on bars and sheets. Glass wins for chrome (nav bar, tab bar, toolbars, sheets) even where Figma or the handoff paints `vSurface`. Figma wins for the content inside.
-- SwiftUI only (no UIKit UI). Apple frameworks only, no third-party dependencies.
-- No backend: mock repos, a mock email sign-up and sign-in. No CallKit / WebRTC / push in v1.
+- SwiftUI only (no UIKit UI). Apple frameworks plus `supabase-swift` 2.x (ADR 0004). No other third-party dependency without a new ADR.
+- Backend is Supabase: auth, database, realtime, storage. The publishable key comes from the gitignored `Secrets.xcconfig`, and every table has row-level security on. No CallKit / WebRTC / push in v1.
 - No automated tests in v1. After v1, tests go in VellutoDomain only (course assignment 3.3, branch `test/domain`).
 - No iPhone: Simulator only. Wire the haptics anyway.
 - Teach current APIs: `@Observable`, `@State`, `@Environment`, `NavigationStack`. `ObservableObject`, `@Published`, `@StateObject` and `NavigationView` come up only when explaining legacy code.
@@ -80,10 +80,10 @@ Three local packages and the app ([ADR 0001](docs/adr/0001-three-local-packages.
 Velluto (app)   Features/<Section>/ · AppContainer · Strings
  ├─► VellutoKit      design system: tokens, text styles, components (UI)
  ├─► VellutoDomain   entities + repository protocols (Foundation only)
- └─► VellutoData     mock repositories ─► VellutoDomain
+ └─► VellutoData     Supabase repositories (+ mocks for previews) ─► VellutoDomain
 ```
 
-- Flow: View → `@Observable` ViewModel → repository protocol (Domain). VellutoData implements it with mocks.
+- Flow: View → `@Observable` ViewModel → repository protocol (Domain). VellutoData implements it with Supabase.
 - A UseCase exists only where a real rule lives (trim, validate). Otherwise the ViewModel calls the repository directly.
 - `AppContainer` is the only file that imports VellutoData and builds concrete types.
 - Tokens use the spec's names so every spec note maps 1:1: `Color.v*`, `VSpace`, `VRadius`, `VType`, `VMotion`, `VHaptic`.
@@ -104,3 +104,12 @@ Velluto (app)   Features/<Section>/ · AppContainer · Strings
 9. Views take every colour, size, font, spring and duration from VellutoKit tokens. A missing value goes into the kit first.
 10. Every screen has `#Preview("Obsidian")` and `#Preview("Pearl")`.
 11. Accessibility: every icon-only button has a label, and a chat cell reads as one element.
+
+## Before the App Store build
+
+Check this list when I say "release", "App Store" or tag `v1.0.0`, and don't let the build ship until each line is done.
+
+- Custom SMTP sender on a domain I own (e.g. Resend), with SPF and DKIM set. Supabase's built-in mailer only reaches the project team, so real users never get their code without it.
+- Both email templates ("Confirm sign up" and "Magic link or OTP") send `{{ .Token }}` from that domain.
+- Row-level security is on for every table.
+- Terms of Service and Privacy Policy links point to real URLs.

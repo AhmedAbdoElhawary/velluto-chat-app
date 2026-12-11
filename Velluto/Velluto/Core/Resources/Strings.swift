@@ -66,7 +66,8 @@ struct Strings {
 
     static let profileSetupTitle = LocalizedStringResource("profileSetup.title", defaultValue: "Your profile")
     static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name, photo and @username are visible to people you chat with.")
-    //
+    
+    // todo: not translated yet
     static let profileName = LocalizedStringResource("profile.name", defaultValue: "Your name")
     static let profileUsername = LocalizedStringResource("profile.username", defaultValue: "username")
     static let profileUsernameFooter = LocalizedStringResource("profile.usernameFooter", defaultValue: "Your @username is how people find you on Velluto.")
@@ -124,5 +125,21 @@ struct Strings {
     static let chatsStartChat = LocalizedStringResource("chats.startChat", defaultValue: "Start a chat")
     static let chatsLoading = LocalizedStringResource("chats.loading", defaultValue: "Loading chats")
     static let message = LocalizedStringResource("message", defaultValue: "Message")
+    
+    // error handler text
+    static let errorOffline = LocalizedStringResource("error.offline", defaultValue: "You're offline. Check your connection and try again.")
+    static let errorRateLimited = LocalizedStringResource("error.rateLimited", defaultValue: "Too many tries. Wait a minute and try again.")
+    static let errorUnknown = LocalizedStringResource("error.unknown", defaultValue: "Something went wrong. Try again.")
+    static let errorInvalidEmail = LocalizedStringResource("error.invalidEmail", defaultValue: "Enter a valid email.")
+    static let errorInvalidCode = LocalizedStringResource("error.invalidCode", defaultValue: "Wrong code. Try again.")
+    static let errorInvalidCredentials = LocalizedStringResource("error.invalidCredentials", defaultValue: "Wrong email or password.")
+    static let errorWeakPassword = LocalizedStringResource("error.weakPassword", defaultValue: "Use at least 8 characters.")
+    static let errorSamePassword = LocalizedStringResource("error.samePassword", defaultValue: "Pick a password you haven't used here.")
+    static let errorAlreadyExists = LocalizedStringResource("error.alreadyExists", defaultValue: "That's already taken.")
+    static let errorNotFound = LocalizedStringResource("error.notFound", defaultValue: "We couldn't find that.")
+    static let errorNotConfirmed = LocalizedStringResource("error.notConfirmed", defaultValue: "Confirm your email first.")
+    static let errorInvalidInput = LocalizedStringResource("error.invalidInput", defaultValue: "Check what you entered and try again.")
+    static let errorTooLarge = LocalizedStringResource("error.tooLarge", defaultValue: "That file is too large.")
+
     //
 }
