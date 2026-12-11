@@ -22,7 +22,7 @@ struct LoadingIndicatorModifier: ViewModifier {
                         .tint(.vTextPrimary)
                         .padding(VSpace.xxl)
                         .background(
-                            .vRaised.opacity(0.15),
+                            .vRaised.opacity(0.2),
                             in: .rect(
                                 cornerRadius: VRadius.card,
                                 style: .continuous
@@ -32,7 +32,7 @@ struct LoadingIndicatorModifier: ViewModifier {
                             RoundedRectangle(
                                 cornerRadius: VRadius.card,
                                 style: .continuous
-                            ).strokeBorder(.vHairline.opacity(0.1), lineWidth: VSize.outline)
+                            ).strokeBorder(.vHairline.opacity(0.2), lineWidth: VSize.outline)
                         }
                         .transition(
                             reduceMotion
@@ -57,4 +57,12 @@ extension View {
             .loadingIndicator(true)
     }
     .preferredColorScheme(.dark)
+}
+
+#Preview("Pearl") {
+    NavigationStack {
+        Text("")
+            .loadingIndicator(true)
+    }
+    .preferredColorScheme(.light)
 }
