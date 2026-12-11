@@ -18,4 +18,8 @@ public enum AppError: Error {
     case weakPassword
     case samePassword
     case alreadyExists
+    case notFound
+    case notConfirmed
+    case invalidInput
+    case tooLarge
 }
