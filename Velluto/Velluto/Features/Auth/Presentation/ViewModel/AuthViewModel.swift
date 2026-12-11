@@ -5,21 +5,30 @@
 //  Created by ahmed elhawary on 11/12/2026.
 //
 
+import Observation
+
+@Observable
 final class AuthViewModel {
-    let auth: AuthRepositoryProtocol
-    init(auth: AuthRepositoryProtocol) { self.auth = auth }
+    let emailValidation: EmailValidationUseCase
+    init(emailValidation: EmailValidationUseCase) { self.emailValidation = emailValidation }
 
     // ----------------------
-    lazy var emailValidationState: AuthState<String, String> = AuthState.initial
+    var emailValidationState: AuthState<String> = AuthState.initial
+    var toast: AppError?
     // ----------------------
     func validateEmail(email: String) async {
-        emailValidationState = AuthState.loading
-        
+        emailValidationState = .loading
+
         do {
-            let valid = try await auth.emailValidation(email: email)
-            emailValidationState = AuthState.success(value: "valid")
+            let valid = try await emailValidation.callback(rawEmail: email)
+            emailValidationState = .success(value: valid)
+            
+        } catch .invalidEmail {
+            emailValidationState = .failed(reason: .invalidEmail)
+
         } catch {
-            emailValidationState = AuthState.failed(reason: "")
+            emailValidationState = .initial
+            toast = error
         }
     }
 }
