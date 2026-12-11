@@ -11,13 +11,19 @@ enum EmailError: Error { case empty, invalidFormat }
 struct EmailValidationUseCase {
     let auth: AuthRepositoryProtocol
 
-    func callback(rawEmail: String) async throws(AppError) -> String {
+    func validate(rawEmail: String) throws(AppError) -> String {
 
         let email = rawEmail.trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased()
         
         guard email.isEmailValid() else { throw .invalidEmail }
 
+        return email
+    }
+    
+    func callback(rawEmail: String) async throws(AppError) -> String {
+        let email = try validate(rawEmail: rawEmail)
+        
         try await auth.emailValidation(email: rawEmail)
 
         return email
