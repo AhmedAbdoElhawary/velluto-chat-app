@@ -136,6 +136,10 @@ struct Strings {
     static let errorWeakPassword = LocalizedStringResource("error.weakPassword", defaultValue: "Use at least 8 characters.")
     static let errorSamePassword = LocalizedStringResource("error.samePassword", defaultValue: "Pick a password you haven't used here.")
     static let errorAlreadyExists = LocalizedStringResource("error.alreadyExists", defaultValue: "That's already taken.")
+    static let errorNotFound = LocalizedStringResource("error.notFound", defaultValue: "We couldn't find that.")
+    static let errorNotConfirmed = LocalizedStringResource("error.notConfirmed", defaultValue: "Confirm your email first.")
+    static let errorInvalidInput = LocalizedStringResource("error.invalidInput", defaultValue: "Check what you entered and try again.")
+    static let errorTooLarge = LocalizedStringResource("error.tooLarge", defaultValue: "That file is too large.")
 
     //
 }
