@@ -150,7 +150,7 @@ public enum TextRole: CaseIterable {
     case largeTitle, boldDisplay, display, storyCaption, headerName, subName,
         wordmark
     case headline,subHeadline, message, subhead, footnote, caption, button
-    case timestamp, timer, code
+    case timestamp, receipt, timer, code
 
     var font: Font {
         switch self {
@@ -173,6 +173,7 @@ public enum TextRole: CaseIterable {
         case .button: Font.system(size: 13, weight: .semibold)
 
         case .timestamp: Font.system(.caption, design: .monospaced)
+        case .receipt: Font.system(.caption2, design: .monospaced)
         case .timer: Font.system(.body, design: .monospaced)
         case .code: Font.system(.title, design: .monospaced)
         }
@@ -192,7 +193,7 @@ public enum TextRole: CaseIterable {
     var tone: TextTone {
         switch self {
 
-        case .wordmark, .subhead, .footnote, .caption, .timestamp: .secondary
+        case .wordmark, .subhead, .footnote, .caption, .timestamp, .receipt: .secondary
         case .button: .onAccent
         default: .primary
         }

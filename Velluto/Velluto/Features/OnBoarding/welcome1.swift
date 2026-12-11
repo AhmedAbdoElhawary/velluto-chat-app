@@ -17,6 +17,8 @@ struct Welcome1: View {
             content: VStack {
                 ChatBubble(Strings.welcome1Bubble1)
                 ChatBubble(Strings.welcome1Bubble2, isSent: true)
+                ReceiptLine(Strings.receiptRead)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
 
         )

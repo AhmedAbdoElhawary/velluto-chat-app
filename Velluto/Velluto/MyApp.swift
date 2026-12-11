@@ -46,9 +46,20 @@ struct RootView: View {
 
             case .auth:
                 NavigationStack(path: $router.authPath) {
-                    AppleSignInPage()
-                        .navigationDestination(for: AuthRoute.self) { _ in
-                            ProfileSetupPage()
+                    CreateAccountPage()
+                        .navigationDestination(for: AuthRoute.self) { route in
+                            switch route {
+                            case .code(let email, let flow):
+                                CodePage(email: email, flow: flow)
+                            case .profileSetup:
+                                ProfileSetupPage()
+                            case .password(let flow):
+                                PasswordPage(flow: flow)
+                            case .signIn:
+                                SignInPage()
+                            case .forgotPassword:
+                                ForgotPasswordPage()
+                            }
                         }
                 }
                 .tint(.vAccent)

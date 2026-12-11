@@ -11,7 +11,17 @@ enum AppPhase {
     case splash, onBoadring, auth, main
 }
 
-enum AuthRoute: Hashable { case profileSetup }
+enum CodeFlow: Hashable { case signUp, reset }
+enum PasswordFlow: Hashable {
+    case create
+    case reset(email: String)
+}
+
+enum AuthRoute: Hashable {
+    case code(email: String, flow: CodeFlow)
+    case profileSetup, signIn, forgotPassword
+    case password(PasswordFlow)
+}
 enum HomeRoute: Hashable {
     case chat; case chatInfo;
     case settings; case themePage; case blockedUsers;

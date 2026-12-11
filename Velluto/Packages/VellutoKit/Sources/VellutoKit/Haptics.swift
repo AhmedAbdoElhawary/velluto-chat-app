@@ -19,7 +19,7 @@ public enum VHaptic {
     public static let onRingBirth = soft
     public static let onToggle = selection
     public static let onWrongCode = error
-    public static let onProfileDone = success
+    public static let onPasswordSaved = success
 }
 
 public extension View {

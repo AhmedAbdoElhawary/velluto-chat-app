@@ -8,8 +8,41 @@
 import SwiftUI
 import VellutoKit
 
+private enum AppTheme: CaseIterable {
+    case obsidian, pearl, automatic
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .obsidian: Strings.themeObsidian
+        case .pearl: Strings.themePearl
+        case .automatic: Strings.themeAutomatic
+        }
+    }
+
+    /// nil follows the system, same value `.preferredColorScheme` takes
+    var scheme: ColorScheme? {
+        switch self {
+        case .obsidian: .dark
+        case .pearl: .light
+        case .automatic: nil
+        }
+    }
+}
+
+private enum AppIcon: CaseIterable {
+    case obsidian, pearl, graphite
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .obsidian: Strings.themeObsidian
+        case .pearl: Strings.themePearl
+        case .graphite: Strings.appIconGraphite
+        }
+    }
+}
+
 struct ThemePage: View {
-    @State private var theme: AppTheme = .obsidian
+    @State private var theme: AppTheme = .automatic
     @State private var textSize: Double = 3
     @State private var icon: AppIcon = .obsidian
 
@@ -70,39 +103,7 @@ struct ThemePage: View {
                 AppText.headerName(Strings.settingsAppearance)
             }
         }
-    }
-}
-
-private enum AppTheme: CaseIterable {
-    case obsidian, pearl, automatic
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .obsidian: Strings.themeObsidian
-        case .pearl: Strings.themePearl
-        case .automatic: Strings.themeAutomatic
-        }
-    }
-
-    /// nil follows the system, same value `.preferredColorScheme` takes
-    var scheme: ColorScheme? {
-        switch self {
-        case .obsidian: .dark
-        case .pearl: .light
-        case .automatic: nil
-        }
-    }
-}
-
-private enum AppIcon: CaseIterable {
-    case obsidian, pearl, graphite
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .obsidian: Strings.themeObsidian
-        case .pearl: Strings.themePearl
-        case .graphite: Strings.appIconGraphite
-        }
+        .preferredColorScheme(theme.scheme)
     }
 }
 

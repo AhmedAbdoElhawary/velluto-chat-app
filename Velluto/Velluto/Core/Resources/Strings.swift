@@ -13,9 +13,10 @@ struct Strings {
     static let skip = LocalizedStringResource("skip", defaultValue: "Skip")
 
     static let welcome1Title = LocalizedStringResource("welcome1.title", defaultValue: "Conversations,\nkept close.")
-    static let welcome1Subtitle = LocalizedStringResource("welcome1.subtitle", defaultValue: "Messages, voice and calls with the people who matter, in one quiet place.")
+    static let welcome1Subtitle = LocalizedStringResource("welcome1.subtitle", defaultValue: "Messages, photos and GIFs with the people who matter, in one quiet place.")
     static let welcome1Bubble1 = LocalizedStringResource("welcome1.bubble1", defaultValue: "Dinner on Friday?")
     static let welcome1Bubble2 = LocalizedStringResource("welcome1.bubble2", defaultValue: "Only if it's Volta.")
+    static let receiptRead = LocalizedStringResource("receipt.read", defaultValue: "Read")
 
     static let welcome2Title = LocalizedStringResource("welcome2.title", defaultValue: "React in\na single tap.")
     static let welcome2Subtitle = LocalizedStringResource("welcome2.subtitle", defaultValue: "Long-press any message to react, reply, forward or star it.")
@@ -27,6 +28,7 @@ struct Strings {
     static let continueText = LocalizedStringResource("continue", defaultValue: "Continue")
     static let getStarted = LocalizedStringResource("getStarted", defaultValue: "Get started")
     static let done = LocalizedStringResource("done", defaultValue: "Done")
+    static let save = LocalizedStringResource("save", defaultValue: "Save")
 
     static let workInProgress = LocalizedStringResource("placeholder.wip", defaultValue: "Work in progress")
 
@@ -35,11 +37,32 @@ struct Strings {
     static let tabCalls = LocalizedStringResource("tab.calls", defaultValue: "Calls")
     static let tabSettings = LocalizedStringResource("tab.settings", defaultValue: "Settings")
 
-    static let signInTitle = LocalizedStringResource("signIn.title", defaultValue: "Welcome to Velluto")
-    static let signInSubtitle = LocalizedStringResource("signIn.subtitle", defaultValue: "Sign in with your Apple ID. No phone number, no passwords.")
-    static let signInApple = LocalizedStringResource("signIn.apple", defaultValue: "Continue with Apple")
+    static let createAccountTitle = LocalizedStringResource("createAccount.title", defaultValue: "Welcome to Velluto")
+    static let createAccountSubtitle = LocalizedStringResource("createAccount.subtitle", defaultValue: "Enter your email and we'll send you a six-digit code.")
     // TODO(ahmed): swap both placeholder links for the real terms and privacy pages, also in the ar column, App Review opens them.
-    static let signInTerms = LocalizedStringResource("signIn.terms", defaultValue: "By continuing you agree to the [Terms of Service](https://velluto.app/terms) and [Privacy Policy](https://velluto.app/privacy).")
+    static let createAccountTerms = LocalizedStringResource("createAccount.terms", defaultValue: "By continuing you agree to the [Terms of Service](https://velluto.app/terms) and [Privacy Policy](https://velluto.app/privacy).")
+    static let signIn = LocalizedStringResource("signIn", defaultValue: "Sign in")
+    static let fieldEmail = LocalizedStringResource("field.email", defaultValue: "Email")
+
+    static let welcomeBackTitle = LocalizedStringResource("welcomeBack.title", defaultValue: "Welcome back")
+    static let welcomeBackSubtitle = LocalizedStringResource("welcomeBack.subtitle", defaultValue: "Sign in with your email or @username.")
+    static let welcomeBackForgot = LocalizedStringResource("welcomeBack.forgot", defaultValue: "Forgot password?")
+    static let welcomeBackWrong = LocalizedStringResource("welcomeBack.wrong", defaultValue: "Wrong email, @username or password.")
+    static let fieldEmailOrUsername = LocalizedStringResource("field.emailOrUsername", defaultValue: "Email or @username")
+
+    static let forgotTitle = LocalizedStringResource("forgot.title", defaultValue: "Reset password")
+    static let forgotSubtitle = LocalizedStringResource("forgot.subtitle", defaultValue: "Enter your email and we'll send you a code.")
+    static let forgotSendCode = LocalizedStringResource("forgot.sendCode", defaultValue: "Send code")
+
+    static let codeTitle = LocalizedStringResource("code.title", defaultValue: "Enter the code")
+    static func codeSubtitle(_ email: String) -> LocalizedStringResource {
+        LocalizedStringResource("code.subtitle", defaultValue: "Sent to \(email).")
+    }
+    static let codeEdit = LocalizedStringResource("code.edit", defaultValue: "Edit")
+    static let codeResendIn = LocalizedStringResource("code.resendIn", defaultValue: "Resend code in")
+    static let codeResend = LocalizedStringResource("code.resend", defaultValue: "Resend code")
+    static let codeLabel = LocalizedStringResource("code.label", defaultValue: "Verification code")
+    static let codeWrong = LocalizedStringResource("code.wrong", defaultValue: "Wrong code. Try again.")
 
     static let profileSetupTitle = LocalizedStringResource("profileSetup.title", defaultValue: "Your profile")
     static let profileSetupSubtitle = LocalizedStringResource("profileSetup.subtitle", defaultValue: "Your name, photo and @username are visible to people you chat with.")
@@ -49,6 +72,17 @@ struct Strings {
     static let profileUsernameFooter = LocalizedStringResource("profile.usernameFooter", defaultValue: "Your @username is how people find you on Velluto.")
     static let profilePhoto = LocalizedStringResource("profile.photo", defaultValue: "Choose profile photo")
     static let profileAbout = LocalizedStringResource("profile.about", defaultValue: "About (optional)")
+
+    static let passwordCreateTitle = LocalizedStringResource("password.createTitle", defaultValue: "Create a password")
+    static let passwordCreateSubtitle = LocalizedStringResource("password.createSubtitle", defaultValue: "You'll sign in with your email or @username and this password.")
+    static let passwordNewTitle = LocalizedStringResource("password.newTitle", defaultValue: "New password")
+    static func passwordNewSubtitle(_ email: String) -> LocalizedStringResource {
+        LocalizedStringResource("password.newSubtitle", defaultValue: "Choose a new password for \(email).")
+    }
+    static let passwordFooter = LocalizedStringResource("password.footer", defaultValue: "At least 8 characters.")
+    static let passwordShow = LocalizedStringResource("password.show", defaultValue: "Show password")
+    static let passwordHide = LocalizedStringResource("password.hide", defaultValue: "Hide password")
+    static let fieldPassword = LocalizedStringResource("field.password", defaultValue: "Password")
     static let velluto = LocalizedStringResource("appname", defaultValue: "Velluto")
     static let search = LocalizedStringResource("search", defaultValue: "Search")
 

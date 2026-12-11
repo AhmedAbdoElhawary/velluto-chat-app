@@ -11,6 +11,7 @@ import VellutoKit
 struct SettingsPage: View {
     @State private var notifications: Bool = true
     @State private var isDeleting: Bool = false
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         ScrollView {
@@ -56,12 +57,18 @@ struct SettingsPage: View {
                 }
 
                 SettingsGroup {
-                    SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut) {}
-
+                    Button {
+                        router.homePath.removeAll()
+                        router.authPath.removeAll()
+                        router.phase = .onBoadring
+                    } label: {
+                        SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut){}
+                    }
+                    
                     Button {
                         isDeleting = true
                     } label: {
-                        SettingsRow(Strings.settingsDelete,titleTone: .error, icon: VImagePath.delete) {}
+                        SettingsRow(Strings.settingsDelete,titleTone: .error, icon: VImagePath.delete){}
                     }
                 }
             }
@@ -185,15 +192,17 @@ private struct Chevron: View {
 }
 
 #Preview("Obsidian") {
-    NavigationStack {
         SettingsPage()
-    }
-    .preferredColorScheme(.dark)
+            .environment(AppRouter())
+            .preferredColorScheme(.dark)
+
+  
 }
 
 #Preview("Pearl") {
-    NavigationStack {
         SettingsPage()
-    }
-    .preferredColorScheme(.light)
+            .environment(AppRouter())
+            .preferredColorScheme(.light)
+
+    
 }

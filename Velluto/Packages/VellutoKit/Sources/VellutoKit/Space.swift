@@ -30,6 +30,7 @@ public enum VRadius {
 
 public enum VSize {
     public static let xs: CGFloat = 4
+    public static let receiptDot: CGFloat = 6
     public static let s: CGFloat = 8
     public static let xm: CGFloat = 12
     public static let m: CGFloat = 16

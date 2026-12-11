@@ -44,7 +44,7 @@ struct ChatPage: View {
 
                 GeometryReader { proxy in
 
-                    let messagePadding = proxy.size.width / 3
+                    let messagePadding = proxy.size.width / 4
 
                     SingleMessage(
                         message: messages[index],
@@ -152,20 +152,26 @@ private struct Messages: View {
     var body: some View {
         GeometryReader { proxy in
 
-            let messagePadding = proxy.size.width / 3
+            let messagePadding = proxy.size.width / 4
 
             ScrollViewReader { scrollProxy in
                 List(Array(messages.enumerated()), id: \.offset) {
                     index,
                     chat in
 
-                    SingleMessage(
-                        message: chat,
-                        index: index,
-                        messagePadding: messagePadding
-                    )
+                    VStack {
+                        if index % 5 == 0 { MessageDate() }
+                        if index % 7 == 0 { NewDivider() }
+                        SingleMessage(
+                            message: chat,
+                            index: index,
+                            messagePadding: messagePadding
+                        )
+                    }
                     .listRowInsets(.vertical, VSpace.xs)
                     .listRowInsets(.horizontal, VSpace.m)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                     .onLongPressGesture {
                         withAnimation(
                             .spring(response: 0.35, dampingFraction: 0.8)
@@ -188,6 +194,35 @@ private struct Messages: View {
     }
 }
 
+private struct MessageDate: View {
+
+    var body: some View {
+        Text("YESTERDAY")
+            .padding(.top, VSpace.xm)
+            .font(.system(size: 14))
+            .foregroundColor(.vTextSecondary)
+            .fontWeight(.regular)
+    }
+}
+private struct NewDivider: View {
+
+    var body: some View {
+        HStack {
+            Rectangle()
+                .fill(.vGlow)
+                .frame(height: 1)
+
+            Text("New")
+                .font(
+                    .system(size: VSpace.xm, weight: .bold)
+                )
+
+            Rectangle()
+                .fill(.vGlow)
+                .frame(height: 1)
+        }
+    }
+}
 private struct SingleMessage: View {
     let message: String
     let index: Int
@@ -195,55 +230,118 @@ private struct SingleMessage: View {
     var highlightedMessageIndex: Int?
     var maxLines: Int? = nil
 
+    @State var reactions: Reactions? = .heart
+
     var body: some View {
 
         let iAmSender = index % 2 == 0
 
         VStack {
             if highlightedMessageIndex != nil {
-                ReactionBar(reactions: .heart) { reac in
-
+                ReactionBar(reactions: reactions) { reac in
+                    reactions = reac
                 }
             }
 
-            ChatBubble(message, isSent: iAmSender, maxLines: maxLines)
-                .id(index)
+            let bubble = Bubble(
+                message: message,
+                index: index,
+                maxLines: maxLines,
+                reactions: $reactions
+            )
 
-            if highlightedMessageIndex != nil {
-                VStack(spacing: 0) {
-                    PopupInstructionRow(
-                        message: "Reply",
-                        iconName: "arrowshape.turn.up.left"
-                    )
-                    Divider()
-
-                    PopupInstructionRow(message: "Copy", iconName: "doc.on.doc")
-                    Divider()
-
-                    PopupInstructionRow(message: "Star", iconName: "star")
-                    Divider()
-
-                    PopupInstructionRow(
-                        message: "Report",
-                        iconName: "exclamationmark.triangle"
-                    )
-                    Divider()
-
-                    PopupInstructionRow(message: "Delete", iconName: "trash")
-                }
-                .background(.vRaised, in: .rect(cornerRadius: VRadius.button))
-                .overlay {
-                    RoundedRectangle(cornerRadius: VRadius.button)
-                        .stroke(.vHairline, lineWidth: 1)
-                }
+            if iAmSender {
+                bubble
+            } else {
+                GroupBubble { bubble }
             }
+
+            if highlightedMessageIndex != nil { DropMenuOfHighlightedMessage() }
 
         }
         .padding(iAmSender ? .leading : .trailing, messagePadding)
 
-        .listRowSeparator(.hidden)
-        .listRowBackground(Color.clear)
+    }
+}
 
+private struct GroupBubble<Content: View>: View {
+    @ViewBuilder let bubble: Content
+
+    var body: some View {
+        HStack(alignment: .bottom) {
+            UserImage(size: .verySmall)
+                .padding(.bottom, VSpace.m)
+
+            VStack(alignment: .leading, spacing: VSpace.xs) {
+                Text("Giulia")
+                    .font(.system(size: VSpace.xm, weight: .bold))
+                    .foregroundColor(.vTextSecondary)
+
+                bubble
+            }
+        }
+    }
+}
+
+private struct Bubble: View {
+    let message: String
+    let index: Int
+    var maxLines: Int? = nil
+
+    @Binding var reactions: Reactions?
+
+    var body: some View {
+        let iAmSender = index % 2 == 0
+
+        ChatBubble(message, isSent: iAmSender, maxLines: maxLines)
+            .padding(iAmSender ? .leading : .trailing, VSpace.s)
+            .padding(.bottom, VSpace.m)
+            .id(index)
+            .overlay(
+                alignment: iAmSender ? .bottomLeading : .bottomTrailing
+            ) {
+                if let reac = reactions?.imagePath {
+                    Image(systemName: reac)
+                        .font(.system(size: VSpace.xm))
+                        .padding(.vertical, VSpace.xs)
+                        .padding(.horizontal, VSpace.xm)
+                        .background(.vRaised, in: .capsule)
+                        .padding(2)
+                        .background(.vBackground, in: .capsule)
+
+                }
+            }
+    }
+}
+
+private struct DropMenuOfHighlightedMessage: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            PopupInstructionRow(
+                message: "Reply",
+                iconName: "arrowshape.turn.up.left"
+            )
+            Divider()
+
+            PopupInstructionRow(message: "Copy", iconName: "doc.on.doc")
+            Divider()
+
+            PopupInstructionRow(message: "Star", iconName: "star")
+            Divider()
+
+            PopupInstructionRow(
+                message: "Report",
+                iconName: "exclamationmark.triangle"
+            )
+            Divider()
+
+            PopupInstructionRow(message: "Delete", iconName: "trash")
+        }
+        .background(.vRaised, in: .rect(cornerRadius: VRadius.button))
+        .overlay {
+            RoundedRectangle(cornerRadius: VRadius.button)
+                .stroke(.vHairline, lineWidth: 1)
+        }
     }
 }
 
