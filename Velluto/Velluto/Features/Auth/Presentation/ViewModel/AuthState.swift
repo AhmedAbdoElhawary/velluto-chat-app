@@ -11,3 +11,9 @@ enum AuthState<S> {
     case success(value: S)
     case failed(reason: AppError)
 }
+
+extension AuthState {
+    var isLoading: Bool {
+        if case .loading = self { true } else { false }
+    }
+}
