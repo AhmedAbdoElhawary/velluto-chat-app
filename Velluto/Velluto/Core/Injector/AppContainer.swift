@@ -6,5 +6,6 @@
 //
 
 final class AppContainer {
-    let auth: AuthRepositoryProtocol = AuthRepositoryImpl()
+    let auth: AuthRepositoryProtocol = AuthRepositoryImpl(client: SupabaseClient)
+    let emailValidUseCase: AuthViewModel = AuthViewModel(emailValidation: EmailValidationUseCase(auth: auth))
 }
