@@ -22,6 +22,10 @@ extension AppError {
         case .weakPassword: Strings.errorWeakPassword
         case .samePassword: Strings.errorSamePassword
         case .alreadyExists: Strings.errorAlreadyExists
+        case .notFound: Strings.errorNotFound
+        case .notConfirmed: Strings.errorNotConfirmed
+        case .invalidInput: Strings.errorInvalidInput
+        case .tooLarge: Strings.errorTooLarge
         }
     }
 }
