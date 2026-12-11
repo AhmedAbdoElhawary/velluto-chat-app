@@ -14,11 +14,12 @@ final class AuthViewModel {
     // ----------------------
     func validateEmail(email: String) async {
         emailValidationState = AuthState.loading
+        
         do {
             let valid = try await auth.emailValidation(email: email)
+            emailValidationState = AuthState.success(value: "valid")
         } catch {
-
+            emailValidationState = AuthState.failed(reason: "")
         }
-
     }
 }
