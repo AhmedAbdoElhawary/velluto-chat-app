@@ -20,9 +20,9 @@ struct LoadingIndicatorModifier: ViewModifier {
                 if isLoading {
                     ProgressView()
                         .tint(.vTextPrimary)
-                        .padding(VSpace.x24)
+                        .padding(VSpace.xxl)
                         .background(
-                            .vRaised,
+                            .vRaised.opacity(0.15),
                             in: .rect(
                                 cornerRadius: VRadius.card,
                                 style: .continuous
@@ -32,7 +32,7 @@ struct LoadingIndicatorModifier: ViewModifier {
                             RoundedRectangle(
                                 cornerRadius: VRadius.card,
                                 style: .continuous
-                            ).strokeBorder(.vHairline, lineWidth: VSize.outline)
+                            ).strokeBorder(.vHairline.opacity(0.1), lineWidth: VSize.outline)
                         }
                         .transition(
                             reduceMotion
@@ -49,4 +49,12 @@ extension View {
     func loadingIndicator(_ isLoading: Bool) -> some View {
         modifier(LoadingIndicatorModifier(isLoading: isLoading))
     }
+}
+
+#Preview("Obsidian") {
+    NavigationStack {
+        Text("")
+            .loadingIndicator(true)
+    }
+    .preferredColorScheme(.dark)
 }
