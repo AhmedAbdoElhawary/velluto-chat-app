@@ -6,13 +6,13 @@
 //
 
 protocol AuthRepositoryProtocol {
-    func emailValidation(email: String)
-    func emailCodeValidation(code: String)
-    func usernameCheck(username: String)
-    func createAccount(user: User)
+    func emailValidation(email: String) async throws
+    func emailCodeValidation(code: String) async throws
+    func usernameCheck(username: String) async throws
+    func createAccount(user: User) async throws
 
-    func login(usernameOrEmail: String, password: String)
-    func forgetPassword(email: String)
-    func forgetPasswordCode(code: String)
-    func newPassword(email: String, passowrd: String)
+    func login(usernameOrEmail: String, password: String) async throws
+    func forgetPassword(email: String) async throws
+    func forgetPasswordCode(code: String) async throws
+    func newPassword(email: String, passowrd: String) async throws
 }
