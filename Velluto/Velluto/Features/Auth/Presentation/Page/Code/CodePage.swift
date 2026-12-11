@@ -17,7 +17,6 @@ struct CodePage: View {
     let email: String
     let flow: CodeFlow
 
-    /// supabase lets the same user ask for a new code only every 60s
     private static let resendSeconds = 60
 
     var body: some View {
