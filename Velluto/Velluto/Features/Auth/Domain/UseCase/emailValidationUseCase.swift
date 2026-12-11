@@ -7,19 +7,19 @@
 
 import Foundation
 
-enum EmailError: Error {case empty, invalidFormat}
+enum EmailError: Error { case empty, invalidFormat }
 struct EmailValidationUseCase {
     let auth: AuthRepositoryProtocol
 
-    func callback(rawEmail: String) async throws -> String {
+    func callback(rawEmail: String) async throws(AppError) -> String {
+
+        let email = rawEmail.trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
         
-        let email = rawEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard email.isEmailValid() else{
-            
-        }
-        
+        guard email.isEmailValid() else { throw .invalidEmail }
+
         try await auth.emailValidation(email: rawEmail)
-        
-        return ""
+
+        return email
     }
 }
