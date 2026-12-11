@@ -5,14 +5,20 @@
 //  Created by ahmed elhawary on 11/12/2026.
 //
 
-final class AuthState{
+final class AuthViewModel {
     let auth: AuthRepositoryProtocol
-    
-    init(auth: AuthRepositoryProtocol) {
-        self.auth = auth
-    }
-    
-    func validateEmail(email: String){
-        
+    init(auth: AuthRepositoryProtocol) { self.auth = auth }
+
+    // ----------------------
+    lazy var emailValidationState: AuthState<String, String> = AuthState.initial
+    // ----------------------
+    func validateEmail(email: String) async {
+        emailValidationState = AuthState.loading
+        do {
+            let valid = try await auth.emailValidation(email: email)
+        } catch {
+
+        }
+
     }
 }
