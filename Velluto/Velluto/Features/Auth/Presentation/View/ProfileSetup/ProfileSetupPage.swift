@@ -29,12 +29,16 @@ struct ProfileSetupPage: View {
     }
 
     private var subMessage: (LocalizedStringResource, TextTone?) {
+        
         return switch field {
         case .name: ("", nil)
         case .username:
             switch auth.usernameState {
             case .failed(let value):
                 (value.message ?? Strings.errorUnknown, .error)
+            case .success(false):
+                (Strings.usernameExist, .error)
+
             default:
                 ("", nil)
 
@@ -132,25 +136,21 @@ struct ProfileSetupPage: View {
                     .focused($field, equals: .username)
                     .submitLabel(.next)
                     .onSubmit { field = .about }
-                    .onChange(of: username) { _, typed in
-                        Task {
-                            await auth.checkUsername(typed)
-                        }
+//                    .onChange(of: username) { _, typed in
+//
+//                    }
+                    .task(id: username) {
+                        await auth.checkUsername(username)
+
                     }
 
-                    // todo: handle this
                     switch auth.usernameState {
                     case .loading: ProgressView()
+                    case .success(true):
+                        Image(systemName: VImagePath.checkCircle)
+                            .foregroundStyle(.vAccent)
 
-                    case .success(let value):
-                        if value {
-                            Image(systemName: "checkmark.circle.fill")
-                                .backgroundStyle(.green)
-                        } else {
-                            Text("")
-                        }
-
-                    default: Text("")
+                    default: EmptyView()
                     }
 
                 }
@@ -186,7 +186,6 @@ struct ProfileSetupPage: View {
         .background(.vBackground)
         .onAppear { field = .name }
         .task(id: photo) { await fetchImage() }
-
 
     }
 
