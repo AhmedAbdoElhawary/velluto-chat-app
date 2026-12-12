@@ -12,7 +12,7 @@ struct UsernameAvailableUseCase {
 
     func callback(username: String) async throws(AppError) -> Bool {
         guard username.isUsernameValid else {
-            throw .custom(error: Strings.errorUnknown)
+            throw .custom(error: Strings.usernameInvalid)
         }
         let isValid = try await auth.isUsernameAvailable(username: username)
 
