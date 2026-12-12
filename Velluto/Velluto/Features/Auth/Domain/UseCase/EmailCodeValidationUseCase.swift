@@ -19,6 +19,5 @@ struct EmailCodeValidationUseCase {
     func callback(email: String, code: String) async throws(AppError) -> Bool {
         let code = try validate(code: code)
         return try await auth.emailCodeValidation(email: email, code: code)
-//         try await auth.accountStatus()
     }
 }
