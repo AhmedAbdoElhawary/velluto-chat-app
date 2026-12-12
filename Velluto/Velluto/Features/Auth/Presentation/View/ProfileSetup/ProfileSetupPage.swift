@@ -20,6 +20,8 @@ struct ProfileSetupPage: View {
     @State private var isPicking = false
     @State private var photo: PhotosPickerItem?
     @State private var image: Image?
+    @State private var imageData: Data?
+    
     private var isUsernameAvialable: Bool {
         if case .success(let value) = auth.usernameState {
             value
@@ -29,7 +31,7 @@ struct ProfileSetupPage: View {
     }
 
     private var subMessage: (LocalizedStringResource, TextTone?) {
-        
+
         return switch field {
         case .name: ("", nil)
         case .username:
@@ -136,9 +138,9 @@ struct ProfileSetupPage: View {
                     .focused($field, equals: .username)
                     .submitLabel(.next)
                     .onSubmit { field = .about }
-//                    .onChange(of: username) { _, typed in
-//
-//                    }
+                    //                    .onChange(of: username) { _, typed in
+                    //
+                    //                    }
                     .task(id: username) {
                         await auth.checkUsername(username)
 
@@ -203,9 +205,20 @@ struct ProfileSetupPage: View {
         )
         if let thumbnail = await picked.byPreparingThumbnail(ofSize: size) {
             image = Image(uiImage: thumbnail)
+            imageData = thumbnail.jpegData(compressionQuality: 0.8)
         }
     }
     private func next() {
+        Task {
+            await auth.createProfile(
+                UserProfileSetup(
+                    image: imageData,
+                    name: name,
+                    username: username,
+                    about: about
+                )
+            )
+        }
         guard isComplete else { return }
         router.authPath.append(.password(.create))
     }
