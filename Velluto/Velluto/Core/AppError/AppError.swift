@@ -5,7 +5,9 @@
 //  Created by ahmed elhawary on 11/12/2026.
 //
 
-public enum AppError: Error {
+import Foundation
+
+public enum AppError: Error, Equatable {
     case offline
     case rateLimited
     case sessionExpired
@@ -22,4 +24,5 @@ public enum AppError: Error {
     case notConfirmed
     case invalidInput
     case tooLarge
+    case custom(error: LocalizedStringResource)
 }
