@@ -140,6 +140,8 @@ struct Strings {
     static let errorNotConfirmed = LocalizedStringResource("error.notConfirmed", defaultValue: "Confirm your email first.")
     static let errorInvalidInput = LocalizedStringResource("error.invalidInput", defaultValue: "Check what you entered and try again.")
     static let errorTooLarge = LocalizedStringResource("error.tooLarge", defaultValue: "That file is too large.")
+    static let usernameExist = LocalizedStringResource("username.exist", defaultValue: "Username already exist.")
+//    static let usernameMessageError = LocalizedStringResource("username.error", defaultValue: "Username length has to be more than 3")
 
     //
 }
