@@ -64,6 +64,7 @@ struct RootView: View {
                         }
                 }
                 .environment(auth)
+                .toast($auth.toast)
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
