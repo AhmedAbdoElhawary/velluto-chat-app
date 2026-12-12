@@ -12,19 +12,18 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
     init(data: AuthDataSource) { self.data = data }
 
     func emailValidation(email: String) async throws(AppError) {
-//        try await withAppError {
-//            try await self.data.emailValidation(email: email)
-//        }
+        try await withAppError {
+            try await self.data.emailValidation(email: email)
+        }
     }
 
     func emailCodeValidation(email: String, code: String) async throws(AppError) -> Bool
     {
-//        let result = try await withAppError {
-//            try await self.data.emailCodeValidation(email: email, code: code)
-//        }
+        let result = try await withAppError {
+            try await self.data.emailCodeValidation(email: email, code: code)
+        }
         
-//        return result.session?.accessToken != nil
-        return true
+        return result.session?.accessToken != nil
     }
 
     func accountStatus() async throws(AppError) -> AccountStatus {
@@ -34,7 +33,11 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
     }
     
     func saveProfile(profile: UserProfileSetup) async throws(AppError) {
-
+        // todo: i think withAppError not handle response as status code, and it's so imporatnt
+        let w = try await withAppError {
+            try await self.data.saveProfile(profile: profile)
+        }
+        
     }
 
 
