@@ -78,7 +78,7 @@ func withAppError<T>(_ work:@escaping () async throws -> T) async throws(AppErro
         return try await work()
     } catch {
         let appError = AppError(error)
-        if appError == .unknown { logger.error("This is unknowing error and not able to map it: \n\(String(describing: error))") }
+        logger.error("This is unknowing error and not able to map it: \n\(String(describing: error))")
         throw appError
     }
 }
