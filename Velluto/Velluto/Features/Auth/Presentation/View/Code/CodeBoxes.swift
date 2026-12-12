@@ -63,7 +63,7 @@ struct CodeBoxes: View {
         .vHaptic(VHaptic.onWrongCode, trigger: wrongAttempts)
         .onChange(of: wrongAttempts) {
             code = ""
-            /// with reduce motion the shake is gone, and voiceover never sees it
+
             AccessibilityNotification.Announcement(String(localized: Strings.codeWrong)).post()
         }
         .onChange(of: code) { _, new in
