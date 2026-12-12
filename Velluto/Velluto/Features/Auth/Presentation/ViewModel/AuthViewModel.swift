@@ -11,20 +11,24 @@ import Observation
 final class AuthViewModel {
     private let emailValidation: EmailValidationUseCase
     private let emailCodeValidation: EmailCodeValidationUseCase
+    private let usernameUseCase: UsernameAvailableUseCase
+
     init(
         emailValidation: EmailValidationUseCase,
-        emailCodeValidation: EmailCodeValidationUseCase
-    )
-
-    {
+        emailCodeValidation: EmailCodeValidationUseCase,
+        usernameUseCase: UsernameAvailableUseCase,
+    ) {
         self.emailValidation = emailValidation
         self.emailCodeValidation = emailCodeValidation
+        self.usernameUseCase = usernameUseCase
 
     }
 
     // ----------------------
     var emailValidationState: AuthState<String> = AuthState.initial
     var emailCodeValidationState: AuthState<String> = AuthState.initial
+    var usernameState: AuthState<Bool> = .initial
+
     var toast: AppError?
     // ----------------------
 
@@ -52,16 +56,37 @@ final class AuthViewModel {
             toast = error
         }
     }
-    
-    func verifyEmailCode(code:String, email: String) async {
+
+    func verifyEmailCode(code: String, email: String) async {
         emailCodeValidationState = .loading
 
         do {
-            let valid = try await emailCodeValidation.callback(email: email, code: code)
-            emailValidationState = .success(value: "")
+            _ = try await emailCodeValidation.callback(
+                email: email,
+                code: code
+            )
+            emailCodeValidationState = .success(value: "")
 
         } catch {
             emailCodeValidationState = .initial
+            toast = error
+        }
+    }
+
+    func checkUsername(_ username: String) async {
+        if username.isEmpty { return usernameState = .initial }
+        usernameState = .loading
+        do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
+        do {
+            let available = try await usernameUseCase.callback(
+                username: username
+            )
+            usernameState = .success(value: available)
+        } catch .custom(let error) {
+            usernameState = .failed(reason: .custom(error: error))
+
+        } catch {
+            usernameState = .initial
             toast = error
         }
     }
