@@ -18,13 +18,15 @@ final class AppContainer {
             as! String
     )
 
-    let emailValid: AuthViewModel = AuthViewModel(
-        emailValidation: EmailValidationUseCase(
-            auth: AuthRepositoryImpl(client: client)
-        ),
-        emailCodeValidation: EmailCodeValidationUseCase(
-            auth: AuthRepositoryImpl(client: client)
+    let emailValid: AuthViewModel
+
+    init() {
+        let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
+        emailValid = AuthViewModel(
+            emailValidation: EmailValidationUseCase(auth: repo),
+            emailCodeValidation: EmailCodeValidationUseCase(auth: repo),
+            usernameUseCase: UsernameAvailableUseCase(auth: repo),
         )
-    )
+    }
 
 }
