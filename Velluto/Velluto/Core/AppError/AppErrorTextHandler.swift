@@ -26,6 +26,7 @@ extension AppError {
         case .notConfirmed: Strings.errorNotConfirmed
         case .invalidInput: Strings.errorInvalidInput
         case .tooLarge: Strings.errorTooLarge
+        case .custom(let error): error
         }
     }
 }
