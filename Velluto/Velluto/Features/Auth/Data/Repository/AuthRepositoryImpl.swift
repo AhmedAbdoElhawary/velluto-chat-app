@@ -34,7 +34,7 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
     
     func saveProfile(profile: UserProfileSetup) async throws(AppError) {
         // todo: i think withAppError not handle response as status code, and it's so imporatnt
-        let w = try await withAppError {
+        _ = try await withAppError {
             try await self.data.saveProfile(profile: profile)
         }
         
@@ -48,7 +48,9 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
     }
 
     func createPassword(password: String) async throws(AppError) {
-
+        return try await withAppError {
+            try await self.data.createPassword(password: password)
+        }
     }
 
 
