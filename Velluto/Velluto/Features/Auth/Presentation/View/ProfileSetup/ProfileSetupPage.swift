@@ -21,7 +21,10 @@ struct ProfileSetupPage: View {
     @State private var photo: PhotosPickerItem?
     @State private var image: Image?
     @State private var imageData: Data?
-    
+
+    private var isUserProfileLoading: Bool {
+        if case .loading = auth.createProfileState { true } else {false}
+    }
     private var isUsernameAvialable: Bool {
         if case .success(let value) = auth.usernameState {
             value
@@ -150,7 +153,7 @@ struct ProfileSetupPage: View {
                     case .loading: ProgressView()
                     case .success(true):
                         Image(systemName: VImagePath.checkCircle)
-                            .foregroundStyle(.vAccent)
+                            .foregroundStyle(.green)
 
                     default: EmptyView()
                     }
@@ -188,6 +191,7 @@ struct ProfileSetupPage: View {
         .background(.vBackground)
         .onAppear { field = .name }
         .task(id: photo) { await fetchImage() }
+        .loadingIndicator(isUserProfileLoading)
 
     }
 
@@ -218,9 +222,10 @@ struct ProfileSetupPage: View {
                     about: about
                 )
             )
+
+            guard case .success = auth.createProfileState else { return }
+            router.authPath.append(.password(.create))
         }
-        guard isComplete else { return }
-        router.authPath.append(.password(.create))
     }
 }
 
