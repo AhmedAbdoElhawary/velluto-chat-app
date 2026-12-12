@@ -27,6 +27,7 @@ final class AppContainer {
             emailCodeValidation: EmailCodeValidationUseCase(auth: repo),
             usernameUseCase: UsernameAvailableUseCase(auth: repo),
             createProfileUseCase: CreateProfileUseCase(auth: repo),
+            createPasswordUseCase: CreatePasswordUseCase(auth: repo),
         )
     }
 
