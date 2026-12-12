@@ -13,19 +13,19 @@ class AuthDataSource {
     init(client: SupabaseClient) { self.client = client }
 
     func emailValidation(email: String) async throws {
-//        try await client.auth.signInWithOTP(email: email)
+        try await client.auth.signInWithOTP(email: email)
     }
 
-    func emailCodeValidation(email: String, code: String) async throws {
-//        try await client.auth.verifyOTP(
-//            email: email,
-//            token: code,
-//            type: .email
-//        )
+    func emailCodeValidation(email: String, code: String) async throws -> AuthResponse {
+         return try await client.auth.verifyOTP(
+            email: email,
+            token: code,
+            type: .email
+        )
 
     }
 
-    func saveProfile(profile: UserProfileSetup) async throws {
+    func saveProfile(profile: UserProfileSetup) async throws -> PostgrestResponse<Void> {
         /// storage rls compares to auth.uid()::text, and that one is lowercase
         let id = try await client.auth.session.user.id.uuidString
             .lowercased()
@@ -51,11 +51,10 @@ class AuthDataSource {
             about: profile.about,
             avatarPath: path
         )
-        try await self.client.from("profiles").upsert(
+        return try await self.client.from("profiles").upsert(
             row,
             returning: .minimal
         ).execute()
-
     }
 
     func createPassword(password: String) async throws {
