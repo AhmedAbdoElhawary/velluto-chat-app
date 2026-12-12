@@ -8,7 +8,7 @@
 
 protocol AuthRepositoryProtocol: Sendable {
     func emailValidation(email: String) async throws(AppError)
-    func emailCodeValidation(email: String, code: String) async throws(AppError)
+    func emailCodeValidation(email: String, code: String) async throws(AppError) -> Bool
     func saveProfile(profile: UserProfileSetup) async throws(AppError)
     func isUsernameAvailable(username: String) async throws(AppError) -> Bool
     func createPassword(password: String) async throws(AppError)
