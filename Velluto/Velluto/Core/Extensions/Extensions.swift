@@ -21,3 +21,7 @@ extension String {
         return String(allowed.prefix(20))
     }
 }
+extension String {
+
+    var isPasswordValid: Bool { count >= 8 }
+}
