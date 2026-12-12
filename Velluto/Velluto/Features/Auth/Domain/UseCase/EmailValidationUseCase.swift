@@ -12,20 +12,14 @@ struct EmailValidationUseCase {
     let auth: AuthRepositoryProtocol
 
     func validate(rawEmail: String) throws(AppError) -> String {
-
-        let email = rawEmail.trimmingCharacters(in: .whitespacesAndNewlines)
-            .lowercased()
-        
+        let email = rawEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard email.isEmailValid() else { throw .invalidEmail }
-
         return email
     }
     
     func callback(rawEmail: String) async throws(AppError) -> String {
         let email = try validate(rawEmail: rawEmail)
-        
         try await auth.emailValidation(email: rawEmail)
-
         return email
     }
 }
