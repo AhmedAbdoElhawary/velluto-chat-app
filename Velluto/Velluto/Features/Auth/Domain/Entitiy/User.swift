@@ -14,6 +14,10 @@ struct UserProfileSetup {
     let name: String
     let username: String
     let about: String?
+    
+    var isValid: Bool {
+        username.isUsernameValid && !name.isEmpty
+    }
 }
 
 struct User {
