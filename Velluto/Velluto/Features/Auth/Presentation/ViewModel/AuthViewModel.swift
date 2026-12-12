@@ -74,18 +74,26 @@ final class AuthViewModel {
     }
 
     func checkUsername(_ username: String) async {
-        if username.isEmpty { return usernameState = .initial }
+        if username.isEmpty {
+            usernameState = .initial
+            return
+        }
         usernameState = .loading
         do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
         do {
             let available = try await usernameUseCase.callback(
                 username: username
             )
+            guard !Task.isCancelled else { return }
             usernameState = .success(value: available)
+        } catch .cancelled {
+            return
+
         } catch .custom(let error) {
             usernameState = .failed(reason: .custom(error: error))
 
         } catch {
+            print("------------- \(error)")
             usernameState = .initial
             toast = error
         }
