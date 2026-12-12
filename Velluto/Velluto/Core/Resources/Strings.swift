@@ -141,7 +141,8 @@ struct Strings {
     static let errorInvalidInput = LocalizedStringResource("error.invalidInput", defaultValue: "Check what you entered and try again.")
     static let errorTooLarge = LocalizedStringResource("error.tooLarge", defaultValue: "That file is too large.")
     static let usernameExist = LocalizedStringResource("username.exist", defaultValue: "Username already exist.")
-//    static let usernameMessageError = LocalizedStringResource("username.error", defaultValue: "Username length has to be more than 3")
+    static let usernameInvalid = LocalizedStringResource("username.invalid", defaultValue: "Use 3 to 20 letters, numbers or _.")
+    static let usernameAvailable = LocalizedStringResource("username.available", defaultValue: "Available")
 
     //
 }
