@@ -59,10 +59,7 @@ class AuthDataSource {
 
     func createPassword(password: String) async throws {
         try await client.auth.update(
-            user: UserAttributes(
-                password: password,
-                data: ["onboarded": true]
-            )
+            user: UserAttributes(password: password)
         )
 
     }
