@@ -13,17 +13,20 @@ final class AuthViewModel {
     private let emailCodeValidation: EmailCodeValidationUseCase
     private let usernameUseCase: UsernameAvailableUseCase
     private let createProfileUseCase: CreateProfileUseCase
+    private let createPasswordUseCase: CreatePasswordUseCase
 
     init(
         emailValidation: EmailValidationUseCase,
         emailCodeValidation: EmailCodeValidationUseCase,
         usernameUseCase: UsernameAvailableUseCase,
         createProfileUseCase: CreateProfileUseCase,
+        createPasswordUseCase: CreatePasswordUseCase,
     ) {
         self.emailValidation = emailValidation
         self.emailCodeValidation = emailCodeValidation
         self.usernameUseCase = usernameUseCase
         self.createProfileUseCase = createProfileUseCase
+        self.createPasswordUseCase = createPasswordUseCase
 
     }
 
@@ -32,6 +35,7 @@ final class AuthViewModel {
     var emailCodeValidationState: AuthState<String> = AuthState.initial
     var usernameState: AuthState<Bool> = .initial
     var createProfileState: AuthState<Bool> = .initial
+    var createPasswordState: AuthState<Bool> = .initial
 
     var toast: AppError?
     // ----------------------
@@ -112,6 +116,27 @@ final class AuthViewModel {
 
         } catch {
             createProfileState = .initial
+            toast = error
+        }
+    }
+    func validatedPassword(password: String) -> Bool {
+        do {
+            let _ = try createPasswordUseCase.validate(password: password)
+            return true
+        } catch {
+            return false
+        }
+    }
+    func createPassword(_ password: String) async {
+        createPasswordState = .loading
+        do {
+            try await createPasswordUseCase.callback(password: password)
+            createPasswordState = .success(value: true)
+        } catch .custom(let error) {
+            createPasswordState = .failed(reason: .custom(error: error))
+
+        } catch {
+            createPasswordState = .initial
             toast = error
         }
     }
