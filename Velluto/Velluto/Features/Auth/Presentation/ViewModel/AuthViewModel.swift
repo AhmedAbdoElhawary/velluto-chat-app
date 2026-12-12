@@ -12,15 +12,18 @@ final class AuthViewModel {
     private let emailValidation: EmailValidationUseCase
     private let emailCodeValidation: EmailCodeValidationUseCase
     private let usernameUseCase: UsernameAvailableUseCase
+    private let createProfileUseCase: CreateProfileUseCase
 
     init(
         emailValidation: EmailValidationUseCase,
         emailCodeValidation: EmailCodeValidationUseCase,
         usernameUseCase: UsernameAvailableUseCase,
+        createProfileUseCase: CreateProfileUseCase,
     ) {
         self.emailValidation = emailValidation
         self.emailCodeValidation = emailCodeValidation
         self.usernameUseCase = usernameUseCase
+        self.createProfileUseCase = createProfileUseCase
 
     }
 
@@ -28,6 +31,7 @@ final class AuthViewModel {
     var emailValidationState: AuthState<String> = AuthState.initial
     var emailCodeValidationState: AuthState<String> = AuthState.initial
     var usernameState: AuthState<Bool> = .initial
+    var createProfileState: AuthState<Bool> = .initial
 
     var toast: AppError?
     // ----------------------
@@ -93,8 +97,21 @@ final class AuthViewModel {
             usernameState = .failed(reason: .custom(error: error))
 
         } catch {
-            print("------------- \(error)")
             usernameState = .initial
+            toast = error
+        }
+    }
+
+    func createProfile(_ profile: UserProfileSetup) async {
+        createProfileState = .loading
+        do {
+            try await createProfileUseCase.callback(profile: profile)
+            createProfileState = .success(value: true)
+        } catch .custom(let error) {
+            createProfileState = .failed(reason: .custom(error: error))
+
+        } catch {
+            createProfileState = .initial
             toast = error
         }
     }
