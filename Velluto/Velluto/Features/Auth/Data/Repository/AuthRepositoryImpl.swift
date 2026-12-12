@@ -12,17 +12,19 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
     init(data: AuthDataSource) { self.data = data }
 
     func emailValidation(email: String) async throws(AppError) {
-        try await withAppError {
-            try await self.data.emailValidation(email: email)
-        }
+//        try await withAppError {
+//            try await self.data.emailValidation(email: email)
+//        }
     }
 
-    func emailCodeValidation(email: String, code: String) async throws(AppError)
+    func emailCodeValidation(email: String, code: String) async throws(AppError) -> Bool
     {
-        _ = try await withAppError {
-            try await self.data.emailCodeValidation(email: email, code: code)
-        }
-
+//        let result = try await withAppError {
+//            try await self.data.emailCodeValidation(email: email, code: code)
+//        }
+        
+//        return result.session?.accessToken != nil
+        return true
     }
 
     func accountStatus() async throws(AppError) -> AccountStatus {
@@ -35,8 +37,11 @@ class AuthRepositoryImpl: AuthRepositoryProtocol {
 
     }
 
+
     func isUsernameAvailable(username: String) async throws(AppError) -> Bool {
-        return true
+        return try await withAppError {
+            try await self.data.isUsernameAvailable(username: username)
+        }
     }
 
     func createPassword(password: String) async throws(AppError) {
