@@ -17,8 +17,6 @@ struct CreateAccountPage: View {
     private var isLoading: Bool { auth.emailValidationState.isLoading }
 
     var body: some View {
-        @Bindable var auth = auth
-
         VStack(alignment: .leading, spacing: VSpace.xm) {
             AppText.display(Strings.createAccountTitle, lineLimit: nil)
 
@@ -61,7 +59,6 @@ struct CreateAccountPage: View {
         }
         .onAppear { isFocused = true }
         .loadingIndicator(isLoading)
-        .toast($auth.toast)
     }
 
     private func next() {
