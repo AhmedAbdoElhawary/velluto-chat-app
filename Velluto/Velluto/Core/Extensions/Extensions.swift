@@ -18,6 +18,6 @@ extension String {
         let allowed = lowercased().filter {
             ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "_"
         }
-        return String(allowed.prefix(30))
+        return String(allowed.prefix(20))
     }
 }
