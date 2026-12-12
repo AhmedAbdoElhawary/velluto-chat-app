@@ -25,6 +25,48 @@ class AuthDataSource {
 
     }
 
+    func saveProfile(profile: UserProfileSetup) async throws {
+        /// storage rls compares to auth.uid()::text, and that one is lowercase
+        let id = try await client.auth.session.user.id.uuidString
+            .lowercased()
+        var path: String?
+        if let image = profile.image {
+            let file = "\(id)/avatar.jpg"
+            try await self.client.storage.from("avatars")
+                .upload(
+                    file,
+                    data: image,
+                    options: FileOptions(
+                        contentType: "image/jpeg",
+                        upsert: true
+                    )
+                )
+            path = file
+        }
+        let row = ProfileRow(
+            id: id,
+            name: profile.name,
+            username: profile.username,
+            about: profile.about,
+            avatarPath: path
+        )
+        try await self.client.from("profiles").upsert(
+            row,
+            returning: .minimal
+        ).execute()
+
+    }
+
+    func createPassword(password: String) async throws {
+        try await client.auth.update(
+            user: UserAttributes(
+                password: password,
+                data: ["onboarded": true]
+            )
+        )
+
+    }
+
     func accountStatus() async throws -> AccountStatus {
         guard let user = client.auth.currentUser else { return .signedOut }
         if user.userMetadata["onboarded"] == true { return .ready }
