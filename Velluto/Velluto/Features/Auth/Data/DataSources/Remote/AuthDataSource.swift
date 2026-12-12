@@ -13,15 +13,15 @@ class AuthDataSource {
     init(client: SupabaseClient) { self.client = client }
 
     func emailValidation(email: String) async throws {
-        try await client.auth.signInWithOTP(email: email)
+//        try await client.auth.signInWithOTP(email: email)
     }
 
     func emailCodeValidation(email: String, code: String) async throws {
-        try await client.auth.verifyOTP(
-            email: email,
-            token: code,
-            type: .email
-        )
+//        try await client.auth.verifyOTP(
+//            email: email,
+//            token: code,
+//            type: .email
+//        )
 
     }
 
@@ -29,6 +29,7 @@ class AuthDataSource {
         /// storage rls compares to auth.uid()::text, and that one is lowercase
         let id = try await client.auth.session.user.id.uuidString
             .lowercased()
+
         var path: String?
         if let image = profile.image {
             let file = "\(id)/avatar.jpg"
@@ -43,7 +44,7 @@ class AuthDataSource {
                 )
             path = file
         }
-        let row = ProfileRow(
+        let row = UserDTO(
             id: id,
             name: profile.name,
             username: profile.username,
@@ -75,5 +76,16 @@ class AuthDataSource {
             .eq("id", value: user.id)
             .execute().count
         return count == 1 ? .needsPassword : .needsProfile
+    }
+
+    func isUsernameAvailable(username: String) async throws -> Bool {
+        let id = try await self.client.auth.session.user.id
+        let count = try await self.client.from("profiles")
+            .select("id", head: true, count: .exact)
+            .eq("username", value: username)
+            .neq("id", value: id)
+            .execute().count
+
+        return count == 0
     }
 }
