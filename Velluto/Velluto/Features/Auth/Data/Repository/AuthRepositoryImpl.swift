@@ -8,43 +8,60 @@
 import Supabase
 
 class AuthRepositoryImpl: AuthRepositoryProtocol {
-    private let client: SupabaseClient
-    init(client: SupabaseClient) { self.client = client }
+    private let data: AuthDataSource
+    init(data: AuthDataSource) { self.data = data }
 
     func emailValidation(email: String) async throws(AppError) {
         try await withAppError {
-            // why shouldCreateUser == false ? because in some edge cases user can close the app after setting OTP
-            try await self.client.auth.signInWithOTP(email: email)
+            try await self.data.emailValidation(email: email)
         }
     }
 
-    func emailCodeValidation(code: String) async throws(AppError) {
-        //
+    func emailCodeValidation(email: String, code: String) async throws(AppError)
+    {
+        _ = try await withAppError {
+            try await self.data.emailCodeValidation(email: email, code: code)
+        }
+
     }
 
-    func usernameCheck(username: String) async throws(AppError) {
-        //
+    func accountStatus() async throws(AppError) -> AccountStatus {
+        return try await withAppError {
+            try await self.data.accountStatus()
+        }
     }
+    
+    func saveProfile(profile: UserProfileSetup) async throws(AppError) {
+
+    }
+
+    func isUsernameAvailable(username: String) async throws(AppError) -> Bool {
+        return true
+    }
+
+    func createPassword(password: String) async throws(AppError) {
+
+    }
+
 
     func createAccount(user: User) async throws(AppError) {
-        //
+
     }
 
     func login(usernameOrEmail: String, password: String) async throws(AppError)
     {
-        //
+
     }
 
     func forgetPassword(email: String) async throws(AppError) {
-        //
+
     }
 
     func forgetPasswordCode(code: String) async throws(AppError) {
-        //
+
     }
 
     func newPassword(email: String, passowrd: String) async throws(AppError) {
-        //
-    }
 
+    }
 }
