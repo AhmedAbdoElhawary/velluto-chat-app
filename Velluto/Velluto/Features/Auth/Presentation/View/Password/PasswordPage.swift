@@ -11,12 +11,14 @@ import VellutoKit
 
 struct PasswordPage: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AuthViewModel.self) private var auth
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var password: String = ""
     @State private var isSaved = false
     @FocusState private var isFocused: Bool
     let flow: PasswordFlow
-    private var isValid: Bool { Password.isValid(password) }
+    private var isValid: Bool { if case .success = auth.createPasswordState{true} else {false} }
 
     private var title: LocalizedStringResource {
         switch flow {
@@ -71,14 +73,18 @@ struct PasswordPage: View {
     }
 
     private func save() {
-        guard isValid else { return }
-        isSaved = true
-        withAnimation(
-            reduceMotion
-                ? .easeInOut(duration: VMotion.launchReducedFade)
-                : VMotion.launch
-        ) {
-            router.phase = .main
+        Task{
+            await auth.createPassword(password)
+            
+            guard isValid else { return }
+            isSaved = true
+            withAnimation(
+                reduceMotion
+                    ? .easeInOut(duration: VMotion.launchReducedFade)
+                    : VMotion.launch
+            ) {
+                router.phase = .main
+            }
         }
     }
 }

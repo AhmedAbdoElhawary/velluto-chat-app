@@ -5,3 +5,6 @@ DerivedData/
 .swiftpm/
 *.zip
 learn/
+
+# supabase url and key
+Secrets.xcconfig

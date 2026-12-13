@@ -13,7 +13,7 @@ struct ForgotPasswordPage: View {
     @Environment(AppRouter.self) private var router
     @State private var email: String = ""
     @FocusState private var isFocused: Bool
-    private var isValid: Bool { Email.isValid(email) }
+//    private var isValid: Bool { Email.isValid(email) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: VSpace.xm) {
@@ -31,7 +31,7 @@ struct ForgotPasswordPage: View {
 
             Spacer()
 
-            PrimaryButton(label: Strings.forgotSendCode, enable: isValid, onTap: sendCode)
+//            PrimaryButton(label: Strings.forgotSendCode, enable: isValid, onTap: sendCode)
 
         }.frame(
             maxWidth: .infinity,
@@ -44,7 +44,7 @@ struct ForgotPasswordPage: View {
     }
 
     private func sendCode() {
-        guard isValid else { return }
+//        guard isValid else { return }
         router.authPath.append(.code(email: email, flow: .reset))
     }
 }

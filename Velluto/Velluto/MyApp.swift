@@ -12,7 +12,8 @@ import VellutoKit
 struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = AppRouter()
-
+    @State private var auth = AppContainer().emailValid
+    
     var body: some View {
         ZStack {
             Color.vBackground.ignoresSafeArea()
@@ -62,6 +63,8 @@ struct RootView: View {
                             }
                         }
                 }
+                .environment(auth)
+                .toast($auth.toast)
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)

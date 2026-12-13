@@ -6,14 +6,15 @@
 //
 
 import SwiftUI
-import VellutoDomain
 import VellutoKit
 
 struct CreateAccountPage: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AuthViewModel.self) private var auth
     @State private var email: String = ""
     @FocusState private var isFocused: Bool
-    private var isValid: Bool { Email.isValid(email) }
+    private var isValid: Bool { auth.validateEmail(email: email) }
+    private var isLoading: Bool { auth.emailValidationState.isLoading }
 
     var body: some View {
         VStack(alignment: .leading, spacing: VSpace.xm) {
@@ -31,7 +32,11 @@ struct CreateAccountPage: View {
 
             Spacer()
 
-            PrimaryButton(label: Strings.continueText, enable: isValid, onTap: next)
+            PrimaryButton(
+                label: Strings.continueText,
+                enable: isValid,
+                onTap: next
+            )
 
             AppText(markdown: Strings.createAccountTerms, role: .caption)
                 .multilineTextAlignment(.center)
@@ -53,11 +58,16 @@ struct CreateAccountPage: View {
             }
         }
         .onAppear { isFocused = true }
+        .loadingIndicator(isLoading)
     }
 
     private func next() {
-        guard isValid else { return }
-        router.authPath.append(.code(email: email, flow: .signUp))
+        Task {
+            await auth.sendEmail(email: email)
+            if case .success = auth.emailValidationState {
+                router.authPath.append(.code(email: email, flow: .signUp))
+            }
+        }
     }
 }
 
@@ -66,6 +76,7 @@ struct CreateAccountPage: View {
         CreateAccountPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().emailValid)
     .preferredColorScheme(.dark)
 }
 
@@ -74,5 +85,6 @@ struct CreateAccountPage: View {
         CreateAccountPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().emailValid)
     .preferredColorScheme(.light)
 }

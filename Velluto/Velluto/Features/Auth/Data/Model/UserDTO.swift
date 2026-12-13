@@ -1,0 +1,20 @@
+//
+//  UserDTO.swift
+//  Velluto
+//
+//  Created by ahmed elhawary on 12/12/2026.
+//
+
+struct UserDTO: Encodable {
+    let id: String
+    let name: String
+    let username: String
+    let about: String?
+    let avatarPath: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, username, about
+        case avatarPath = "avatar_path"
+    }
+}
+
