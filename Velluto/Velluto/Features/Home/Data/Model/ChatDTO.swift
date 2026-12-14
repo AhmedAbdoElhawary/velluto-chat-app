@@ -1,0 +1,37 @@
+//
+//  ChatDTO.swift
+//  Velluto
+//
+//  Created by ahmed elhawary on 14/12/2026.
+//
+
+import Foundation
+
+nonisolated enum ChatKind: String, Decodable {
+    case direct, group
+}
+
+nonisolated struct ChatDTO: Decodable {
+    let id: String
+    let kind: ChatKind
+    let title: String?
+    let userId: String?
+    let name: String?
+    let username: String?
+    let avatarPath: String?
+    let lastBody: String?
+    let lastKind: MessageKind
+    let lastSenderId: String
+    let lastAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id, kind, title, name, username
+        case userId = "user_id"
+        case avatarPath = "avatar_path"
+        case lastBody = "last_body"
+        case lastKind = "last_kind"
+        case lastSenderId = "last_sender_id"
+        case lastAt = "last_at"
+    }
+}
+
