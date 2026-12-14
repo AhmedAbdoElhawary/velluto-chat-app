@@ -12,9 +12,11 @@ extension String {
 }
 
 extension String {
-    var isUsernameValid: Bool { lowercasedNormalized == self && count >= 3 }
+    var isUsernameValid: Bool {
+        usernameLowercasedNormalized == self && count >= 3
+    }
 
-    private var lowercasedNormalized: String {
+    var usernameLowercasedNormalized: String {
         let allowed = lowercased().filter {
             ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "_"
         }
@@ -23,7 +25,5 @@ extension String {
 }
 extension String {
 
-    // TODO(ahmed): set Auth > Providers > Email > minimum password length to 8 in the dashboard, the server allows 6 by default
-    /// supabase rejects a password over 72 bytes
-    var isPasswordValid: Bool { count >= 8 && utf8.count <= 72 }
+    var isPasswordValid: Bool { count >= 8 }
 }
