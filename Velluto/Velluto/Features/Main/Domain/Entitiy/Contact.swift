@@ -12,5 +12,9 @@ struct Contact: Identifiable, Hashable {
     let username: String
     let about: String?
     let avatarPath: String?
-}
 
+    var nameShortCut: String {
+        String(name.split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
+    }
+
+}
