@@ -7,5 +7,5 @@
 
 protocol ChatRepositoryProtocol: Sendable {
     func contacts(page: Int) async throws(AppError) -> [Contact]
-    func searchContacts(page: Int, username: String) async throws(AppError) -> [Contact]
+    func searchContacts(page: Int, text: String) async throws(AppError) -> [Contact]
 }
