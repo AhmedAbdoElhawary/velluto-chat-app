@@ -296,21 +296,21 @@ private struct Bubble: View {
         ChatBubble(message, isSent: iAmSender, maxLines: maxLines)
             .padding(iAmSender ? .leading : .trailing, VSpace.s)
             .padding(.bottom, VSpace.m)
-            .id(index)
             .overlay(
                 alignment: iAmSender ? .bottomLeading : .bottomTrailing
             ) {
                 if let reac = reactions?.imagePath {
                     Image(systemName: reac)
-                        .font(.system(size: VSpace.xm))
+                        .font(.system(size: VSize.xm))
                         .padding(.vertical, VSpace.xs)
                         .padding(.horizontal, VSpace.xm)
                         .background(.vRaised, in: .capsule)
-                        .padding(2)
+                        .padding(VSpace.xxs)
                         .background(.vBackground, in: .capsule)
-
                 }
             }
+            .frame(maxWidth: .infinity, alignment: iAmSender ? .trailing : .leading)
+            .id(index)
     }
 }
 
