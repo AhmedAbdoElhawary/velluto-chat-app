@@ -511,6 +511,23 @@
         }
       }
     },
+    "error.emailHasAccount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا البريد الإلكتروني لديه حساب بالفعل. سجّل الدخول بدلًا من ذلك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This email already has an account. Sign in instead."
+          }
+        }
+      }
+    },
     "error.invalidCode" : {
       "comment" : "Error message displayed when the code entered is invalid.",
       "extractionState" : "extracted_with_value",
@@ -782,6 +799,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Password"
+          }
+        }
+      }
+    },
+    "forgot.noPasswordSubtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس لحسابك كلمة مرور بعد. أدخل بريدك الإلكتروني وسنرسل إليك رمزًا لتعيينها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your account has no password yet. Enter your email and we'll send you a code to set one."
           }
         }
       }
@@ -1274,6 +1308,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete account"
+          }
+        }
+      }
+    },
+    "settings.deleteMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيُحذف ملفك الشخصي وصورتك نهائيًا. لا يمكن التراجع عن ذلك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your profile and photo are deleted for good. This can't be undone."
           }
         }
       }
