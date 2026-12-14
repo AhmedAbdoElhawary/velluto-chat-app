@@ -12,7 +12,9 @@ import VellutoKit
 struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = AppRouter()
-    @State private var auth = AppContainer().auth
+    private static let container = AppContainer()
+    @State private var auth = Self.container.auth
+    @State private var chat = Self.container.chat
     
     var body: some View {
         ZStack {
@@ -101,6 +103,7 @@ struct RootView: View {
         }
         .environment(router)
         .environment(auth)
+        .environment(chat)
         .toast($auth.toast)
         /// a session can die on its own (revoked, account deleted on another phone)
         .task {
