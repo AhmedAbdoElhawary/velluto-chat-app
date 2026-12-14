@@ -18,7 +18,7 @@ import VellutoKit
 private struct Test: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
-    @State private var isPresented = false
+    @State private var isPresented: Bool = false
 
     let glowSize: CGSize = CGSize(width: 420, height: 260)
 
@@ -30,7 +30,7 @@ private struct Test: View {
             .font(.system(size: 18))
             .padding(.horizontal, 8).onTapGesture { isPresented = true }
             .sheet(isPresented: $isPresented) {
-                NewChatBottomSheet()
+                NewChatBottomSheet(isPresented: $isPresented)
                     .presentationDetents([.large])
                     .presentationCornerRadius(VRadius.sheet)
                     .presentationBackground(.vSurface)
@@ -42,9 +42,11 @@ private struct Test: View {
 struct NewChatBottomSheet: View {
     @State private var text: String = ""
     @State private var isGrouped: Bool = false
+    @Binding var isPresented: Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
+    @Environment(ChatViewModel.self) private var vm
 
     var body: some View {
         BottomSheetDash()
@@ -53,7 +55,13 @@ struct NewChatBottomSheet: View {
             .frame(maxWidth: .infinity, alignment: .center)
             .overlay {
                 Button {
-                    dismiss()
+                    if isGrouped {
+                        withAnimation {
+                            isGrouped = false
+                        }
+                    } else {
+                        dismiss()
+                    }
                 } label: {
                     AppText.headline(Strings.cancel)
                 }.frame(maxWidth: .infinity, alignment: .leading)
@@ -72,19 +80,33 @@ struct NewChatBottomSheet: View {
 
         if !isGrouped { NewGroupButton() }
 
-        List(1...1000, id: \.self) { chat in
+        List(vm.contacts) { contact in
 
-            UserRow(isGrouped: $isGrouped)
-                .onLongPressGesture(minimumDuration: 0.35) {
-                    withAnimation {
-                        isGrouped = !isGrouped
-                    }
-                }.listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
+            UserRow(
+                isPresented: $isPresented,
+                contact: contact,
+                isGrouped: $isGrouped
+            )
+            .onLongPressGesture(minimumDuration: 0.35) {
+                withAnimation {
+                    isGrouped = !isGrouped
+                }
+            }
+            .task {
+                if contact.id == vm.contacts.last?.id {
+                    await vm.loadMore()
+                }
+            }
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .task(id: text) {
+            await vm.search(text)
+        }
+        .toast(Bindable(vm).toast)
 
     }
 }
@@ -121,44 +143,40 @@ private struct NewGroupButton: View {
 
     }
 }
-
 private struct UserRow: View {
-    let hPadding: Double = VSpace.m
-    let circle: Double = VSize.avatar
+    @Binding var isPresented: Bool
+    let contact: Contact
     @Binding var isGrouped: Bool
-    @State var selected: Bool = false
+    @State private var selected = false
     @Environment(AppRouter.self) private var router
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: VSpace.s) {
             if isGrouped { SelectedCircle(selected: $selected) }
-
-            UserImage(size: .small)
-
+            UserImage(size: .small, initials: contact.nameShortCut)
             VStack(alignment: .leading, spacing: 0) {
-
-                AppText.subHeadline("Elena Marchetti")
-
-                AppText.footnote("I’ll book Volta for eight.")
-
+                AppText(verbatim: contact.name, role: .subHeadline)
+                AppText(verbatim: "@\(contact.username)", role: .footnote)
             }
             Spacer()
         }
-        .padding(.horizontal, hPadding)
-        .padding(.vertical, hPadding)
+        .padding(VSpace.m)
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(.vTextSecondary)
                 .frame(height: 0.2)
-                .padding(.horizontal, hPadding)
+                .padding(.horizontal, VSpace.m)
                 .padding(.leading, 43)
         }
+        .contentShape(.rect)
+        // nice catch from claude: that for voice over for blinds people
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .onTapGesture {
             if isGrouped {
-                selected = !selected
+                selected.toggle()
             } else {
+                isPresented = false
                 router.homePath.append(.chat)
-
             }
         }
     }
@@ -194,6 +212,7 @@ private struct SelectedCircle: View {
     Test()
         .preferredColorScheme(.dark)
         .environment(AppRouter())
+        .environment(AppContainer().chat)
 
 }
 
@@ -201,5 +220,6 @@ private struct SelectedCircle: View {
     Test()
         .preferredColorScheme(.light)
         .environment(AppRouter())
+        .environment(AppContainer().chat)
 
 }
