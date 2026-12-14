@@ -38,6 +38,7 @@ enum HomeRoute: Hashable {
             homePath = []
             phase = .onBoadring
         case .signedOut:
+            homePath = []
             authPath = []
             phase = .auth
         case .needsProfile:
