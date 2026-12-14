@@ -20,6 +20,7 @@ extension AppError {
         case let error as AuthError: self = AppError(auth: error)
         case let error as PostgrestError: self = AppError(postgrest: error)
         case let error as StorageError: self = AppError(storage: error)
+        case let error as FunctionsError: self = AppError(functions: error)
         default: self = .unknown
         }
     }
@@ -59,6 +60,15 @@ extension AppError {
         // .single() found no row
         case "PGRST116": self = .notFound
         case "PGRST301", "PGRST303": self = .sessionExpired
+        default: self = .unknown
+        }
+    }
+
+    /// the sign-in function passes the auth server's status codes through
+    private init(functions error: FunctionsError) {
+        switch error {
+        case .httpError(code: 400, _): self = .invalidCredentials
+        case .httpError(code: 429, _): self = .rateLimited
         default: self = .unknown
         }
     }
