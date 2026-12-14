@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import VellutoDomain
 
 @MainActor
 extension AppError {
@@ -19,6 +18,7 @@ extension AppError {
         case .invalidEmail: Strings.errorInvalidEmail
         case .invalidCode: Strings.errorInvalidCode
         case .invalidCredentials: Strings.errorInvalidCredentials
+        case .noPassword: Strings.forgotNoPasswordSubtitle
         case .weakPassword: Strings.errorWeakPassword
         case .samePassword: Strings.errorSamePassword
         case .alreadyExists: Strings.errorAlreadyExists
