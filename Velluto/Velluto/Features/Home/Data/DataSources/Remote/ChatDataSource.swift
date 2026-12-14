@@ -83,6 +83,7 @@ class ChatDataSource {
             }
         }
     }
+    
     func editMessage(id: String, body: String) async throws -> MessageDTO {
         try await client.from("messages")
             .update(["body": body], returning: .representation)
