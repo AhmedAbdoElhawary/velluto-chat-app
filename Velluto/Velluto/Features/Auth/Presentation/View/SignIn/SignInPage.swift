@@ -10,14 +10,17 @@ import VellutoKit
 
 struct SignInPage: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AuthViewModel.self) private var auth
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var login: String = ""
     @State private var password: String = ""
     @FocusState private var isLoginFocused: Bool
     @FocusState private var isPasswordFocused: Bool
-    // TODO(ahmed): move this into the sign in ViewModel with the mock repository card, until then only the preview sets it.
-    var isWrong = false
     private var isFilled: Bool { !login.isEmpty && !password.isEmpty }
+    private var isLoading: Bool { auth.signInState.isLoading }
+    private var isWrong: Bool {
+        if case .failed(.invalidCredentials) = auth.signInState { true } else { false }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: VSpace.xm) {
@@ -52,7 +55,7 @@ struct SignInPage: View {
                 }
 
                 Button {
-                    router.authPath.append(.forgotPassword)
+                    router.authPath.append(.forgotPassword(noPassword: false))
                 } label: {
                     AppText.footnote(Strings.welcomeBackForgot, tone: .primary)
                 }
@@ -72,16 +75,28 @@ struct SignInPage: View {
         .padding(.all, VSpace.x24)
         .background(.vBackground)
         .onAppear { isLoginFocused = true }
+        /// the view model outlives this page, a wrong try shouldn't greet the next visit
+        .onDisappear { if isWrong { auth.signInState = .initial } }
+        .loadingIndicator(isLoading)
     }
 
     private func signIn() {
         guard isFilled else { return }
-        withAnimation(
-            reduceMotion
-                ? .easeInOut(duration: VMotion.launchReducedFade)
-                : VMotion.launch
-        ) {
-            router.phase = .main
+        Task {
+            await auth.signIn(login: login, password: password)
+            switch auth.signInState {
+            case .success(let status):
+                withAnimation(
+                    reduceMotion
+                        ? .easeInOut(duration: VMotion.launchReducedFade)
+                        : VMotion.launch
+                ) {
+                    router.open(status)
+                }
+            case .failed(.noPassword):
+                router.authPath.append(.forgotPassword(noPassword: true))
+            default: break
+            }
         }
     }
 }
@@ -91,6 +106,7 @@ struct SignInPage: View {
         SignInPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.dark)
 }
 
@@ -99,13 +115,17 @@ struct SignInPage: View {
         SignInPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.light)
 }
 
 #Preview("Wrong details") {
-    NavigationStack {
-        SignInPage(isWrong: true)
+    let auth = AppContainer().auth
+    auth.signInState = .failed(reason: .invalidCredentials)
+    return NavigationStack {
+        SignInPage()
     }
     .environment(AppRouter())
+    .environment(auth)
     .preferredColorScheme(.dark)
 }
