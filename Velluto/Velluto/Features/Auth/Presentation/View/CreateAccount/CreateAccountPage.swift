@@ -59,12 +59,13 @@ struct CreateAccountPage: View {
         }
         .onAppear { isFocused = true }
         .loadingIndicator(isLoading)
+        .task {auth.notFirstTimeForOpen()}
     }
 
     private func next() {
         Task {
             await auth.sendEmail(email: email)
-            if case .success = auth.emailValidationState {
+            if case .success(let email) = auth.emailValidationState {
                 router.authPath.append(.code(email: email, flow: .signUp))
             }
         }
@@ -76,7 +77,7 @@ struct CreateAccountPage: View {
         CreateAccountPage()
     }
     .environment(AppRouter())
-    .environment(AppContainer().emailValid)
+    .environment(AppContainer().auth)
     .preferredColorScheme(.dark)
 }
 
@@ -85,6 +86,6 @@ struct CreateAccountPage: View {
         CreateAccountPage()
     }
     .environment(AppRouter())
-    .environment(AppContainer().emailValid)
+    .environment(AppContainer().auth)
     .preferredColorScheme(.light)
 }
