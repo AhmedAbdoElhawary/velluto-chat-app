@@ -31,6 +31,6 @@ nonisolated struct MessageDTO: Decodable {
         case mediaPath = "media_path"
         case contactId = "contact_id"
         case createdAt = "created_at"
-        case updatedAt = "updatedAt"
+        case updatedAt = "updated_at"
     }
 }
