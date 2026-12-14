@@ -16,8 +16,15 @@ struct EmailCodeValidationUseCase {
         return code
     }
 
-    func callback(email: String, code: String) async throws(AppError) -> Bool {
+    func callback(email: String, code: String, flow: CodeFlow) async throws(AppError) -> AccountStatus {
         let code = try validate(code: code)
-        return try await auth.emailCodeValidation(email: email, code: code)
+        switch flow {
+        case .signUp:
+            try await auth.emailCodeValidation(email: email, code: code)
+            return .needsProfile
+        case .reset:
+            try await auth.resetCodeValidation(email: email, code: code)
+            return .needsPassword
+        }
     }
 }
