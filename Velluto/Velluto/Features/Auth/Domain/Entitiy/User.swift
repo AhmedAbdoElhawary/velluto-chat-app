@@ -7,7 +7,8 @@
 
 import Foundation
 
-enum AccountStatus { case signedOut, needsProfile, needsPassword, ready }
+enum AccountStatus { case initailOnBoarding, signedOut, needsProfile, needsPassword, ready }
+enum CodeFlow: Hashable { case signUp, reset }
 
 struct UserProfileSetup {
     let image: Data?
@@ -18,10 +19,5 @@ struct UserProfileSetup {
     var isValid: Bool {
         username.isUsernameValid && !name.isEmpty
     }
-}
-
-struct User {
-    let profile: UserProfileSetup
-    let password: String
 }
 
