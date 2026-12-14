@@ -19,7 +19,10 @@ struct EmailValidationUseCase {
     
     func callback(rawEmail: String) async throws(AppError) -> String {
         let email = try validate(rawEmail: rawEmail)
-        try await auth.emailValidation(email: rawEmail)
+        if try await auth.emailHasAccount(email: email) {
+            throw .custom(error: Strings.errorEmailHasAccount)
+        }
+        try await auth.emailValidation(email: email)
         return email
     }
 }
