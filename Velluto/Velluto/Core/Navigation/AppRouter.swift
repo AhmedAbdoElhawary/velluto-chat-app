@@ -11,7 +11,6 @@ enum AppPhase {
     case splash, onBoadring, auth, main
 }
 
-enum CodeFlow: Hashable { case signUp, reset }
 enum PasswordFlow: Hashable {
     case create
     case reset(email: String)
@@ -19,7 +18,8 @@ enum PasswordFlow: Hashable {
 
 enum AuthRoute: Hashable {
     case code(email: String, flow: CodeFlow)
-    case profileSetup, signIn, forgotPassword
+    case profileSetup, signIn
+    case forgotPassword(noPassword: Bool)
     case password(PasswordFlow)
 }
 enum HomeRoute: Hashable {
@@ -31,4 +31,23 @@ enum HomeRoute: Hashable {
     var phase: AppPhase = .splash
     var authPath: [AuthRoute] = []
     var homePath: [HomeRoute] = []
+
+    func open(_ status: AccountStatus) {
+        switch status {
+        case .initailOnBoarding:
+            homePath = []
+            phase = .onBoadring
+        case .signedOut:
+            authPath = []
+            phase = .auth
+        case .needsProfile:
+            authPath = [.profileSetup]
+            phase = .auth
+        case .needsPassword:
+            authPath = [.password(.create)]
+            phase = .auth
+        case .ready:
+            phase = .main
+        }
+    }
 }
