@@ -53,6 +53,7 @@ struct Strings {
     static let forgotTitle = LocalizedStringResource("forgot.title", defaultValue: "Reset password")
     static let forgotSubtitle = LocalizedStringResource("forgot.subtitle", defaultValue: "Enter your email and we'll send you a code.")
     static let forgotSendCode = LocalizedStringResource("forgot.sendCode", defaultValue: "Send code")
+    static let forgotNoPasswordSubtitle = LocalizedStringResource("forgot.noPasswordSubtitle", defaultValue: "Your account has no password yet. Enter your email and we'll send you a code to set one.")
 
     static let codeTitle = LocalizedStringResource("code.title", defaultValue: "Enter the code")
     static func codeSubtitle(_ email: String) -> LocalizedStringResource {
@@ -98,6 +99,7 @@ struct Strings {
     static let settingsSignOut = LocalizedStringResource("settings.signOut", defaultValue: "Sign out")
     static let settingsDelete = LocalizedStringResource("settings.delete", defaultValue: "Delete account")
     static let settingsDeleteTitle = LocalizedStringResource("settings.deleteTitle", defaultValue: "Delete your account?")
+    static let settingsDeleteMessage = LocalizedStringResource("settings.deleteMessage", defaultValue: "Your profile and photo are deleted for good. This can't be undone.")
     static let themeObsidian = LocalizedStringResource("theme.obsidian", defaultValue: "Obsidian")
     static let cancel = LocalizedStringResource("cancel", defaultValue: "Cancel")
     static let next = LocalizedStringResource("next", defaultValue: "Next")
@@ -140,6 +142,7 @@ struct Strings {
     static let errorNotConfirmed = LocalizedStringResource("error.notConfirmed", defaultValue: "Confirm your email first.")
     static let errorInvalidInput = LocalizedStringResource("error.invalidInput", defaultValue: "Check what you entered and try again.")
     static let errorTooLarge = LocalizedStringResource("error.tooLarge", defaultValue: "That file is too large.")
+    static let errorEmailHasAccount = LocalizedStringResource("error.emailHasAccount", defaultValue: "This email already has an account. Sign in instead.")
     static let usernameExist = LocalizedStringResource("username.exist", defaultValue: "Username already exist.")
     static let usernameInvalid = LocalizedStringResource("username.invalid", defaultValue: "Use 3 to 20 letters, numbers or _.")
     static let usernameAvailable = LocalizedStringResource("username.available", defaultValue: "Available")
