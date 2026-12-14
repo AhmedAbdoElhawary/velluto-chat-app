@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import VellutoDomain
 import VellutoKit
 
 struct ToastModifier: ViewModifier {
