@@ -13,9 +13,12 @@ struct CodePage: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AuthViewModel.self) private var auth
-    private var isLoading: Bool { auth.emailCodeValidationState.isLoading }
+    private var isLoading: Bool {
+        auth.emailCodeValidationState.isLoading || auth.resendCodeState.isLoading
+    }
 
     @State private var resends = 0
+    @State private var wrongAttempts = 0
     @State private var secondsLeft = Self.resendSeconds
     let email: String
     let flow: CodeFlow
@@ -24,14 +27,24 @@ struct CodePage: View {
 
     func onFinished(code: String) {
         Task {
-            await auth.verifyEmailCode(code: code, email: email)
-            if case .success = auth.emailCodeValidationState {
+            await auth.verifyEmailCode(code: code, email: email, flow: flow)
+            switch auth.emailCodeValidationState {
+            case .success(let status):
                 switch flow {
-                case .signUp: router.authPath.append(.profileSetup)
+                case .signUp: router.open(status)
                 case .reset:
                     router.authPath.append(.password(.reset(email: email)))
                 }
+            case .failed(.invalidCode): wrongAttempts += 1
+            default: break
             }
+        }
+    }
+
+    private func resend() {
+        Task {
+            await auth.resendCode(email: email, flow: flow)
+            if case .success = auth.resendCodeState { resends += 1 }
         }
     }
 
@@ -51,7 +64,7 @@ struct CodePage: View {
             }
             .padding(.bottom, VSpace.xl)
 
-            CodeBoxes(wrongAttempts: 0, onComplete: onFinished)
+            CodeBoxes(wrongAttempts: wrongAttempts, onComplete: onFinished)
 
             HStack(spacing: VSpace.xs) {
                 if secondsLeft > 0 {
@@ -66,9 +79,7 @@ struct CodePage: View {
                         reduceMotion ? .opacity : .numericText(countsDown: true)
                     )
                 } else {
-                    Button {
-                        resends += 1
-                    } label: {
+                    Button(action: resend) {
                         AppText.subhead(Strings.codeResend, tone: .primary)
                     }
                     .buttonStyle(.plain)
@@ -102,7 +113,7 @@ struct CodePage: View {
         CodePage(email: "sofia@conti.studio", flow: .signUp)
     }
     .environment(AppRouter())
-    .environment(AppContainer().emailValid)
+    .environment(AppContainer().auth)
 
     .preferredColorScheme(.dark)
 }
@@ -112,7 +123,7 @@ struct CodePage: View {
         CodePage(email: "sofia@conti.studio", flow: .signUp)
     }
     .environment(AppRouter())
-    .environment(AppContainer().emailValid)
+    .environment(AppContainer().auth)
 
     .preferredColorScheme(.light)
 }
