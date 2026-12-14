@@ -1,6 +1,7 @@
 import CoreGraphics
 
 public enum VSpace {
+    public static let xxs: CGFloat = 2
     public static let xs: CGFloat = 4
     public static let s: CGFloat = 8
     public static let xm: CGFloat = 12
