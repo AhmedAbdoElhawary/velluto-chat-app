@@ -6,21 +6,26 @@
 //
 
 import SwiftUI
-import VellutoDomain
 import VellutoKit
 
 struct ForgotPasswordPage: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AuthViewModel.self) private var auth
     @State private var email: String = ""
     @FocusState private var isFocused: Bool
-//    private var isValid: Bool { Email.isValid(email) }
+    var noPassword = false
+    private var isValid: Bool { auth.validateEmail(email: email) }
+    private var isLoading: Bool { auth.resetEmailState.isLoading }
 
     var body: some View {
         VStack(alignment: .leading, spacing: VSpace.xm) {
             AppText.display(Strings.forgotTitle, lineLimit: nil)
 
-            AppText.subhead(Strings.forgotSubtitle, lineLimit: nil)
-                .padding(.bottom, VSpace.m)
+            AppText.subhead(
+                noPassword ? Strings.forgotNoPasswordSubtitle : Strings.forgotSubtitle,
+                lineLimit: nil
+            )
+            .padding(.bottom, VSpace.m)
 
             FieldCard {
                 EmailField(text: $email)
@@ -31,7 +36,7 @@ struct ForgotPasswordPage: View {
 
             Spacer()
 
-//            PrimaryButton(label: Strings.forgotSendCode, enable: isValid, onTap: sendCode)
+            PrimaryButton(label: Strings.forgotSendCode, enable: isValid, onTap: sendCode)
 
         }.frame(
             maxWidth: .infinity,
@@ -41,11 +46,17 @@ struct ForgotPasswordPage: View {
         .padding(.all, VSpace.x24)
         .background(.vBackground)
         .onAppear { isFocused = true }
+        .loadingIndicator(isLoading)
     }
 
     private func sendCode() {
-//        guard isValid else { return }
-        router.authPath.append(.code(email: email, flow: .reset))
+        guard isValid else { return }
+        Task {
+            await auth.sendResetCode(email: email)
+            if case .success(let email) = auth.resetEmailState {
+                router.authPath.append(.code(email: email, flow: .reset))
+            }
+        }
     }
 }
 
@@ -54,6 +65,7 @@ struct ForgotPasswordPage: View {
         ForgotPasswordPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.dark)
 }
 
@@ -62,5 +74,15 @@ struct ForgotPasswordPage: View {
         ForgotPasswordPage()
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.light)
+}
+
+#Preview("No password") {
+    NavigationStack {
+        ForgotPasswordPage(noPassword: true)
+    }
+    .environment(AppRouter())
+    .environment(AppContainer().auth)
+    .preferredColorScheme(.dark)
 }
