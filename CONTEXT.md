@@ -10,6 +10,10 @@ A private iPhone messenger: 1:1 and group chats, voice notes, media, 24-hour sto
 The person signed in on this device, identified by their verified email. They sign in with that email or their @username, plus a password.
 _Avoid_: User, Me
 
+**Unfinished account**:
+An Account that verified its email but has no Profile or no password yet. Opening the app or signing in picks sign-up up where it stopped instead of opening Chats.
+_Avoid_: Partial user, pending account
+
 **Verification code**:
 The six-digit code emailed to prove the Account owns its email, at sign-up and when resetting the password.
 _Avoid_: OTP, PIN, token
