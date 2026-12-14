@@ -7,7 +7,6 @@
 
 import PhotosUI
 import SwiftUI
-import VellutoDomain
 import VellutoKit
 
 struct ProfileSetupPage: View {
@@ -153,7 +152,7 @@ struct ProfileSetupPage: View {
                     case .loading: ProgressView()
                     case .success(true):
                         Image(systemName: VImagePath.checkCircle)
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.vAccent)
 
                     default: EmptyView()
                     }
@@ -189,6 +188,8 @@ struct ProfileSetupPage: View {
         )
         .padding(.all, VSpace.x24)
         .background(.vBackground)
+        /// the email is verified by now, going back would only resend a code
+        .navigationBarBackButtonHidden()
         .onAppear { field = .name }
         .task(id: photo) { await fetchImage() }
         .loadingIndicator(isUserProfileLoading)
@@ -223,8 +224,8 @@ struct ProfileSetupPage: View {
                 )
             )
 
-            guard case .success = auth.createProfileState else { return }
-            router.authPath.append(.password(.create))
+            guard case .success(let status) = auth.createProfileState else { return }
+            router.open(status)
         }
     }
 }
@@ -232,7 +233,7 @@ struct ProfileSetupPage: View {
 private enum Field { case name, username, about }
 
 #Preview("Obsidian") {
-    let app = AppContainer().emailValid
+    let app = AppContainer().auth
     ProfileSetupPage()
         .environment(app)
         .environment(AppRouter())
@@ -240,7 +241,7 @@ private enum Field { case name, username, about }
 }
 
 #Preview("Pearl") {
-    let app = AppContainer().emailValid
+    let app = AppContainer().auth
     ProfileSetupPage()
         .environment(app)
         .environment(AppRouter())

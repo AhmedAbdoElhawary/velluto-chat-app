@@ -1,5 +1,7 @@
 # Three local packages, use cases only for real rules
 
+Superseded by [ADR 0005](0005-layers-in-the-app.md).
+
 The app is split into three local Swift packages beside the app target: VellutoDomain (entities and repository protocols, Foundation only), VellutoData (mock repositories, depends on Domain) and VellutoKit (the design system, depends on nothing of ours). A package can only import what it declares, so the compiler holds the layer rule, and setting that up costs little while the app is a few files but a lot after 45 screens. A UseCase is written only where a real rule lives (trim, validate). Everywhere else the ViewModel calls the repository protocol directly, because a use case that only forwards a call is boilerplate.
 
 ## Considered options

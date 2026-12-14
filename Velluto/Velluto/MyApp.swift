@@ -12,7 +12,7 @@ import VellutoKit
 struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = AppRouter()
-    @State private var auth = AppContainer().emailValid
+    @State private var auth = AppContainer().auth
     
     var body: some View {
         ZStack {
@@ -20,13 +20,17 @@ struct RootView: View {
 
             switch router.phase {
             case .splash:
-                SplashView {
+                SplashView()
+                .task {
+                    async let status = auth.launchStatus()
+                    try? await Task.sleep(for: .seconds(VMotion.launchHold))
+                    let next = await status
                     withAnimation(
                         reduceMotion
                             ? .easeInOut(duration: VMotion.launchReducedFade)
                             : VMotion.launch
                     ) {
-                        router.phase = .onBoadring
+                        router.open(next)
                     }
                 }
                 .transition(
@@ -58,13 +62,11 @@ struct RootView: View {
                                 PasswordPage(flow: flow)
                             case .signIn:
                                 SignInPage()
-                            case .forgotPassword:
-                                ForgotPasswordPage()
+                            case .forgotPassword(let noPassword):
+                                ForgotPasswordPage(noPassword: noPassword)
                             }
                         }
                 }
-                .environment(auth)
-                .toast($auth.toast)
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
@@ -98,6 +100,14 @@ struct RootView: View {
             }
         }
         .environment(router)
+        .environment(auth)
+        .toast($auth.toast)
+        /// a session can die on its own (revoked, account deleted on another phone)
+        .task {
+            for await _ in auth.signedOutEvents() where router.phase == .main {
+                router.open(.signedOut)
+            }
+        }
     }
 }
 #Preview("Obsidian") {

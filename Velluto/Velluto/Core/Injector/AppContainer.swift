@@ -15,19 +15,25 @@ final class AppContainer {
                 "https://\(Bundle.main.object(forInfoDictionaryKey: "SupabaseHost") as! String)"
         )!,
         supabaseKey: Bundle.main.object(forInfoDictionaryKey: "SupabaseKey")
-            as! String
+            as! String,
+        /// the launch reads the stored session itself, it doesn't wait for a refresh
+        options: SupabaseClientOptions(
+            auth: .init(emitLocalSessionAsInitialSession: true)
+        )
     )
 
-    let emailValid: AuthViewModel
+    let auth: AuthViewModel
 
     init() {
         let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
-        emailValid = AuthViewModel(
+        auth = AuthViewModel(
+            auth: repo,
             emailValidation: EmailValidationUseCase(auth: repo),
             emailCodeValidation: EmailCodeValidationUseCase(auth: repo),
             usernameUseCase: UsernameAvailableUseCase(auth: repo),
             createProfileUseCase: CreateProfileUseCase(auth: repo),
             createPasswordUseCase: CreatePasswordUseCase(auth: repo),
+            signInUseCase: SignInUseCase(auth: repo),
         )
     }
 

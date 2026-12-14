@@ -32,7 +32,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 | You | Me |
 |---|---|
-| `CLAUDE.md`, `.claude/`, `CONTEXT.md`, `docs/`, PR descriptions, review notes | All Swift, asset catalogs, project settings |
+| `CLAUDE.md`, `.claude/`, `CONTEXT.md`, `docs/`, `supabase/templates/`, PR descriptions, review notes | All Swift, asset catalogs, project settings |
 
 - Bulk mock data (names, message copy from Figma) only when I ask, and only after I wrote the first mock repository myself.
 - Git only when I say "commit", "PR" or "tag". One exception: my hourly `velluto-auto-commit` scheduled task (Claude app) runs `/atomic-commits` on its own when 3+ tracked files changed off `main` and the build passes.
@@ -66,7 +66,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 - System Liquid Glass on bars and sheets. Glass wins for chrome (nav bar, tab bar, toolbars, sheets) even where Figma or the handoff paints `vSurface`. Figma wins for the content inside.
 - SwiftUI only (no UIKit UI). Apple frameworks plus `supabase-swift` 2.x (ADR 0004). No other third-party dependency without a new ADR.
 - Backend is Supabase: auth, database, realtime, storage. The publishable key comes from the gitignored `Secrets.xcconfig`, and every table has row-level security on. No CallKit / WebRTC / push in v1.
-- No automated tests in v1. After v1, tests go in VellutoDomain only (course assignment 3.3, branch `test/domain`).
+- No automated tests in v1. After v1, tests go in the `Domain` layers only (course assignment 3.3, branch `test/domain`).
 - No iPhone: Simulator only. Wire the haptics anyway.
 - Teach current APIs: `@Observable`, `@State`, `@Environment`, `NavigationStack`. `ObservableObject`, `@Published`, `@StateObject` and `NavigationView` come up only when explaining legacy code.
 - If an API detail may have changed, check Apple's docs before answering.
@@ -74,18 +74,16 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 ## Architecture
 
-Three local packages and the app ([ADR 0001](docs/adr/0001-three-local-packages.md)):
+The app plus one local package ([ADR 0005](docs/adr/0005-layers-in-the-app.md)):
 
 ```
-Velluto (app)   Features/<Section>/ · AppContainer · Strings
- ├─► VellutoKit      design system: tokens, text styles, components (UI)
- ├─► VellutoDomain   entities + repository protocols (Foundation only)
- └─► VellutoData     Supabase repositories (+ mocks for previews) ─► VellutoDomain
+Velluto (app)   Features/<Section>/{Data,Domain,Presentation} · Core (AppContainer, AppError, Strings)
+ └─► VellutoKit   design system: tokens, text styles, components (UI)
 ```
 
-- Flow: View → `@Observable` ViewModel → repository protocol (Domain). VellutoData implements it with Supabase.
+- Flow: View → `@Observable` ViewModel → repository protocol (`Domain`). `Data` implements it with Supabase.
 - A UseCase exists only where a real rule lives (trim, validate). Otherwise the ViewModel calls the repository directly.
-- `AppContainer` is the only file that imports VellutoData and builds concrete types.
+- `AppContainer` is the only file that builds concrete types.
 - Tokens use the spec's names so every spec note maps 1:1: `Color.v*`, `VSpace`, `VRadius`, `VType`, `VMotion`, `VHaptic`.
 - Every user-facing string is a `LocalizedStringResource` constant in `Strings`, backed by `Localizable.xcstrings`. `Text(someString)` shows a `String` verbatim and never localizes it. Keys are short and dotted by screen, with the English as `defaultValue`: `LocalizedStringResource("welcome1.title", defaultValue: "...")`. English and Arabic (Modern Standard) + RTL ship in v1, so every screen lands with both columns filled.
 - On-screen text goes through VellutoKit's `AppText` view: `AppText.display(Strings.welcome1Title)`. `TextRole` sets the font and tracking, `TextTone` the colour, and the role picks the default tone. A bare `Text` only where an API needs a `Text` (concatenation, `TextField` prompts).
@@ -110,6 +108,10 @@ Velluto (app)   Features/<Section>/ · AppContainer · Strings
 Check this list when I say "release", "App Store" or tag `v1.0.0`, and don't let the build ship until each line is done.
 
 - Custom SMTP sender on a domain I own (e.g. Resend), with SPF and DKIM set. Supabase's built-in mailer only reaches the project team, so real users never get their code without it.
-- Both email templates ("Confirm sign up" and "Magic link or OTP") send `{{ .Token }}` from that domain.
+- All three email templates ("Confirm sign up", "Magic link or OTP" and "Reset password") are pasted from `supabase/templates/` (`confirmation`, `magic_link`, `recovery`), with the subject `{{ .Token }} · Velluto`, and send from that domain. Code only, no link: the app has no deep link to open one.
+- Email OTP length is 6 and expiry is 600s, the same as the app and the "expires in 10 minutes" in the emails. The SMTP sender name is "Velluto".
+- The "Password changed" notification is decided: turn it on only if setting the first password on 1.8 doesn't send it.
+- Minimum password length is 8 in Auth settings, the same as the app.
+- The `sign-in` Edge Function has the `SB_SECRET_KEY` secret and auth IP forwarding is on, so @username sign-ins aren't rate limited as one user.
 - Row-level security is on for every table.
 - Terms of Service and Privacy Policy links point to real URLs.

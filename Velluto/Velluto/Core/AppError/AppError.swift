@@ -17,6 +17,7 @@ public enum AppError: Error, Equatable {
     case invalidEmail
     case invalidCode
     case invalidCredentials
+    case noPassword
     case weakPassword
     case samePassword
     case alreadyExists

@@ -23,5 +23,7 @@ extension String {
 }
 extension String {
 
-    var isPasswordValid: Bool { count >= 8 }
+    // TODO(ahmed): set Auth > Providers > Email > minimum password length to 8 in the dashboard, the server allows 6 by default
+    /// supabase rejects a password over 72 bytes
+    var isPasswordValid: Bool { count >= 8 && utf8.count <= 72 }
 }

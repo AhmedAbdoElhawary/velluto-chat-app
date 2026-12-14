@@ -12,6 +12,7 @@ struct SettingsPage: View {
     @State private var notifications: Bool = true
     @State private var isDeleting: Bool = false
     @Environment(AppRouter.self) private var router
+    @Environment(AuthViewModel.self) private var auth
 
     var body: some View {
         ScrollView {
@@ -57,11 +58,7 @@ struct SettingsPage: View {
                 }
 
                 SettingsGroup {
-                    Button {
-                        router.homePath.removeAll()
-                        router.authPath.removeAll()
-                        router.phase = .onBoadring
-                    } label: {
+                    Button(action: signOut) {
                         SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut){}
                     }
                     
@@ -93,10 +90,27 @@ struct SettingsPage: View {
         }
         .alert(Text(Strings.settingsDeleteTitle), isPresented: $isDeleting) {
             Button(role: .cancel) {}
-            Button(role: .destructive) {
-            } label: {
+            Button(role: .destructive, action: deleteAccount) {
                 Text(Strings.settingsDelete)
             }
+        } message: {
+            Text(Strings.settingsDeleteMessage)
+        }
+        .loadingIndicator(auth.deleteAccountState.isLoading)
+    }
+
+    private func signOut() {
+        Task {
+            await auth.signOut()
+            router.open(.signedOut)
+        }
+    }
+
+    private func deleteAccount() {
+        Task {
+            await auth.deleteAccount()
+            guard case .success = auth.deleteAccountState else { return }
+            router.open(.signedOut)
         }
     }
 }
@@ -194,6 +208,7 @@ private struct Chevron: View {
 #Preview("Obsidian") {
         SettingsPage()
             .environment(AppRouter())
+            .environment(AppContainer().auth)
             .preferredColorScheme(.dark)
 
   
@@ -202,6 +217,7 @@ private struct Chevron: View {
 #Preview("Pearl") {
         SettingsPage()
             .environment(AppRouter())
+            .environment(AppContainer().auth)
             .preferredColorScheme(.light)
 
     

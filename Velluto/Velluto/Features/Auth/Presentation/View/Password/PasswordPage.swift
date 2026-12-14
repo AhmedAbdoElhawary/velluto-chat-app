@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import VellutoDomain
 import VellutoKit
 
 struct PasswordPage: View {
@@ -18,7 +17,8 @@ struct PasswordPage: View {
     @State private var isSaved = false
     @FocusState private var isFocused: Bool
     let flow: PasswordFlow
-    private var isValid: Bool { if case .success = auth.createPasswordState{true} else {false} }
+    private var isValid: Bool { auth.validatedPassword(password: password) }
+    private var isLoading: Bool { auth.createPasswordState.isLoading }
 
     private var title: LocalizedStringResource {
         switch flow {
@@ -70,20 +70,29 @@ struct PasswordPage: View {
         .background(.vBackground)
         .vHaptic(VHaptic.onPasswordSaved, trigger: isSaved)
         .onAppear { isFocused = true }
+        .loadingIndicator(isLoading)
     }
 
     private func save() {
-        Task{
+        guard isValid else { return }
+        Task {
             await auth.createPassword(password)
-            
-            guard isValid else { return }
+
+            guard case .success = auth.createPasswordState else { return }
             isSaved = true
-            withAnimation(
-                reduceMotion
-                    ? .easeInOut(duration: VMotion.launchReducedFade)
-                    : VMotion.launch
-            ) {
-                router.phase = .main
+            switch flow {
+            case .create:
+                withAnimation(
+                    reduceMotion
+                        ? .easeInOut(duration: VMotion.launchReducedFade)
+                        : VMotion.launch
+                ) {
+                    router.phase = .main
+                }
+            case .reset:
+                /// a reset ends signed out, the user signs in again with the new password
+                await auth.signOut()
+                router.authPath = [.signIn]
             }
         }
     }
@@ -94,6 +103,7 @@ struct PasswordPage: View {
         PasswordPage(flow: .create)
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.dark)
 }
 
@@ -102,6 +112,7 @@ struct PasswordPage: View {
         PasswordPage(flow: .create)
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.light)
 }
 
@@ -110,5 +121,6 @@ struct PasswordPage: View {
         PasswordPage(flow: .reset(email: "sofia@conti.studio"))
     }
     .environment(AppRouter())
+    .environment(AppContainer().auth)
     .preferredColorScheme(.dark)
 }

@@ -2,8 +2,6 @@ import SwiftUI
 import VellutoKit
 
 struct SplashView: View {
-    let onFinish: () -> Void
-
     @State private var showWordmark = false
 
     var body: some View {
@@ -23,18 +21,16 @@ struct SplashView: View {
             withAnimation(.easeOut(duration: VMotion.launchWordmarkFade)) {
                 showWordmark = true
             }
-            try? await Task.sleep(for: .seconds(VMotion.launchHold))
-            onFinish()
         }
     }
 }
 
 #Preview("Obsidian") {
-    SplashView {}
+    SplashView()
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    SplashView {}
+    SplashView()
         .preferredColorScheme(.light)
 }
