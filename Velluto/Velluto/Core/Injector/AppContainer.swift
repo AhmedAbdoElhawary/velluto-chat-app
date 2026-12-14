@@ -23,6 +23,7 @@ final class AppContainer {
     )
 
     let auth: AuthViewModel
+    let chat: ChatViewModel
 
     init() {
         let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
@@ -35,6 +36,9 @@ final class AppContainer {
             createPasswordUseCase: CreatePasswordUseCase(auth: repo),
             signInUseCase: SignInUseCase(auth: repo),
         )
+        // --------
+        let chatRepo = ChatRepositoryImpl(data: ChatDataSource(client: Self.client))
+        chat = ChatViewModel(searchUseCase: SearchUseCase(chat: chatRepo))
     }
 
 }
