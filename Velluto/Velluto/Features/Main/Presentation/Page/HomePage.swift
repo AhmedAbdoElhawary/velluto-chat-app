@@ -71,7 +71,7 @@ struct HomePage: View {
                     .font(.system(size: 18))
                     .padding(.horizontal, 8).onTapGesture { isPresented = true }
                     .sheet(isPresented: $isPresented) {
-                        NewChatBottomSheet()
+                        NewChatBottomSheet(isPresented: $isPresented)
                             .presentationDetents([.large])
                             .presentationCornerRadius(VRadius.sheet)
                             .presentationBackground(.vSurface)
