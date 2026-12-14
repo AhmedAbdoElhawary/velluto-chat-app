@@ -25,18 +25,14 @@ class ChatDataSource {
             .execute().value
     }
 
-    func searchUsers(page: Int, username: String) async throws -> [UserDTO] {
-        let query = username.usernameLowercasedNormalized
-        guard !query.isEmpty else { return [] }
-
+    func searchUsers(page: Int, text: String) async throws -> [UserDTO] {
         let id = try await client.auth.session.user.id
         let from = page * Self.pageSize
 
-        let pattern = query.replacingOccurrences(of: "_", with: "\\_") + "%"
         return try await client.from("profiles")
             .select()
             .neq("id", value: id)
-            .ilike("username", pattern: pattern)
+            .ilike("username", pattern: text)
             .order("username")
             .range(from: from, to: from + Self.pageSize - 1)
             .execute().value
