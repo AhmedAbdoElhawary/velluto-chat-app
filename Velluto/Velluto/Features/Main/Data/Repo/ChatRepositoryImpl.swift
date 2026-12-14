@@ -15,9 +15,9 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
         }
     }
 
-    func searchContacts(page: Int, username: String) async throws(AppError) -> [Contact] {
+    func searchContacts(page: Int, text: String) async throws(AppError) -> [Contact] {
         try await withAppError {
-            try await self.data.searchUsers(page: page, username: username).map(\.contact)
+            try await self.data.searchUsers(page: page, text: text).map(\.contact)
         }
     }
 }
