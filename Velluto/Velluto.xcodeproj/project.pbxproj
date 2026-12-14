@@ -8,8 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		000000000000000000000221 /* VellutoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000211 /* VellutoKit */; };
-		000000000000000000000222 /* VellutoDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000212 /* VellutoDomain */; };
-		000000000000000000000223 /* VellutoData in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000213 /* VellutoData */; };
+		000000000000000000000224 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000214 /* Supabase */; };
 		DBB2E16930CC6A990033B3C8 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = DBB2E16830CC6A990033B3C8 /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
@@ -31,8 +30,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				000000000000000000000221 /* VellutoKit in Frameworks */,
-				000000000000000000000222 /* VellutoDomain in Frameworks */,
-				000000000000000000000223 /* VellutoData in Frameworks */,
+				000000000000000000000224 /* Supabase in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -74,8 +72,7 @@
 			name = Velluto;
 			packageProductDependencies = (
 				000000000000000000000211 /* VellutoKit */,
-				000000000000000000000212 /* VellutoDomain */,
-				000000000000000000000213 /* VellutoData */,
+				000000000000000000000214 /* Supabase */,
 			);
 			productName = MyApp;
 			productReference = 000000000000000000000120 /* Velluto.app */;
@@ -108,8 +105,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				000000000000000000000201 /* XCLocalSwiftPackageReference "Packages/VellutoKit" */,
-				000000000000000000000202 /* XCLocalSwiftPackageReference "Packages/VellutoDomain" */,
-				000000000000000000000203 /* XCLocalSwiftPackageReference "Packages/VellutoData" */,
+				000000000000000000000204 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -379,15 +375,18 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/VellutoKit;
 		};
-		000000000000000000000202 /* XCLocalSwiftPackageReference "Packages/VellutoDomain" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/VellutoDomain;
-		};
-		000000000000000000000203 /* XCLocalSwiftPackageReference "Packages/VellutoData" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/VellutoData;
-		};
 /* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		000000000000000000000204 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		000000000000000000000211 /* VellutoKit */ = {
@@ -395,15 +394,10 @@
 			package = 000000000000000000000201 /* XCLocalSwiftPackageReference "Packages/VellutoKit" */;
 			productName = VellutoKit;
 		};
-		000000000000000000000212 /* VellutoDomain */ = {
+		000000000000000000000214 /* Supabase */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 000000000000000000000202 /* XCLocalSwiftPackageReference "Packages/VellutoDomain" */;
-			productName = VellutoDomain;
-		};
-		000000000000000000000213 /* VellutoData */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 000000000000000000000203 /* XCLocalSwiftPackageReference "Packages/VellutoData" */;
-			productName = VellutoData;
+			package = 000000000000000000000204 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
