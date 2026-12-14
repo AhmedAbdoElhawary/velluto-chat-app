@@ -5,7 +5,7 @@
 //  Created by ahmed elhawary on 12/12/2026.
 //
 
-struct UserDTO: Encodable {
+struct UserDTO: Codable {
     let id: String
     let name: String
     let username: String
@@ -18,3 +18,8 @@ struct UserDTO: Encodable {
     }
 }
 
+extension UserDTO {
+    var contact: Contact {
+        Contact(id: id, name: name, username: username, about: about, avatarPath: avatarPath)
+    }
+}
