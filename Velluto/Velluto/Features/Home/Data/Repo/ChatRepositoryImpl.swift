@@ -20,4 +20,10 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
             try await self.data.searchUsers(page: page, text: text).map(\.contact)
         }
     }
+    
+    func chats(page: Int) async throws(AppError) -> [Chat] {
+        try await withAppError {
+            try await self.data.chats(page: page).map(\.chat)
+        }
+    }
 }
