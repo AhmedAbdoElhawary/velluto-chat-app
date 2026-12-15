@@ -5,13 +5,20 @@
 //  Created by ahmed elhawary on 14/12/2026.
 //
 
+import Foundation
 import Observation
 
 @Observable
 final class ChatViewModel {
+    private let chat: ChatRepositoryProtocol
     private let searchUseCase: SearchForUserUseCase
     private let chatsUseCase: ChatsUseCase
-    init(searchUseCase: SearchForUserUseCase,chatsUseCase: ChatsUseCase) {
+    init(
+        chat: ChatRepositoryProtocol,
+        searchUseCase: SearchForUserUseCase,
+        chatsUseCase: ChatsUseCase
+    ) {
+        self.chat = chat
         self.searchUseCase = searchUseCase
         self.chatsUseCase = chatsUseCase
         
@@ -83,13 +90,29 @@ final class ChatViewModel {
         await fetchChats()
     }
 
+    func listenToChats() async {
+        do {
+            for await items in try await chat.chatChanges() { upsert(items) }
+        } catch .cancelled {
+            return
+        } catch {
+            toast = error
+        }
+    }
+
+    private func upsert(_ items: [Chat]) {
+        let ids = Set(items.map(\.id))
+        chats = (items + chats.filter { !ids.contains($0.id) })
+            .sorted { ($0.lastAt ?? .distantPast) > ($1.lastAt ?? .distantPast) }
+    }
+
     private func fetchChats() async {
         let page = chatsPage
         isLoadingChats = true
         defer { isLoadingChats = false; hasLoadedChats = true }
         do {
             let items = try await chatsUseCase.callback(page: page)
-            chats = page == 0 ? items : chats + items
+            if page == 0 { chats = items } else { upsert(items) }
             hasMoreChats = !items.isEmpty
             chatsPage += 1
         } catch .cancelled {
