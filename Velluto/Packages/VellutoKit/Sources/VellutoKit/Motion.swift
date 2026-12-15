@@ -37,4 +37,6 @@ public enum VMotion {
     public static func resolved(_ animation: Animation, reduce: Bool) -> Animation {
         reduce ? .easeInOut(duration: reducedFade) : animation
     }
+    public static let lift = Animation.spring(response: 0.38, dampingFraction: 0.84)
+
 }
