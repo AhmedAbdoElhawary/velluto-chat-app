@@ -47,10 +47,15 @@ struct HomePage: View {
 
             SearchField(text: $text)
 
-            if vm.chats.isEmpty && vm.isLoadingChats {
+            if !vm.hasLoadedChats {
                 ChatsSkeleton()
             } else if vm.chats.isEmpty {
-                ChatsEmptyView { isPresented = true }
+                ScrollView {
+                    ChatsEmptyView { isPresented = true }
+                        .containerRelativeFrame(.vertical)
+                }
+                    .refreshable { await vm.loadChats() }
+
             } else {
                 List(vm.chats) { chat in
                     ChatRow(chat: chat)
@@ -78,7 +83,6 @@ struct HomePage: View {
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
-        .task { await vm.loadChats() }
         .toast(Bindable(vm).toast)
 
     }
