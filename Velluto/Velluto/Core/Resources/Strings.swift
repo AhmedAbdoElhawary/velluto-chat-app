@@ -126,6 +126,8 @@ struct Strings {
     static let chatsEmptyBody = LocalizedStringResource("chats.emptyBody", defaultValue: "Search for someone's @username to start your first chat.")
     static let chatsStartChat = LocalizedStringResource("chats.startChat", defaultValue: "Start a chat")
     static let chatsLoading = LocalizedStringResource("chats.loading", defaultValue: "Loading chats")
+    static let chatRoomEmptyTitle = LocalizedStringResource("chatRoom.emptyTitle", defaultValue: "No messages yet")
+    static let chatRoomEmptyBody = LocalizedStringResource("chatRoom.emptyBody", defaultValue: "Say hi to start the chat.")
     static let message = LocalizedStringResource("message", defaultValue: "Message")
     
     // error handler text
