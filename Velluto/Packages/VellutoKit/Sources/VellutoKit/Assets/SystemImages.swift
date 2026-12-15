@@ -34,6 +34,17 @@ public enum VImagePath {
     public static let flame: String = "flame"
     public static let exclamation: String = "exclamationmark.2"
     public static let question: String = "questionmark"
+    public static let plus: String = "plus"
+    public static let customReactions: [String] = [
+        "hand.thumbsdown", "hands.clap", "hand.wave", "hand.raised", "hands.and.sparkles",
+        "eyes", "brain", "heart.slash", "party.popper", "sparkles",
+        "star", "bolt", "crown", "trophy", "gift",
+        "balloon.2", "birthday.cake", "cup.and.saucer", "wineglass", "fork.knife",
+        "sun.max", "moon.stars", "cloud.rain", "snowflake", "leaf",
+        "pawprint", "music.note", "camera", "gamecontroller", "book",
+        "figure.run", "airplane", "car", "house", "lightbulb",
+        "bell", "flag", "clock", "checkmark", "xmark",
+    ]
     public static let userGroup: String = "person.2"
     public static let checkCircle: String = "checkmark.circle.fill"
     public static let circle: String = "circle"
