@@ -38,5 +38,6 @@ public enum VMotion {
         reduce ? .easeInOut(duration: reducedFade) : animation
     }
     public static let lift = Animation.spring(response: 0.38, dampingFraction: 0.84)
+    public static let liftScale: CGFloat = 1.03
 
 }
