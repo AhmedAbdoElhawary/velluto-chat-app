@@ -9,17 +9,30 @@ import Observation
 
 @Observable
 final class ChatViewModel {
-    private let searchUseCase: SearchUseCase
-    init(searchUseCase: SearchUseCase) { self.searchUseCase = searchUseCase }
+    private let searchUseCase: SearchForUserUseCase
+    private let chatsUseCase: ChatsUseCase
+    init(searchUseCase: SearchForUserUseCase,chatsUseCase: ChatsUseCase) {
+        self.searchUseCase = searchUseCase
+        self.chatsUseCase = chatsUseCase
+        
+    }
 
     var contacts: [Contact] = []
     var isLoading = false
     var toast: AppError?
 
+    var chats: [Chat] = []
+    var isLoadingChats = true
+    
+    // ------
+    
     private var query = ""
     private var page = 0
     private var hasMore = true
 
+    private var chatsPage = 0
+    private var hasMoreChats = true
+    
     func search(_ text: String) async {
         if !text.isEmpty {
             do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
@@ -40,6 +53,8 @@ final class ChatViewModel {
         let query = self.query
         let page = self.page
         isLoading = true
+        defer { isLoading = false }
+
         do {
             let items = try await searchUseCase.callback(page: page, text: query)
             /// to cancel any loading old results
@@ -53,6 +68,34 @@ final class ChatViewModel {
         } catch {
             toast = error
         }
-        isLoading = false
+    }
+    
+    // ------
+    
+    func loadChats() async {
+        chatsPage = 0
+        hasMoreChats = true
+        await fetchChats()
+    }
+
+    func loadMoreChats() async {
+        guard hasMoreChats, !isLoadingChats else { return }
+        await fetchChats()
+    }
+
+    private func fetchChats() async {
+        let page = chatsPage
+        isLoadingChats = true
+        defer { isLoadingChats = false }
+        do {
+            let items = try await chatsUseCase.callback(page: page)
+            chats = page == 0 ? items : chats + items
+            hasMoreChats = !items.isEmpty
+            chatsPage += 1
+        } catch .cancelled {
+            return
+        } catch {
+            toast = error
+        }
     }
 }
