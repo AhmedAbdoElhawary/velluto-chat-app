@@ -19,5 +19,27 @@ class ConversationRepositoryImpl: ConversationRepositoryProtocol {
             return try await self.data.room(chatId: chatId).room(myId: myId)
         }
     }
+    
+    func sendMessage(chatId: String, body: String) async throws(AppError) -> Message {
+        try await withAppError {
+            let myId = try await self.data.myId()
+            return try await self.data.sendMessage(chatId: chatId, body: body).message(myId: myId)
+        }
+    }
+
+    func editMessage(id: Message.ID, body: String) async throws(AppError) -> Message {
+        try await withAppError {
+            let myId = try await self.data.myId()
+            return try await self.data.editMessage(id: id, body: body).message(myId: myId)
+        }
+    }
+
+    func messageChanges(chatId: String) async throws(AppError) -> any AsyncSequence<Message, Never> {
+        try await withAppError {
+            let myId = try await self.data.myId()
+            
+            return self.data.messageChanges(chatId: chatId).map { await $0.message(myId: myId) }
+        }
+    }
 }
 
