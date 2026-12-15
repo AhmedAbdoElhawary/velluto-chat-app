@@ -23,7 +23,7 @@ final class ChatViewModel {
 
     var chats: [Chat] = []
     var isLoadingChats = true
-    
+    var hasLoadedChats = false
     // ------
     
     private var query = ""
@@ -86,7 +86,7 @@ final class ChatViewModel {
     private func fetchChats() async {
         let page = chatsPage
         isLoadingChats = true
-        defer { isLoadingChats = false }
+        defer { isLoadingChats = false; hasLoadedChats = true }
         do {
             let items = try await chatsUseCase.callback(page: page)
             chats = page == 0 ? items : chats + items
