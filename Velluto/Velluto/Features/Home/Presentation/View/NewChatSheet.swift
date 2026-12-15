@@ -140,9 +140,9 @@ private struct NewGroupButton: View {
             .background(.vRaised, in: .rect(cornerRadius: VRadius.button))
 
         }.padding(.horizontal, VSpace.m)
-
     }
 }
+
 private struct UserRow: View {
     @Binding var isPresented: Bool
     let contact: Contact
@@ -153,7 +153,7 @@ private struct UserRow: View {
     var body: some View {
         HStack(spacing: VSpace.s) {
             if isGrouped { SelectedCircle(selected: $selected) }
-            UserImage(size: .small, initials: contact.nameShortCut)
+            UserImage(size: .small, imageSource: contact.imageSource)
             VStack(alignment: .leading, spacing: 0) {
                 AppText(verbatim: contact.name, role: .subHeadline)
                 AppText(verbatim: "@\(contact.username)", role: .footnote)
