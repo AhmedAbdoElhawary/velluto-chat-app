@@ -68,6 +68,12 @@ class ConversationDataSource {
             .execute().value
     }
 
+    func react(messageId: String, reaction: String?) async throws -> MessageDTO {
+        try await client.rpc("react", params: ["message": messageId, "reaction": reaction])
+            .single()
+            .execute().value
+    }
+
     func markRead(chatId: String) async throws {
         try await client.rpc("mark_read", params: ["chat": chatId]).execute()
     }
