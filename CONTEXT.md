@@ -48,6 +48,10 @@ _Avoid_: Group chat as a separate thing, channel
 One thing sent in a Chat, like a line of text or an image. Only the people in the Chat can read it.
 _Avoid_: Post, text (it can be an image)
 
+**Reaction**:
+The one symbol a person puts on a Message: one of the main six, like a heart, or a custom icon. Each person has at most one per Message, and picking it again removes it.
+_Avoid_: Emoji, like
+
 **Receipt**:
 The Sending, Delivered or Read mark on an outgoing Message.
 _Avoid_: Tick, check, status
