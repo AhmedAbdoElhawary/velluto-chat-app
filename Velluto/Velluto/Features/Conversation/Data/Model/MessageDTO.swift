@@ -19,9 +19,11 @@ nonisolated struct MessageDTO: Decodable {
     let contactId: String?
     let createdAt: Date
     let updatedAt: Date?
+    /// user id to reaction
+    let reactions: [String: String]
 
     enum CodingKeys: String, CodingKey {
-        case id, kind, body, latitude, longitude
+        case id, kind, body, latitude, longitude, reactions
         case chatId = "chat_id"
         case senderId = "sender_id"
         case mediaPath = "media_path"
@@ -39,7 +41,9 @@ extension MessageDTO {
             isMine: senderId == myId,
             kind: kind,
             body: body,
-            createdAt: createdAt
+            createdAt: createdAt,
+            myReaction: reactions[myId].map { Reaction(rawValue: $0) },
+            othersReactions: reactions.filter { $0.key != myId }.mapValues { Reaction(rawValue: $0) }
         )
     }
 }
