@@ -146,6 +146,7 @@ struct Strings {
     static let usernameExist = LocalizedStringResource("username.exist", defaultValue: "Username already exist.")
     static let usernameInvalid = LocalizedStringResource("username.invalid", defaultValue: "Use 3 to 20 letters, numbers or _.")
     static let usernameAvailable = LocalizedStringResource("username.available", defaultValue: "Available")
+    static let yesterday = LocalizedStringResource("date.yesterday", defaultValue: "Yesterday")
 
     //
 }
