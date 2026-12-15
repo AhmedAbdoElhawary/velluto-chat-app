@@ -110,9 +110,13 @@ struct ChatPage: View {
         var body: some View {
             GeometryReader { proxy in
                 ScrollView {
-                    LazyVStack(spacing: VSpace.s) {
+                    LazyVStack(spacing: VSpace.xs) {
                         ForEach(Array(room.messages.enumerated()), id: \.element.id) { index, message in
-                            if startsDay(index) { MessageDate(date: message.createdAt) }
+                            let showSepepratorDay = startsDay(index)
+
+                            let isNotSimmialrSender = !showSepepratorDay && index != 0 && room.messages[index - 1].isMine != message.isMine
+                            
+                            if showSepepratorDay { MessageDate(date: message.createdAt) }
                             
                             SingleMessage(
                                 message: message,
@@ -120,6 +124,8 @@ struct ChatPage: View {
                                 messagePadding: proxy.size.width / 4,
                                 reaction: $reactions[message.id]
                             )
+                            .padding(.top,isNotSimmialrSender ? VSpace.s : 0)
+                            .padding(.bottom,message == room.messages.last ? VSpace.s : 0)
                             .onLongPressGesture(minimumDuration: 0.35) {
                                 liftCount += 1
                                 onLift(message)
@@ -204,7 +210,6 @@ struct ChatPage: View {
         var body: some View {
             ChatBubble(message.body ?? "", isSent: message.isMine, maxLines: maxLines)
                 .padding(message.isMine ? .leading : .trailing, VSpace.s)
-                .padding(.bottom, VSpace.m)
                 .overlay(
                     alignment: message.isMine ? .bottomLeading : .bottomTrailing
                 ) {
@@ -329,14 +334,21 @@ struct ChatPage: View {
 
 #Preview("Obsidian") {
     NavigationStack {
-        ChatPage(vm: AppContainer().conversation(.existing(.mockForLoading)))
+        ChatPage(vm: .preview(.mock))
     }
     .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
     NavigationStack {
-        ChatPage(vm: AppContainer().conversation(.existing(.mockForLoading)))
+        ChatPage(vm: .preview(.mock))
     }
     .preferredColorScheme(.light)
+}
+
+#Preview("Group") {
+    NavigationStack {
+        ChatPage(vm: .preview(.mockGroup))
+    }
+    .preferredColorScheme(.dark)
 }
