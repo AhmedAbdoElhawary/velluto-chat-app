@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "VellutoKit",
-    platforms: [.iOS(.v26)],
+    platforms: [.iOS(.v18)],
     products: [
         .library(name: "VellutoKit", targets: ["VellutoKit"])
     ],
