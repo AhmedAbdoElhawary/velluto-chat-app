@@ -14,6 +14,8 @@ class ConversationRepositoryImpl: ConversationRepositoryProtocol {
             let chatId = switch target {
             case .existing(let chat): chat.id
             case .contact(let contact): try await self.data.openDirectChat(userId: contact.id)
+            case .newGroup(let contacts):
+                try await self.data.createGroup(title: target.title, userIds: contacts.map(\.id))
             }
             let myId = try await self.data.myId()
             return try await self.data.room(chatId: chatId).room(myId: myId)
