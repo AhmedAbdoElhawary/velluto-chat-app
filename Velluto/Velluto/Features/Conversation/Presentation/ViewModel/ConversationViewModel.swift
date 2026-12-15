@@ -84,4 +84,18 @@ final class ConversationViewModel {
             toast = error
         }
     }
+
+    func react(to message: Message, with reaction: Reaction?) async {
+        /// shown before the server answers, and put back if it fails
+        var reacted = message
+        reacted.myReaction = reaction
+        room?.upsert(reacted)
+        do {
+            let message = try await conversation.react(to: message.id, with: reaction)
+            room?.upsert(message)
+        } catch {
+            room?.upsert(message)
+            toast = error
+        }
+    }
 }
