@@ -44,9 +44,4 @@ class ChatDataSource {
             .range(from: from, to: from + Self.pageSize - 1)
             .execute().value
     }
-    
-    func openDirectChat(userId: String) async throws -> String {
-        try await client.rpc("open_direct_chat", params: ["other": userId])
-            .execute().value
-    }
 }
