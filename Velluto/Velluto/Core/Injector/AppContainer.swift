@@ -26,9 +26,12 @@ final class AppContainer {
     let chat: ChatViewModel
     
     func conversation(_ target: ChatTarget) -> ConversationViewModel {
-        ConversationViewModel(
+        let repo = ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
+        return ConversationViewModel(
             target: target,
-            conversation: ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
+            conversation: repo,
+            sendMessageUseCase: SendMessageUseCase(conversation: repo),
+            editMessageUseCase: EditMessageUseCase(conversation: repo)
         )
     }
     
