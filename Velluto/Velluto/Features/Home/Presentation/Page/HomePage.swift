@@ -37,7 +37,6 @@ struct HomePage: View {
                     }
 
                 /// TODO: solve imageSource
-
                 UserImage(size: .small, imageSource: "AE")
                     .onTapGesture {
                         router.homePath.append(.settings)
@@ -48,22 +47,29 @@ struct HomePage: View {
 
             SearchField(text: $text)
 
-            if vm.chats.isEmpty {
-                
-            }else{
+            if vm.chats.isEmpty && vm.isLoadingChats {
+                ChatsSkeleton()
+            } else if vm.chats.isEmpty {
+                ChatsEmptyView { isPresented = true }
+            } else {
                 List(vm.chats) { chat in
                     ChatRow(chat: chat)
                         .listRowSeparator(.hidden)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .onTapGesture {
-                            router.homePath.append(.chat)
+                            router.homePath.append(.chat(chat: .existing(chat)))
+                        }
+                        .task {
+                            if chat.id == vm.chats.last?.id {
+                                await vm.loadMoreChats()
+                            }
                         }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
+                .refreshable {await vm.loadChats()}
             }
-      
         }
 
         .buttonStyle(.plain)
@@ -72,6 +78,9 @@ struct HomePage: View {
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
+        .task { await vm.loadChats() }
+        .toast(Bindable(vm).toast)
+
     }
 }
 
