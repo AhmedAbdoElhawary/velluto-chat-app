@@ -15,7 +15,7 @@ struct RootView: View {
     private static let container = AppContainer()
     @State private var auth = Self.container.auth
     @State private var chat = Self.container.chat
-    
+
     var body: some View {
         ZStack {
             Color.vBackground.ignoresSafeArea()
@@ -23,26 +23,28 @@ struct RootView: View {
             switch router.phase {
             case .splash:
                 SplashView()
-                .task {
-                    async let status = auth.launchStatus()
-                    try? await Task.sleep(for: .seconds(VMotion.launchHold))
-                    let next = await status
-                    withAnimation(
-                        reduceMotion
-                            ? .easeInOut(duration: VMotion.launchReducedFade)
-                            : VMotion.launch
-                    ) {
-                        router.open(next)
+                    .task {
+                        async let status = auth.launchStatus()
+                        try? await Task.sleep(for: .seconds(VMotion.launchHold))
+                        let next = await status
+                        withAnimation(
+                            reduceMotion
+                                ? .easeInOut(
+                                    duration: VMotion.launchReducedFade
+                                )
+                                : VMotion.launch
+                        ) {
+                            router.open(next)
+                        }
                     }
-                }
-                .transition(
-                    reduceMotion
-                        ? .opacity
-                        : .opacity.combined(
-                            with: .scale(scale: VMotion.launchScale)
-                        )
-                )
-                .zIndex(1)
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .opacity.combined(
+                                with: .scale(scale: VMotion.launchScale)
+                            )
+                    )
+                    .zIndex(1)
 
             case .onBoadring:
                 OnBoarding()
@@ -82,8 +84,10 @@ struct RootView: View {
                         .navigationDestination(for: HomeRoute.self) { route in
 
                             switch route {
-                            case .chat:
-                                ChatPage()
+                            case .chat(let target):
+                                ChatPage(
+                                    vm: Self.container.conversation(target)
+                                )
                             case .chatInfo:
                                 ChatInfoPage()
                             case .settings:
@@ -95,6 +99,7 @@ struct RootView: View {
                             }
                         }
                 }
+                .environment(chat)
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
@@ -103,7 +108,6 @@ struct RootView: View {
         }
         .environment(router)
         .environment(auth)
-        .environment(chat)
         .toast($auth.toast)
         /// a session can die on its own (revoked, account deleted on another phone)
         .task {
