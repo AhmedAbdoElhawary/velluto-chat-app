@@ -84,7 +84,7 @@ struct ChatPage: View {
         
         var body: some View {
             HStack {
-                UserImage(size: .small, imageSource: title.nameShortCut)
+                UserImage(size: .small, title: title)
                 AppText(verbatim: title, role: .headerName)
             }
             .padding(.vertical, VSpace.s)
@@ -191,7 +191,7 @@ struct ChatPage: View {
         
         var body: some View {
             HStack(alignment: .bottom) {
-                UserImage(size: .verySmall, imageSource: sender.imageSource)
+                UserImage(size: .verySmall, title: sender.name, imageURL: sender.imageSource)
                     .padding(.bottom, VSpace.m)
                 
                 VStack(alignment: .leading, spacing: VSpace.xs) {
