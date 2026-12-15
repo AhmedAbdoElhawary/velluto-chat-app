@@ -36,6 +36,14 @@ class ConversationRepositoryImpl: ConversationRepositoryProtocol {
         }
     }
 
+    func react(to id: Message.ID, with reaction: Reaction?) async throws(AppError) -> Message {
+        try await withAppError {
+            let myId = try await self.data.myId()
+            return try await self.data.react(messageId: id, reaction: reaction?.rawValue)
+                .message(myId: myId)
+        }
+    }
+
     func markRead(chatId: String) async throws(AppError) {
         try await withAppError { try await self.data.markRead(chatId: chatId) }
     }
