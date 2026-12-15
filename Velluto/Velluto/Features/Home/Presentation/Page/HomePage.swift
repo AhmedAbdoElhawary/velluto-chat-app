@@ -8,48 +8,6 @@
 import SwiftUI
 import VellutoKit
 
-struct MainSkiltone<Body: View>: View {
-    let content: Body
-    let title: Body
-    let trailingView: Body
-    let glowSize: CGSize = CGSize(width: 420, height: 260)
-
-    @Environment(AppRouter.self) private var router
-
-    var body: some View {
-        VStack {
-            HStack {
-                AppText.boldDisplay(Strings.velluto)
-
-                Spacer()
-
-                Image(systemName: VImagePath.edit)
-                    .fontWeight(.medium)
-                    .font(.system(size: 18))
-                    .padding(.horizontal, 8)
-
-                AppText.subName("AR")
-                    .fontWeight(.thin)
-                    .frame(width: 34, height: 34)
-                    .background(.vRaised, in: .circle)
-                    .onTapGesture {
-                        router.homePath.append(.settings)
-                    }
-
-            }
-            .padding(.all, VSpace.m)
-
-            content
-        }
-        .background(alignment: .topLeading) {
-            VAmbientGlow(size: glowSize)
-                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
-                .ignoresSafeArea(edges: .top)
-        }
-
-    }
-}
-
 struct HomePage: View {
     @State private var text: String = ""
     @State private var hideBar: Bool = false
@@ -58,6 +16,7 @@ struct HomePage: View {
     let glowSize: CGSize = CGSize(width: 420, height: 260)
 
     @Environment(AppRouter.self) private var router
+    @Environment(ChatViewModel.self) private var vm
 
     var body: some View {
         VStack {
@@ -77,7 +36,9 @@ struct HomePage: View {
                             .presentationBackground(.vSurface)
                     }
 
-                UserImage(size: .small)
+                /// TODO: solve imageSource
+
+                UserImage(size: .small, imageSource: "AE")
                     .onTapGesture {
                         router.homePath.append(.settings)
                     }
@@ -87,17 +48,22 @@ struct HomePage: View {
 
             SearchField(text: $text)
 
-            List(1...1000, id: \.self) { chat in
-                ChatRow()
-                    .listRowSeparator(.hidden)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .onTapGesture {
-                        router.homePath.append(.chat)
-                    }
+            if vm.chats.isEmpty {
+                
+            }else{
+                List(vm.chats) { chat in
+                    ChatRow(chat: chat)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                        .onTapGesture {
+                            router.homePath.append(.chat)
+                        }
+                }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
+      
         }
 
         .buttonStyle(.plain)
@@ -106,12 +72,11 @@ struct HomePage: View {
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
-
     }
 }
 
 struct ChatRow: View {
-
+    let chat: Chat
     let hPadding: Double = VSpace.m
     let circle: Double = VSize.avatar
 
@@ -119,20 +84,18 @@ struct ChatRow: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            UserImage()
+            UserImage(imageSource: chat.imageSource)
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
-                    AppText.headline("Elena Marchetti")
+                    AppText(verbatim: chat.title, role: .headline)
                     Spacer()
-                    AppText.button("18:24", tone: .primary)
+                    AppText(chat.lastDate, role: .button, tone: .primary)
                         .fontWeight(.regular)
                 }
 
                 HStack {
-                    AppText.subhead(
-                        "I’ll book Volta for eight. Wear the grey coat. I’ll book Volta for eight. Wear the grey coat."
-                    )
+                    AppText(verbatim: chat.lastMessage, role: .subhead)
                     Spacer()
                     /// redacted keeps backgrounds, so the pearl badge would glow in the skeleton
                     if redactionReasons.isEmpty {
@@ -160,12 +123,55 @@ struct ChatRow: View {
     HomePage()
         .preferredColorScheme(.dark)
         .environment(AppRouter())
-
+        .environment(AppContainer().chat)
 }
 
 #Preview("Pearl") {
     HomePage()
         .preferredColorScheme(.light)
         .environment(AppRouter())
-
+        .environment(AppContainer().chat)
 }
+
+//
+//struct MainSkiltone<Body: View>: View {
+//    let content: Body
+//    let title: Body
+//    let trailingView: Body
+//    let glowSize: CGSize = CGSize(width: 420, height: 260)
+//
+//    @Environment(AppRouter.self) private var router
+//
+//    var body: some View {
+//        VStack {
+//            HStack {
+//                AppText.boldDisplay(Strings.velluto)
+//
+//                Spacer()
+//
+//                Image(systemName: VImagePath.edit)
+//                    .fontWeight(.medium)
+//                    .font(.system(size: 18))
+//                    .padding(.horizontal, 8)
+//
+//                AppText.subName("AR")
+//                    .fontWeight(.thin)
+//                    .frame(width: 34, height: 34)
+//                    .background(.vRaised, in: .circle)
+//                    .onTapGesture {
+//                        router.homePath.append(.settings)
+//                    }
+//
+//            }
+//            .padding(.all, VSpace.m)
+//
+//            content
+//        }
+//        .background(alignment: .topLeading) {
+//            VAmbientGlow(size: glowSize)
+//                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
+//                .ignoresSafeArea(edges: .top)
+//        }
+//
+//    }
+//}
