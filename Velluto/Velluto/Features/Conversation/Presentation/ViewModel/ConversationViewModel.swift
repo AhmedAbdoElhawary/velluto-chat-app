@@ -35,16 +35,24 @@ final class ConversationViewModel {
         do {
             let room = try await conversation.openChat(target)
             self.room = room
+            markRead(room.chat.id)
             for await message in try await conversation.messageChanges(
                 chatId: room.chat.id
             ) {
+                let isNew = self.room?.messages.contains { $0.id == message.id } == false
                 self.room?.upsert(message)
+                if isNew, !message.isMine { markRead(room.chat.id) }
             }
         } catch .cancelled {
             return
         } catch {
             toast = error
         }
+    }
+
+    /// in its own task, so leaving the chat fast doesn't cancel it
+    private func markRead(_ chatId: String) {
+        Task { try? await conversation.markRead(chatId: chatId) }
     }
 
     func send() async {
