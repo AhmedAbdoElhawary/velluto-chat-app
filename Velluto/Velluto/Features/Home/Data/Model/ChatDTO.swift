@@ -19,6 +19,7 @@ nonisolated struct ChatDTO: Decodable {
     let lastKind: MessageKind
     let lastSenderId: String
     let lastAt: Date
+    let unreadCount: Int
 
     enum CodingKeys: String, CodingKey {
         case id, kind, title, name, username
@@ -28,6 +29,7 @@ nonisolated struct ChatDTO: Decodable {
         case lastKind = "last_kind"
         case lastSenderId = "last_sender_id"
         case lastAt = "last_at"
+        case unreadCount = "unread_count"
     }
 }
 
@@ -39,7 +41,8 @@ extension ChatDTO {
             title: (kind == .group ? title : name) ?? "",
             avatarPath: avatarPath,
             lastBody: lastBody,
-            lastAt: lastAt
+            lastAt: lastAt,
+            unreadCount: unreadCount
         )
     }
 }
