@@ -100,7 +100,10 @@ struct RootView: View {
                         }
                 }
                 .environment(chat)
-                .task { await chat.loadChats() }
+                .task {
+                    await chat.loadChats()
+                    await chat.listenToChats()
+                }
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
