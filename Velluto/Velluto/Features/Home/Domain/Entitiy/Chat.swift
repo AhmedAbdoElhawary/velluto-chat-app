@@ -38,10 +38,8 @@ struct Chat: Identifiable, Hashable {
     var imageSource: String { avatarPath ?? title.nameShortCut }
     var lastDate: LocalizedStringResource { lastAt?.formattedDate ?? "" }
     var lastMessage: String { lastBody ?? "" }
-}
-
-extension Chat {
-    static let mock = Chat(
+    
+    static let mockForLoading = Chat(
         id: "mock",
         kind: .direct,
         title: "Elena Marchetti",
