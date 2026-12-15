@@ -955,6 +955,23 @@
         }
       }
     },
+    "message.customReaction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفاعل مخصص"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Custom reaction"
+          }
+        }
+      }
+    },
     "message.delete" : {
       "comment" : "Text for the delete button on a message.",
       "extractionState" : "extracted_with_value",
