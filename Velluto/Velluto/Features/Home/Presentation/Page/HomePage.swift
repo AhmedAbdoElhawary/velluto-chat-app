@@ -37,7 +37,7 @@ struct HomePage: View {
                     }
 
                 /// TODO: solve imageSource
-                UserImage(size: .small, imageSource: "AE")
+                UserImage(size: .small, title: "AE")
                     .onTapGesture {
                         router.homePath.append(.settings)
                     }
@@ -97,7 +97,7 @@ struct ChatRow: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            UserImage(imageSource: chat.imageSource)
+            UserImage(title: chat.title, imageURL: chat.imageSource)
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
