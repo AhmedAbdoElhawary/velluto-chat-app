@@ -147,6 +147,12 @@ struct Strings {
     static let usernameInvalid = LocalizedStringResource("username.invalid", defaultValue: "Use 3 to 20 letters, numbers or _.")
     static let usernameAvailable = LocalizedStringResource("username.available", defaultValue: "Available")
     static let yesterday = LocalizedStringResource("date.yesterday", defaultValue: "Yesterday")
-
+    static let messageSend = LocalizedStringResource("message.send", defaultValue: "Send")
+    static let messageReply = LocalizedStringResource("message.reply", defaultValue: "Reply")
+    static let messageCopy = LocalizedStringResource("message.copy", defaultValue: "Copy")
+    static let messageStar = LocalizedStringResource("message.star", defaultValue: "Star")
+    static let messageReport = LocalizedStringResource("message.report", defaultValue: "Report")
+    static let messageDelete = LocalizedStringResource("message.delete", defaultValue: "Delete")
+    static let today = LocalizedStringResource("date.today", defaultValue: "Today")
     //
 }
