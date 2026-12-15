@@ -17,7 +17,8 @@ struct Chat: Identifiable, Hashable {
     let title: String
     private let avatarPath: String?
     private let lastBody: String?
-    private let lastAt: Date?
+    let lastAt: Date?
+    private let unreadCount: Int
 
     init(
         id: String,
@@ -25,7 +26,8 @@ struct Chat: Identifiable, Hashable {
         title: String,
         avatarPath: String?,
         lastBody: String?,
-        lastAt: Date?
+        lastAt: Date?,
+        unreadCount: Int = 0
     ) {
         self.id = id
         self.kind = kind
@@ -33,11 +35,16 @@ struct Chat: Identifiable, Hashable {
         self.avatarPath = avatarPath
         self.lastBody = lastBody
         self.lastAt = lastAt
+        self.unreadCount = unreadCount
     }
 
     var imageSource: String { avatarPath ?? title.nameShortCut }
     var lastDate: LocalizedStringResource { lastAt?.formattedDate ?? "" }
     var lastMessage: String { lastBody ?? "" }
+    var unreadBadge: String? {
+        guard unreadCount > 0 else { return nil }
+        return unreadCount > 99 ? "\(99.formatted())+" : unreadCount.formatted()
+    }
     
     static let mockForLoading = Chat(
         id: "mock",
