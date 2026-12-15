@@ -7,10 +7,6 @@
 
 import Foundation
 
-nonisolated enum MessageKind: String, Decodable {
-    case text, image, video, voice, gif, file, location, contact, system
-}
-
 nonisolated struct MessageDTO: Decodable {
     let id: String
     let chatId: String
