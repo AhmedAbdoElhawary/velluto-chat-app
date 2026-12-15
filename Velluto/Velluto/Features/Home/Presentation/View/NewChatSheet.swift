@@ -176,7 +176,7 @@ private struct UserRow: View {
                 selected.toggle()
             } else {
                 isPresented = false
-                router.homePath.append(.chat)
+                router.homePath.append(.chat(chat: .contact(contact)))
             }
         }
     }
