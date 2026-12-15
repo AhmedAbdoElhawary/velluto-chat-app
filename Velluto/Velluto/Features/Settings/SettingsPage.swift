@@ -118,7 +118,8 @@ struct SettingsPage: View {
 private struct ProfileCard: View {
     var body: some View {
         HStack(spacing: VSpace.m) {
-            UserImage()
+            /// TODO: solve imageSource
+            UserImage(imageSource: "SC")
             
             VStack(alignment: .leading, spacing: VSpace.xs) {
                 AppText(verbatim: "Sofia Conti", role: .storyCaption)
