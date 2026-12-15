@@ -93,7 +93,7 @@ struct ChatRow: View {
     let hPadding: Double = VSpace.m
     let circle: Double = VSize.avatar
 
-    @Environment(\.redactionReasons) private var redactionReasons
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 16) {
@@ -110,14 +110,19 @@ struct ChatRow: View {
                 HStack {
                     AppText(verbatim: chat.lastMessage, role: .subhead)
                     Spacer()
-                    /// redacted keeps backgrounds, so the pearl badge would glow in the skeleton
-                    if redactionReasons.isEmpty {
-                        AppText.button("2", tone: .onAccent)
+                    if let unreadBadge = chat.unreadBadge {
+                        AppText(verbatim: unreadBadge, role: .button, tone: .onAccent)
+                            .monospacedDigit()
+                            .contentTransition(reduceMotion ? .opacity : .numericText())
                             .padding(.horizontal, 6)
                             .frame(minWidth: 20, minHeight: 20)
                             .background(.vAccent, in: .capsule)
                     }
                 }
+                .animation(
+                    VMotion.resolved(VMotion.counter, reduce: reduceMotion),
+                    value: chat.unreadBadge
+                )
             }
 
         }
