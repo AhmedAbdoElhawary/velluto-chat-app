@@ -26,4 +26,10 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
             try await self.data.chats(page: page).map(\.chat)
         }
     }
+
+    func chatChanges() async throws(AppError) -> any AsyncSequence<[Chat], Never> {
+        try await withAppError {
+            try await self.data.chatChanges().map { @MainActor in $0.map(\.chat) }
+        }
+    }
 }
