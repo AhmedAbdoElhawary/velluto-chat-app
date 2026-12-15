@@ -61,7 +61,7 @@ class ConversationDataSource {
 
     func messageChanges(chatId: String) -> AsyncStream<MessageDTO> {
         let client = client
-        let channel = client.channel("chat:\(chatId)")
+        let channel = client.channel("chat:\(chatId):\(UUID())")
         let changes = channel.postgresChange(
             AnyAction.self,
             table: "messages",
@@ -70,6 +70,9 @@ class ConversationDataSource {
         return AsyncStream { continuation in
             let task = Task {
                 try? await channel.subscribeWithError()
+                for message in (try? await self.messages(chatId: chatId))?.reversed() ?? [] {
+                    continuation.yield(message)
+                }
                 for await change in changes {
                     let message: MessageDTO? = switch change {
                     case .insert(let action): try? action.decodeRecord(decoder: AnyJSON.decoder)
