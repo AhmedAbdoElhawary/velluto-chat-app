@@ -13,8 +13,6 @@ struct Contact: Identifiable, Hashable {
     let about: String?
     let avatarPath: String?
 
-    var nameShortCut: String {
-        String(name.split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
-    }
-
+    private var nameShortCut: String { name.nameShortCut }
+    var imageSource: String { avatarPath ?? nameShortCut }
 }
