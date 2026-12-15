@@ -13,7 +13,28 @@ class ConversationDataSource {
     init(client: SupabaseClient) { self.client = client }
 
     private static let pageSize = 20
+    
+    func myId() async throws -> String {
+        /// facing some issue of combatabilty, and get this from claude:
+        /// swift prints a uuid in capitals, postgres in small letters
+        try await client.auth.session.user.id.uuidString.lowercased()
+    }
 
+    func openDirectChat(userId: String) async throws -> String {
+        try await client.rpc("open_direct_chat", params: ["other": userId])
+            .execute().value
+    }
+
+    func room(chatId: String) async throws -> ConversationRoomDTO {
+        try await client.from("chats")
+            .select("id, kind, title, members:profiles!chat_members(*), messages(*)")
+            .eq("id", value: chatId)
+            .order("created_at", ascending: false, referencedTable: "messages")
+            .limit(Self.pageSize, referencedTable: "messages")
+            .single()
+            .execute().value
+    }
+    
     func messages(chatId: String) async throws -> [MessageDTO] {
         try await client.from("messages")
             .select()
