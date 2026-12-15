@@ -7,10 +7,6 @@
 
 import Foundation
 
-nonisolated enum ChatKind: String, Decodable {
-    case direct, group
-}
-
 nonisolated struct ChatDTO: Decodable {
     let id: String
     let kind: ChatKind
@@ -35,3 +31,15 @@ nonisolated struct ChatDTO: Decodable {
     }
 }
 
+extension ChatDTO {
+    var chat: Chat {
+        Chat(
+            id: id,
+            kind: kind,
+            title: (kind == .group ? title : name) ?? "",
+            avatarPath: avatarPath,
+            lastBody: lastBody,
+            lastAt: lastAt
+        )
+    }
+}
