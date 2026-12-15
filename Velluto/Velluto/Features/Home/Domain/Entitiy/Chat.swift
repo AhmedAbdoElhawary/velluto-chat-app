@@ -15,7 +15,7 @@ struct Chat: Identifiable, Hashable {
     let id: String
     let kind: ChatKind
     let title: String
-    private let avatarPath: String?
+    private let avatarPath: URL?
     private let lastBody: String?
     let lastAt: Date?
     private let unreadCount: Int
@@ -24,7 +24,7 @@ struct Chat: Identifiable, Hashable {
         id: String,
         kind: ChatKind,
         title: String,
-        avatarPath: String?,
+        avatarPath: URL?,
         lastBody: String?,
         lastAt: Date?,
         unreadCount: Int = 0
@@ -38,7 +38,7 @@ struct Chat: Identifiable, Hashable {
         self.unreadCount = unreadCount
     }
 
-    var imageSource: String { avatarPath ?? title.nameShortCut }
+    var imageSource: URL? { avatarPath }
     var lastDate: LocalizedStringResource { lastAt?.formattedDate ?? "" }
     var lastMessage: String { lastBody ?? "" }
     var unreadBadge: String? {
