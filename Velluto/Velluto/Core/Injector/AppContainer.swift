@@ -37,8 +37,13 @@ final class AppContainer {
             signInUseCase: SignInUseCase(auth: repo),
         )
         // --------
-        let chatRepo = ChatRepositoryImpl(data: ChatDataSource(client: Self.client))
-        chat = ChatViewModel(searchUseCase: SearchUseCase(chat: chatRepo))
+        let chatRepo = ChatRepositoryImpl(
+            data: ChatDataSource(client: Self.client)
+        )
+        chat = ChatViewModel(
+            searchUseCase: SearchForUserUseCase(chat: chatRepo),
+            chatsUseCase: ChatsUseCase(chat: chatRepo)
+        )
     }
 
 }
