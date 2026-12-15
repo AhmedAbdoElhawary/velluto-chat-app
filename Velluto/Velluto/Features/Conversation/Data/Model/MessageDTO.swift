@@ -18,7 +18,7 @@ nonisolated struct MessageDTO: Decodable {
     let longitude: Double?
     let contactId: String?
     let createdAt: Date
-    let updatedAt: Date
+    let updatedAt: Date?
 
     enum CodingKeys: String, CodingKey {
         case id, kind, body, latitude, longitude
@@ -28,5 +28,18 @@ nonisolated struct MessageDTO: Decodable {
         case contactId = "contact_id"
         case createdAt = "created_at"
         case updatedAt = "updated_at"
+    }
+}
+
+extension MessageDTO {
+    func message(myId: String) -> Message {
+        Message(
+            id: id,
+            senderId: senderId,
+            isMine: senderId == myId,
+            kind: kind,
+            body: body,
+            createdAt: createdAt
+        )
     }
 }
