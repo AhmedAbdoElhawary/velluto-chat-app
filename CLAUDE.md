@@ -61,9 +61,9 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 ## Fixed constraints
 
-- iOS 26 minimum · Xcode 27 · Swift 6 language mode, strict concurrency. An iOS 27-only API needs `if #available(iOS 27, *)` with an iOS 26 fallback.
+- iOS 18 minimum · Xcode 27 · Swift 6 language mode, strict concurrency. An API newer than iOS 18 needs `if #available(iOS 26, *)` (or 27) with an iOS 18 fallback.
 - iPhone only, portrait only. A version that ships with iPad support can't drop it later, so iPad waits for its own milestone.
-- System Liquid Glass on bars and sheets. Glass wins for chrome (nav bar, tab bar, toolbars, sheets) even where Figma or the handoff paints `vSurface`. Figma wins for the content inside.
+- System Liquid Glass on bars and sheets from iOS 26, the standard system bars on iOS 18. Glass wins for chrome (nav bar, tab bar, toolbars, sheets) even where Figma or the handoff paints `vSurface`. Figma wins for the content inside.
 - SwiftUI only (no UIKit UI). Apple frameworks plus `supabase-swift` 2.x (ADR 0004). No other third-party dependency without a new ADR.
 - Backend is Supabase: auth, database, realtime, storage. The publishable key comes from the gitignored `Secrets.xcconfig`, and every table has row-level security on. No CallKit / WebRTC / push in v1.
 - No automated tests in v1. After v1, tests go in the `Domain` layers only (course assignment 3.3, branch `test/domain`).

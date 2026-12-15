@@ -64,6 +64,7 @@ struct ThemePage: View {
                 AppearanceSection(title: Strings.appearanceTextSize) {
                     VStack(spacing: VSpace.m) {
                         ChatBubble(Strings.appearanceSample)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                             .dynamicTypeSize(DynamicTypeSize.allCases[Int(textSize)])
 
                         Slider(value: $textSize, in: 0...6, step: 1) {

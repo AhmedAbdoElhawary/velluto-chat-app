@@ -30,6 +30,5 @@ public struct ChatBubble: View {
                     topTrailing: VRadius.bubble
                 ))
             )
-            .frame(maxWidth: .infinity, alignment: isSent ? .trailing : .leading)
     }
 }

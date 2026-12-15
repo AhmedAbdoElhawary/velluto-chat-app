@@ -126,6 +126,8 @@ struct Strings {
     static let chatsEmptyBody = LocalizedStringResource("chats.emptyBody", defaultValue: "Search for someone's @username to start your first chat.")
     static let chatsStartChat = LocalizedStringResource("chats.startChat", defaultValue: "Start a chat")
     static let chatsLoading = LocalizedStringResource("chats.loading", defaultValue: "Loading chats")
+    static let chatRoomEmptyTitle = LocalizedStringResource("chatRoom.emptyTitle", defaultValue: "No messages yet")
+    static let chatRoomEmptyBody = LocalizedStringResource("chatRoom.emptyBody", defaultValue: "Say hi to start the chat.")
     static let message = LocalizedStringResource("message", defaultValue: "Message")
     
     // error handler text
@@ -146,6 +148,13 @@ struct Strings {
     static let usernameExist = LocalizedStringResource("username.exist", defaultValue: "Username already exist.")
     static let usernameInvalid = LocalizedStringResource("username.invalid", defaultValue: "Use 3 to 20 letters, numbers or _.")
     static let usernameAvailable = LocalizedStringResource("username.available", defaultValue: "Available")
-
+    static let yesterday = LocalizedStringResource("date.yesterday", defaultValue: "Yesterday")
+    static let messageSend = LocalizedStringResource("message.send", defaultValue: "Send")
+    static let messageReply = LocalizedStringResource("message.reply", defaultValue: "Reply")
+    static let messageCopy = LocalizedStringResource("message.copy", defaultValue: "Copy")
+    static let messageStar = LocalizedStringResource("message.star", defaultValue: "Star")
+    static let messageReport = LocalizedStringResource("message.report", defaultValue: "Report")
+    static let messageDelete = LocalizedStringResource("message.delete", defaultValue: "Delete")
+    static let today = LocalizedStringResource("date.today", defaultValue: "Today")
     //
 }

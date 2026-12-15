@@ -10,28 +10,29 @@ import VellutoKit
 enum UserImageSize { case large, medium, small, verySmall }
 struct UserImage: View {
     var size: UserImageSize = .medium
-    var initials: String = "SC"
+    /// TODO: handle this for image
+    var imageSource: String = "SC"
 
     var body: some View {
         if size == .large {
-            AppText(verbatim: initials, role: .largeTitle)
+            AppText(verbatim: imageSource, role: .largeTitle)
                 .frame(width: VSize.avatar * 2, height: VSize.avatar * 2)
                 .background(.vRaised, in: .circle)
 
         } else if size == .medium {
-            AppText(verbatim: initials, role: .storyCaption)
+            AppText(verbatim: imageSource, role: .storyCaption)
                 .frame(width: VSize.avatar, height: VSize.avatar).background(
                     .vRaised,
                     in: .circle
                 )
 
         } else if size == .small {
-            Text(verbatim: initials).font(.system(size: 15,weight: .medium, design: .serif))
+            Text(verbatim: imageSource).font(.system(size: 15,weight: .medium, design: .serif))
                 .frame(width: VSize.avatar / 1.5, height: VSize.avatar / 1.5)
                 .background(.vRaised, in: .circle)
 
         }else if size == .verySmall {
-            AppText(verbatim: initials, role: .subName)
+            AppText(verbatim: imageSource, role: .subName)
                 .frame(width: VSize.avatar / 2, height: VSize.avatar / 2)
                 .background(.vRaised, in: .circle)
 
@@ -40,11 +41,11 @@ struct UserImage: View {
 }
 
 #Preview("Obsidian") {
-    UserImage(size: .small)
+    UserImage(size: .small, imageSource: "SC")
         .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    UserImage()
+    UserImage(imageSource: "SC")
         .preferredColorScheme(.light)
 }

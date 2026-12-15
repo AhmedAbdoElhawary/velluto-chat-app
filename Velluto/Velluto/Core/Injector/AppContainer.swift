@@ -23,7 +23,18 @@ final class AppContainer {
     )
 
     let auth: AuthViewModel
-
+    let chat: ChatViewModel
+    
+    func conversation(_ target: ChatTarget) -> ConversationViewModel {
+        let repo = ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
+        return ConversationViewModel(
+            target: target,
+            conversation: repo,
+            sendMessageUseCase: SendMessageUseCase(conversation: repo),
+            editMessageUseCase: EditMessageUseCase(conversation: repo)
+        )
+    }
+    
     init() {
         let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
         auth = AuthViewModel(
@@ -34,6 +45,13 @@ final class AppContainer {
             createProfileUseCase: CreateProfileUseCase(auth: repo),
             createPasswordUseCase: CreatePasswordUseCase(auth: repo),
             signInUseCase: SignInUseCase(auth: repo),
+        )
+        // --------
+        let chatRepo = ChatRepositoryImpl(data: ChatDataSource(client: Self.client))
+        
+        chat = ChatViewModel(
+            searchUseCase: SearchForUserUseCase(chat: chatRepo),
+            chatsUseCase: ChatsUseCase(chat: chatRepo)
         )
     }
 

@@ -13,13 +13,15 @@ struct ChatsSkeleton: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(0..<8, id: \.self) { _ in
-                ChatRow()
+            ScrollView{
+                ForEach(0..<15, id: \.self) { _ in
+                    ChatRow(chat: Chat.mockForLoading)
+                }
             }
         }
         .redacted(reason: .placeholder)
         .phaseAnimator(reduceMotion ? [1] : [1, VMotion.skeletonDim]) { content, opacity in
-            content.opacity(opacity)
+            content.opacity(opacity/2)
         } animation: { _ in
             VMotion.skeletonPulse
         }

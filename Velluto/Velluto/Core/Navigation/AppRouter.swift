@@ -23,7 +23,7 @@ enum AuthRoute: Hashable {
     case password(PasswordFlow)
 }
 enum HomeRoute: Hashable {
-    case chat; case chatInfo;
+    case chat(chat: ChatTarget); case chatInfo;
     case settings; case themePage; case blockedUsers;
 }
 
@@ -38,6 +38,7 @@ enum HomeRoute: Hashable {
             homePath = []
             phase = .onBoadring
         case .signedOut:
+            homePath = []
             authPath = []
             phase = .auth
         case .needsProfile:

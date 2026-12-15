@@ -38,7 +38,7 @@ class AuthDataSource {
         let id = try await client.auth.session.user.id.uuidString
             .lowercased()
 
-        let path = try await getImage(profile: profile)
+        let path = try await getImage(id: id, profile: profile)
             
         let row = UserDTO(
             id: id,
@@ -51,9 +51,7 @@ class AuthDataSource {
     }
 
     
-    private func getImage(profile: UserProfileSetup) async throws -> String? {
-        let id = try await client.auth.session.user.id.uuidString
-            .lowercased()
+    private func getImage(id: String, profile: UserProfileSetup) async throws -> String? {
 
         var path: String?
         if let image = profile.image {

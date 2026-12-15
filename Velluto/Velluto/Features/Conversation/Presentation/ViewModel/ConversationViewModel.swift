@@ -1,0 +1,77 @@
+//
+//  ConversationViewModel.swift
+//  Velluto
+//
+//  Created by ahmed elhawary on 15/12/2026.
+//
+
+import Observation
+
+@Observable
+final class ConversationViewModel {
+    private let target: ChatTarget
+    private let conversation: ConversationRepositoryProtocol
+    private let sendMessageUseCase: SendMessageUseCase
+    private let editMessageUseCase: EditMessageUseCase
+    init(
+        target: ChatTarget,
+        conversation: ConversationRepositoryProtocol,
+        sendMessageUseCase: SendMessageUseCase,
+        editMessageUseCase: EditMessageUseCase
+    ) {
+        self.target = target
+        self.conversation = conversation
+        self.sendMessageUseCase = sendMessageUseCase
+        self.editMessageUseCase = editMessageUseCase
+    }
+
+    var room: ConversationRoom?
+    var draft = ""
+    var toast: AppError?
+
+    var title: String { room?.chat.title ?? target.title }
+
+    func open() async {
+        do {
+            let room = try await conversation.openChat(target)
+            self.room = room
+            for await message in try await conversation.messageChanges(
+                chatId: room.chat.id
+            ) {
+                self.room?.upsert(message)
+            }
+        } catch .cancelled {
+            return
+        } catch {
+            toast = error
+        }
+    }
+
+    func send() async {
+        guard let room else { return }
+        let body = draft
+        draft = ""
+        do {
+            let message = try await sendMessageUseCase.callback(
+                chatId: room.chat.id,
+                body: body
+            )
+            self.room?.upsert(message)
+        } catch {
+            draft = body + draft
+            toast = error
+        }
+    }
+
+    func edit(_ message: Message, body: String) async {
+        do {
+            let message = try await editMessageUseCase.callback(
+                id: message.id,
+                body: body
+            )
+            room?.upsert(message)
+        } catch {
+            toast = error
+        }
+    }
+}

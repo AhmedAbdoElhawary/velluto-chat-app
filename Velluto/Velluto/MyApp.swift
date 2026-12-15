@@ -12,8 +12,10 @@ import VellutoKit
 struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = AppRouter()
-    @State private var auth = AppContainer().auth
-    
+    private static let container = AppContainer()
+    @State private var auth = Self.container.auth
+    @State private var chat = Self.container.chat
+
     var body: some View {
         ZStack {
             Color.vBackground.ignoresSafeArea()
@@ -21,26 +23,28 @@ struct RootView: View {
             switch router.phase {
             case .splash:
                 SplashView()
-                .task {
-                    async let status = auth.launchStatus()
-                    try? await Task.sleep(for: .seconds(VMotion.launchHold))
-                    let next = await status
-                    withAnimation(
-                        reduceMotion
-                            ? .easeInOut(duration: VMotion.launchReducedFade)
-                            : VMotion.launch
-                    ) {
-                        router.open(next)
+                    .task {
+                        async let status = auth.launchStatus()
+                        try? await Task.sleep(for: .seconds(VMotion.launchHold))
+                        let next = await status
+                        withAnimation(
+                            reduceMotion
+                                ? .easeInOut(
+                                    duration: VMotion.launchReducedFade
+                                )
+                                : VMotion.launch
+                        ) {
+                            router.open(next)
+                        }
                     }
-                }
-                .transition(
-                    reduceMotion
-                        ? .opacity
-                        : .opacity.combined(
-                            with: .scale(scale: VMotion.launchScale)
-                        )
-                )
-                .zIndex(1)
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .opacity.combined(
+                                with: .scale(scale: VMotion.launchScale)
+                            )
+                    )
+                    .zIndex(1)
 
             case .onBoadring:
                 OnBoarding()
@@ -80,8 +84,10 @@ struct RootView: View {
                         .navigationDestination(for: HomeRoute.self) { route in
 
                             switch route {
-                            case .chat:
-                                ChatPage()
+                            case .chat(let target):
+                                ChatPage(
+                                    vm: Self.container.conversation(target)
+                                )
                             case .chatInfo:
                                 ChatInfoPage()
                             case .settings:
@@ -93,6 +99,8 @@ struct RootView: View {
                             }
                         }
                 }
+                .environment(chat)
+                .task { await chat.loadChats() }
                 .tint(.vAccent)
                 .transition(
                     reduceMotion ? .identity : .offset(y: VMotion.launchRise)
