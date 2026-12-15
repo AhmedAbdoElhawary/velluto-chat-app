@@ -152,6 +152,7 @@ struct Strings {
     static let messageSend = LocalizedStringResource("message.send", defaultValue: "Send")
     static let messageReply = LocalizedStringResource("message.reply", defaultValue: "Reply")
     static let messageCopy = LocalizedStringResource("message.copy", defaultValue: "Copy")
+    static let messageCustomReaction = LocalizedStringResource("message.customReaction", defaultValue: "Custom reaction")
     static let messageStar = LocalizedStringResource("message.star", defaultValue: "Star")
     static let messageReport = LocalizedStringResource("message.report", defaultValue: "Report")
     static let messageDelete = LocalizedStringResource("message.delete", defaultValue: "Delete")
