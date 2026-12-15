@@ -121,6 +121,7 @@ struct ChatRow: View {
             }
 
         }
+        .contentShape(.rect)
         .padding(.horizontal, hPadding)
         .padding(.vertical, hPadding)
         .overlay(alignment: .bottom) {
