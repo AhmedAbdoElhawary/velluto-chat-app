@@ -50,6 +50,7 @@ final class AppContainer {
         let chatRepo = ChatRepositoryImpl(data: ChatDataSource(client: Self.client))
         
         chat = ChatViewModel(
+            chat: chatRepo,
             searchUseCase: SearchForUserUseCase(chat: chatRepo),
             chatsUseCase: ChatsUseCase(chat: chatRepo)
         )
