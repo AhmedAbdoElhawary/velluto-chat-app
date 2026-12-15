@@ -28,15 +28,17 @@ struct ConversationRoom {
     }
 }
 
-/// a contact may have no chat yet, so there is no chat id to open with
+/// a contact or a new group may have no chat yet, so there is no chat id to open with
 enum ChatTarget: Hashable {
     case existing(Chat)
     case contact(Contact)
+    case newGroup([Contact])
 
     var title: String {
         switch self {
         case .existing(let chat): chat.title
         case .contact(let contact): contact.name
+        case .newGroup(let contacts): contacts.map(\.name).joined(separator: ", ")
         }
     }
 }
