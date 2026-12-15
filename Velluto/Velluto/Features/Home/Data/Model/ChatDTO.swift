@@ -39,7 +39,7 @@ extension ChatDTO {
             id: id,
             kind: kind,
             title: (kind == .group ? title : name) ?? "",
-            avatarPath: avatarPath,
+            avatarPath: avatarPath?.avatarURL,
             lastBody: lastBody,
             lastAt: lastAt,
             unreadCount: unreadCount
