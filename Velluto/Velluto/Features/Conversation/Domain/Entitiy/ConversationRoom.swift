@@ -5,7 +5,7 @@
 //  Created by ahmed elhawary on 15/12/2026.
 //
 
-struct ChatRoom {
+struct ConversationRoom {
     let chat: Chat
     let contacts: [Contact]
     let messages: [Message]
