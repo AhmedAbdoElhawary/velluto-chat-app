@@ -10,21 +10,21 @@ import VellutoKit
 
 struct ChatsSkeleton: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
+    @State private var isDim = false
+    
     var body: some View {
         VStack(spacing: 0) {
             ScrollView{
-                ForEach(0..<15, id: \.self) { _ in
+                ForEach(0..<10, id: \.self) { _ in
                     ChatRow(chat: Chat.mockForLoading)
                 }
             }
         }
         .redacted(reason: .placeholder)
-        .phaseAnimator(reduceMotion ? [1] : [1, VMotion.skeletonDim]) { content, opacity in
-            content.opacity(opacity/2)
-        } animation: { _ in
-            VMotion.skeletonPulse
+        .animation(reduceMotion ? nil : VMotion.skeletonPulse.repeatForever()) {
+            $0.opacity(isDim ? VMotion.skeletonDim : 1)
         }
+        .onAppear { isDim = !reduceMotion }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(Strings.chatsLoading))
     }

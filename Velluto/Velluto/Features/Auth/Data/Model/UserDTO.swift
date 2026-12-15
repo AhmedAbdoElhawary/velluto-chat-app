@@ -20,6 +20,6 @@ struct UserDTO: Codable {
 
 extension UserDTO {
     var contact: Contact {
-        Contact(id: id, name: name, username: username, about: about, avatarPath: avatarPath)
+        Contact(id: id, name: name, username: username, about: about, avatarPath: avatarPath?.avatarURL)
     }
 }

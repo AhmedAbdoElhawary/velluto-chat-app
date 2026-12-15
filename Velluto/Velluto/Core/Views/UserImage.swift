@@ -7,45 +7,57 @@
 import SwiftUI
 import VellutoKit
 
-enum UserImageSize { case large, medium, small, verySmall }
-struct UserImage: View {
-    var size: UserImageSize = .medium
-    /// TODO: handle this for image
-    var imageSource: String = "SC"
+enum UserImageSize {
+    case large, medium, small, verySmall
 
-    var body: some View {
-        if size == .large {
-            AppText(verbatim: imageSource, role: .largeTitle)
-                .frame(width: VSize.avatar * 2, height: VSize.avatar * 2)
-                .background(.vRaised, in: .circle)
+    var side: CGFloat {
+        switch self {
+        case .large: VSize.avatar * 2
+        case .medium: VSize.avatar
+        case .small: VSize.avatar / 1.5
+        case .verySmall: VSize.avatar / 2
+        }
+    }
 
-        } else if size == .medium {
-            AppText(verbatim: imageSource, role: .storyCaption)
-                .frame(width: VSize.avatar, height: VSize.avatar).background(
-                    .vRaised,
-                    in: .circle
-                )
-
-        } else if size == .small {
-            Text(verbatim: imageSource).font(.system(size: 15,weight: .medium, design: .serif))
-                .frame(width: VSize.avatar / 1.5, height: VSize.avatar / 1.5)
-                .background(.vRaised, in: .circle)
-
-        }else if size == .verySmall {
-            AppText(verbatim: imageSource, role: .subName)
-                .frame(width: VSize.avatar / 2, height: VSize.avatar / 2)
-                .background(.vRaised, in: .circle)
-
+    var role: TextRole {
+        switch self {
+        case .large: .largeTitle
+        case .medium: .storyCaption
+        case .small: .headerName
+        case .verySmall: .subName
         }
     }
 }
 
+struct UserImage: View {
+    var size: UserImageSize = .medium
+    let title: String
+    var imageURL: URL?
+
+    var body: some View {
+        AsyncImage(url: imageURL) { phase in
+            if let image = phase.image {
+                image.resizable().scaledToFill()
+            } else {
+                AppText(verbatim: title.nameShortCut, role: size.role)
+            }
+        }
+        .frame(width: size.side, height: size.side)
+        .background(.vRaised)
+        .clipShape(.circle)
+    }
+}
+
 #Preview("Obsidian") {
-    UserImage(size: .small, imageSource: "SC")
-        .preferredColorScheme(.dark)
+    UserImage(
+        size: .large,
+        title: "Elena Marchetti",
+        imageURL: URL(string: "https://img.magnific.com/free-photo/closeup-scarlet-macaw-from-side-view-scarlet-macaw-closeup-head_488145-3540.jpg?semt=ais_hybrid&w=740&q=80")
+    )
+    .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    UserImage(imageSource: "SC")
+    UserImage(title: "Elena Marchetti")
         .preferredColorScheme(.light)
 }

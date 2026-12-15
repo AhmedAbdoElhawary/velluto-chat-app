@@ -25,6 +25,15 @@ class ConversationDataSource {
             .execute().value
     }
 
+    func createGroup(title: String, userIds: [String]) async throws -> String {
+        let params: [String: AnyJSON] = [
+            "title": .string(title),
+            "members": .array(userIds.map { .string($0) }),
+        ]
+        return try await client.rpc("create_group", params: params)
+            .execute().value
+    }
+
     func room(chatId: String) async throws -> ConversationRoomDTO {
         try await client.from("chats")
             .select("id, kind, title, members:profiles!chat_members(*), messages(*)")
@@ -57,6 +66,16 @@ class ConversationDataSource {
             .eq("id", value: id)
             .single()
             .execute().value
+    }
+
+    func react(messageId: String, reaction: String?) async throws -> MessageDTO {
+        try await client.rpc("react", params: ["message": messageId, "reaction": reaction])
+            .single()
+            .execute().value
+    }
+
+    func markRead(chatId: String) async throws {
+        try await client.rpc("mark_read", params: ["chat": chatId]).execute()
     }
 
     func messageChanges(chatId: String) -> AsyncStream<MessageDTO> {

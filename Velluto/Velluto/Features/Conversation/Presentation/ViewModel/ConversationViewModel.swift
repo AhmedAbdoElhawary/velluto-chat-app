@@ -9,7 +9,7 @@ import Observation
 
 @Observable
 final class ConversationViewModel {
-    private let target: ChatTarget
+    private var target: ChatTarget
     private let conversation: ConversationRepositoryProtocol
     private let sendMessageUseCase: SendMessageUseCase
     private let editMessageUseCase: EditMessageUseCase
@@ -35,16 +35,26 @@ final class ConversationViewModel {
         do {
             let room = try await conversation.openChat(target)
             self.room = room
+            /// open runs again when coming back to the page, a new group would be created twice
+            target = .existing(room.chat)
+            markRead(room.chat.id)
             for await message in try await conversation.messageChanges(
                 chatId: room.chat.id
             ) {
+                let isNew = self.room?.messages.contains { $0.id == message.id } == false
                 self.room?.upsert(message)
+                if isNew, !message.isMine { markRead(room.chat.id) }
             }
         } catch .cancelled {
             return
         } catch {
             toast = error
         }
+    }
+
+    /// in its own task, so leaving the chat fast doesn't cancel it
+    private func markRead(_ chatId: String) {
+        Task { try? await conversation.markRead(chatId: chatId) }
     }
 
     func send() async {
@@ -71,6 +81,20 @@ final class ConversationViewModel {
             )
             room?.upsert(message)
         } catch {
+            toast = error
+        }
+    }
+
+    func react(to message: Message, with reaction: Reaction?) async {
+        /// shown before the server answers, and put back if it fails
+        var reacted = message
+        reacted.myReaction = reaction
+        room?.upsert(reacted)
+        do {
+            let message = try await conversation.react(to: message.id, with: reaction)
+            room?.upsert(message)
+        } catch {
+            room?.upsert(message)
             toast = error
         }
     }

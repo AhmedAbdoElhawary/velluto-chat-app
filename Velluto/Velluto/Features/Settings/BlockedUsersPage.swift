@@ -67,7 +67,7 @@ private struct BlockedRow: View {
     var body: some View {
         HStack(spacing: VSpace.xm) {
             /// TODO: solve imageSource
-            UserImage(size: .small, imageSource: "SC")
+            UserImage(size: .small, title: user.name)
 
             HStack {
                 VStack(alignment: .leading, spacing: VSpace.xs) {

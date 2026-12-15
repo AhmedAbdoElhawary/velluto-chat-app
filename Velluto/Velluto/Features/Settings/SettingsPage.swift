@@ -124,7 +124,7 @@ private struct ProfileCard: View {
     var body: some View {
         HStack(spacing: VSpace.m) {
             /// TODO: solve imageSource
-            UserImage(imageSource: "SC")
+            UserImage(title: "Sofia Conti")
             
             VStack(alignment: .leading, spacing: VSpace.xs) {
                 AppText(verbatim: "Sofia Conti", role: .storyCaption)

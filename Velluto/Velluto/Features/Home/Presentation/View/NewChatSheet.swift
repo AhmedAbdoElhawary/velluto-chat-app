@@ -42,6 +42,7 @@ private struct Test: View {
 struct NewChatBottomSheet: View {
     @State private var text: String = ""
     @State private var isGrouped: Bool = false
+    @State private var selected: [Contact] = []
     @Binding var isPresented: Bool
 
     @Environment(\.dismiss) private var dismiss
@@ -67,10 +68,13 @@ struct NewChatBottomSheet: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 if isGrouped {
                     Button {
+                        router.homePath.append(.chat(chat: .newGroup(selected)))
                         dismiss()
                     } label: {
                         AppText.headline(Strings.next)
-                    }.frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    .disabled(selected.isEmpty)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                 }
 
             }
@@ -78,14 +82,15 @@ struct NewChatBottomSheet: View {
 
         SearchField(text: $text)
 
-        if !isGrouped { NewGroupButton() }
+        if !isGrouped { NewGroupButton(isGrouped: $isGrouped) }
 
         List(vm.contacts) { contact in
 
             UserRow(
                 isPresented: $isPresented,
                 contact: contact,
-                isGrouped: $isGrouped
+                isGrouped: $isGrouped,
+                selected: $selected
             )
             .onLongPressGesture(minimumDuration: 0.35) {
                 withAnimation {
@@ -106,6 +111,7 @@ struct NewChatBottomSheet: View {
         .task(id: text) {
             await vm.search(text)
         }
+        .onChange(of: isGrouped) { selected = [] }
         .toast(Bindable(vm).toast)
 
     }
@@ -123,10 +129,14 @@ private struct BottomSheetDash: View {
 }
 
 private struct NewGroupButton: View {
+    @Binding var isGrouped: Bool
+
     var body: some View {
 
         Button {
-
+            withAnimation{
+                isGrouped = true
+            }
         } label: {
             HStack(spacing: VSpace.s) {
                 Image(systemName: VImagePath.userGroup)
@@ -147,13 +157,15 @@ private struct UserRow: View {
     @Binding var isPresented: Bool
     let contact: Contact
     @Binding var isGrouped: Bool
-    @State private var selected = false
+    @Binding var selected: [Contact]
     @Environment(AppRouter.self) private var router
+
+    private var isSelected: Bool { selected.contains(contact) }
 
     var body: some View {
         HStack(spacing: VSpace.s) {
-            if isGrouped { SelectedCircle(selected: $selected) }
-            UserImage(size: .small, imageSource: contact.imageSource)
+            if isGrouped { SelectedCircle(isSelected: isSelected) }
+            UserImage(size: .small, title: contact.name, imageURL: contact.imageSource)
             VStack(alignment: .leading, spacing: 0) {
                 AppText(verbatim: contact.name, role: .subHeadline)
                 AppText(verbatim: "@\(contact.username)", role: .footnote)
@@ -170,10 +182,14 @@ private struct UserRow: View {
         }
         .contentShape(.rect)
         // nice catch from claude: that for voice over for blinds people
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .onTapGesture {
             if isGrouped {
-                selected.toggle()
+                if isSelected {
+                    selected.removeAll { $0 == contact }
+                } else {
+                    selected.append(contact)
+                }
             } else {
                 isPresented = false
                 router.homePath.append(.chat(chat: .contact(contact)))
@@ -183,13 +199,11 @@ private struct UserRow: View {
 }
 
 private struct SelectedCircle: View {
-    @Binding var selected: Bool
+    let isSelected: Bool
 
     var body: some View {
-        Button {
-            selected = !selected
-        } label: {
-            if selected {
+        Group {
+            if isSelected {
                 Image(systemName: VImagePath.checkCircle)
                     .font(.system(size: VSpace.x20))
                     .foregroundStyle(.vAccent)
