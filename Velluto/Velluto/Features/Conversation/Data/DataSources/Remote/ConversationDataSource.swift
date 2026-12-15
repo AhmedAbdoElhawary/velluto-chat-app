@@ -59,6 +59,10 @@ class ConversationDataSource {
             .execute().value
     }
 
+    func markRead(chatId: String) async throws {
+        try await client.rpc("mark_read", params: ["chat": chatId]).execute()
+    }
+
     func messageChanges(chatId: String) -> AsyncStream<MessageDTO> {
         let client = client
         let channel = client.channel("chat:\(chatId):\(UUID())")
