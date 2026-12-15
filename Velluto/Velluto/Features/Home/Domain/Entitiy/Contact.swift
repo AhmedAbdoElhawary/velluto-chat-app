@@ -5,14 +5,15 @@
 //  Created by ahmed elhawary on 14/12/2026.
 //
 
+import Foundation
+
 /// naming Contact not good for me, i prefered to named it User, but it has some imbeded nameing that makes some conflict
 struct Contact: Identifiable, Hashable {
     let id: String
     let name: String
     let username: String
     let about: String?
-    let avatarPath: String?
+    let avatarPath: URL?
 
-    private var nameShortCut: String { name.nameShortCut }
-    var imageSource: String { avatarPath ?? nameShortCut }
+    var imageSource: URL? { avatarPath }
 }
