@@ -204,6 +204,40 @@
         }
       }
     },
+    "chatRoom.emptyBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألقِ التحية لتبدأ المحادثة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say hi to start the chat."
+          }
+        }
+      }
+    },
+    "chatRoom.emptyTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد رسائل بعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No messages yet"
+          }
+        }
+      }
+    },
     "chats.emptyBody" : {
       "extractionState" : "manual",
       "localizations" : {
