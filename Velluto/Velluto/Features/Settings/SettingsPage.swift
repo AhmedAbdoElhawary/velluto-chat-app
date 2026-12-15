@@ -82,14 +82,19 @@ struct SettingsPage: View {
         .navigationTitle(Text(Strings.tabSettings))
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
-            ToolbarItem(placement: .largeTitle) {
-                AppText.largeTitle(Strings.tabSettings)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 10)
+            /// ios 18 has no largeTitle placement, it shows the navigationTitle
+            if #available(iOS 26, *) {
+                ToolbarItem(placement: .largeTitle) {
+                    AppText.largeTitle(Strings.tabSettings)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 10)
+                }
             }
         }
         .alert(Text(Strings.settingsDeleteTitle), isPresented: $isDeleting) {
-            Button(role: .cancel) {}
+            Button(role: .cancel) {} label: {
+                Text(Strings.cancel)
+            }
             Button(role: .destructive, action: deleteAccount) {
                 Text(Strings.settingsDelete)
             }
