@@ -5,6 +5,8 @@
 //  Created by ahmed elhawary on 11/12/2026.
 //
 
+import Foundation
+
 extension String {
     func isEmailValid() -> Bool {
         wholeMatch(of: /[^@\s]+@[^@\s]+\.[^@\s]+/) != nil
@@ -23,7 +25,43 @@ extension String {
         return String(allowed.prefix(20))
     }
 }
-extension String {
 
+extension String {
     var isPasswordValid: Bool { count >= 8 }
+}
+
+extension String {
+    var nameShortCut: String {
+        String(split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
+    }
+}
+
+extension Date {
+    var formattedDate: LocalizedStringResource {
+        if Calendar.current.isDateInToday(self) {
+            return LocalizedStringResource(
+                stringLiteral: formatted(date: .omitted, time: .shortened)
+            )
+        }
+
+        if Calendar.current.isDateInYesterday(self) {
+            return Strings.yesterday
+        }
+
+        if Calendar.current.isDate(
+            self,
+            equalTo: .now,
+            toGranularity: .weekOfYear
+        ) {
+            return LocalizedStringResource(
+                stringLiteral: formatted(.dateTime.weekday(.abbreviated))
+            )
+
+        }
+
+        return LocalizedStringResource(
+            stringLiteral: formatted(date: .numeric, time: .omitted)
+        )
+
+    }
 }
