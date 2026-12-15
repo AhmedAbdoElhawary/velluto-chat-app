@@ -25,6 +25,15 @@ class ConversationDataSource {
             .execute().value
     }
 
+    func createGroup(title: String, userIds: [String]) async throws -> String {
+        let params: [String: AnyJSON] = [
+            "title": .string(title),
+            "members": .array(userIds.map { .string($0) }),
+        ]
+        return try await client.rpc("create_group", params: params)
+            .execute().value
+    }
+
     func room(chatId: String) async throws -> ConversationRoomDTO {
         try await client.from("chats")
             .select("id, kind, title, members:profiles!chat_members(*), messages(*)")
