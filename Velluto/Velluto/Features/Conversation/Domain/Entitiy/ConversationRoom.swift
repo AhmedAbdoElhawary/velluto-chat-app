@@ -8,12 +8,23 @@
 struct ConversationRoom {
     let chat: Chat
     let contacts: [Contact]
-    let messages: [Message]
+    var messages: [Message]
 
     /// for group only
     func sender(of message: Message) -> Contact? {
         guard chat.kind == .group else { return nil }
         return contacts.first { $0.id == message.senderId }
+    }
+    
+    mutating func upsert(_ message: Message) {
+        if let index = messages.firstIndex(where: { $0.id == message.id }) {
+            messages[index] = message
+        } else if let index = messages.lastIndex(where: { $0.createdAt <= message.createdAt }) {
+            messages.insert(message, at: index + 1)
+        } else if messages.isEmpty {
+            messages.append(message)
+        }
+        /// an edit on a message older than the loaded page is ignored
     }
 }
 
