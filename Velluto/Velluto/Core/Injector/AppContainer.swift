@@ -35,6 +35,15 @@ final class AppContainer {
         )
     }
     
+    func groupInfo(_ chat: Chat) -> GroupInfoViewModel {
+        let repo = GroupRepositoryImpl(data: GroupDataSource(client: Self.client))
+        return GroupInfoViewModel(
+            chat: chat,
+            group: repo,
+            editGroupUseCase: EditGroupUseCase(group: repo)
+        )
+    }
+
     init() {
         let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
         auth = AuthViewModel(
@@ -52,7 +61,10 @@ final class AppContainer {
         chat = ChatViewModel(
             chat: chatRepo,
             searchUseCase: SearchForUserUseCase(chat: chatRepo),
-            chatsUseCase: ChatsUseCase(chat: chatRepo)
+            chatsUseCase: ChatsUseCase(chat: chatRepo),
+            createGroupUseCase: CreateGroupUseCase(
+                group: GroupRepositoryImpl(data: GroupDataSource(client: Self.client))
+            )
         )
     }
 
