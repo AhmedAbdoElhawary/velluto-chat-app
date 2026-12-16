@@ -36,11 +36,16 @@ final class ProfileViewModel {
         email = profile.email
     }
 
-    func edit(name: String, about: String, photo: Data?) async -> Contact? {
+    func edit(name: String, about: String, photo: Data?, oldPhoto: URL?) async -> Contact? {
         isLoading = true
         defer { isLoading = false }
         do {
-            return try await editProfileUseCase.callback(name: name, about: about, photo: photo)
+            return try await editProfileUseCase.callback(
+                name: name,
+                about: about,
+                photo: photo,
+                oldPhoto: oldPhoto
+            )
         } catch {
             toast = error
             return nil
