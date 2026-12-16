@@ -10,58 +10,27 @@ import VellutoKit
 
 struct HomePage: View {
     @State private var text: String = ""
-    @State private var hideBar: Bool = false
     @State private var isPresented = false
-
-    let glowSize: CGSize = CGSize(width: 420, height: 260)
 
     @Environment(AppRouter.self) private var router
     @Environment(ChatViewModel.self) private var vm
 
     var body: some View {
-        VStack {
-            HStack {
-                AppText.boldDisplay(Strings.velluto)
-
-                Spacer()
-
-                Image(systemName: VImagePath.edit)
-                    .fontWeight(.medium)
-                    .font(.system(size: 18))
-                    .padding(.horizontal, 8).onTapGesture { isPresented = true }
-                    .sheet(isPresented: $isPresented) {
-                        NewChatBottomSheet(isPresented: $isPresented)
-                            .presentationDetents([.large])
-                            .presentationCornerRadius(VRadius.sheet)
-                            .presentationBackground(.vSurface)
-                    }
-
-                /// TODO: solve imageSource
-                UserImage(size: .small, title: "AE")
-                    .onTapGesture {
-                        router.homePath.append(.settings)
-                    }
-
-            }
-            .padding(.all, VSpace.m)
-
-            SearchField(text: $text)
-
-            if !vm.hasLoadedChats {
+        Group {
+            if !text.isBlank {
+                MessageResults(text: text)
+            } else if !vm.hasLoadedChats {
                 ChatsSkeleton()
             } else if vm.chats.isEmpty {
                 ScrollView {
                     ChatsEmptyView { isPresented = true }
                         .containerRelativeFrame(.vertical)
                 }
-                    .refreshable { await vm.loadChats() }
-
+                .refreshable { await vm.loadChats() }
             } else {
                 List(vm.chats) { chat in
                     ChatRow(chat: chat)
-                        .listRowSeparator(.hidden)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                        .plainRow()
                         .onTapGesture {
                             router.homePath.append(.chat(chat: .existing(chat)))
                         }
@@ -73,18 +42,60 @@ struct HomePage: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .refreshable {await vm.loadChats()}
+                .refreshable { await vm.loadChats() }
             }
         }
-
-        .buttonStyle(.plain)
+        /// a list touching the bar gives it the refresh spinner, then it shows above the title
+        .padding(.top, VSpace.xxs)
         .background(alignment: .topLeading) {
             VAmbientGlow()
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
                 .ignoresSafeArea(edges: .top)
         }
+        .background(.vBackground)
+        .navigationTitle(Text(Strings.tabChats))
+        .navigationBarTitleDisplayMode(.large)
+        .searchable(
+            text: $text,
+            placement: .navigationBarDrawer(displayMode: .always),
+            prompt: Text(Strings.search)
+        )
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    router.homePath.append(.settings)
+                } label: {
+                    UserImage(
+                        size: .small,
+                        title: vm.profile?.name ?? "",
+                        imageURL: vm.profile?.imageSource
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(Strings.tabSettings))
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    isPresented = true
+                } label: {
+                    Image(systemName: VImagePath.edit)
+                }
+                .accessibilityLabel(Text(Strings.newChat))
+            }
+            /// ios 18 has no largeTitle placement, it shows the navigationTitle
+            if #available(iOS 26, *) {
+                ToolbarItem(placement: .largeTitle) {
+                    AppText.largeTitle(Strings.tabChats)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+        .sheet(isPresented: $isPresented) {
+            NewChatBottomSheet(isPresented: $isPresented)
+        }
+        .task { await vm.loadProfile() }
+        .task(id: text) { await vm.searchMessages(text) }
         .toast(Bindable(vm).toast)
-
     }
 }
 
@@ -139,14 +150,14 @@ struct ChatRow: View {
     }
 }
 #Preview("Obsidian") {
-    HomePage()
+    NavigationStack { HomePage() }
         .preferredColorScheme(.dark)
         .environment(AppRouter())
         .environment(AppContainer().chat)
 }
 
 #Preview("Pearl") {
-    HomePage()
+    NavigationStack { HomePage() }
         .preferredColorScheme(.light)
         .environment(AppRouter())
         .environment(AppContainer().chat)
