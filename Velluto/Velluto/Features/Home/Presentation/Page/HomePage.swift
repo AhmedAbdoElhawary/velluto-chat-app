@@ -16,7 +16,10 @@ struct HomePage: View {
     @Environment(ChatViewModel.self) private var vm
 
     var body: some View {
-        Group {
+        VStack(spacing: VSpace.s) {
+            /// not .searchable, the nav bar would take the refresh spinner above it
+            SearchField(text: $text)
+
             if !text.isBlank {
                 MessageResults(text: text)
             } else if !vm.hasLoadedChats {
@@ -45,8 +48,7 @@ struct HomePage: View {
                 .refreshable { await vm.loadChats() }
             }
         }
-        /// a list touching the bar gives it the refresh spinner, then it shows above the title
-        .padding(.top, VSpace.xxs)
+        .padding(.top, VSpace.s)
         .background(alignment: .topLeading) {
             VAmbientGlow()
                 .offset(x: -VSize.glowWidth / 4, y: -VSize.glowHeight / 4)
@@ -55,11 +57,6 @@ struct HomePage: View {
         .background(.vBackground)
         .navigationTitle(Text(Strings.tabChats))
         .navigationBarTitleDisplayMode(.large)
-        .searchable(
-            text: $text,
-            placement: .navigationBarDrawer(displayMode: .always),
-            prompt: Text(Strings.search)
-        )
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
@@ -162,46 +159,3 @@ struct ChatRow: View {
         .environment(AppRouter())
         .environment(AppContainer().chat)
 }
-
-//
-//struct MainSkiltone<Body: View>: View {
-//    let content: Body
-//    let title: Body
-//    let trailingView: Body
-//    let glowSize: CGSize = CGSize(width: 420, height: 260)
-//
-//    @Environment(AppRouter.self) private var router
-//
-//    var body: some View {
-//        VStack {
-//            HStack {
-//                AppText.boldDisplay(Strings.velluto)
-//
-//                Spacer()
-//
-//                Image(systemName: VImagePath.edit)
-//                    .fontWeight(.medium)
-//                    .font(.system(size: 18))
-//                    .padding(.horizontal, 8)
-//
-//                AppText.subName("AR")
-//                    .fontWeight(.thin)
-//                    .frame(width: 34, height: 34)
-//                    .background(.vRaised, in: .circle)
-//                    .onTapGesture {
-//                        router.homePath.append(.settings)
-//                    }
-//
-//            }
-//            .padding(.all, VSpace.m)
-//
-//            content
-//        }
-//        .background(alignment: .topLeading) {
-//            VAmbientGlow(size: glowSize)
-//                .offset(x: -glowSize.width / 4, y: -glowSize.height / 4)
-//                .ignoresSafeArea(edges: .top)
-//        }
-//
-//    }
-//}
