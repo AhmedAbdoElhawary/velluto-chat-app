@@ -157,5 +157,48 @@ struct Strings {
     static let messageReport = LocalizedStringResource("message.report", defaultValue: "Report")
     static let messageDelete = LocalizedStringResource("message.delete", defaultValue: "Delete")
     static let today = LocalizedStringResource("date.today", defaultValue: "Today")
+
+    static func searchMessages(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("search.messages", defaultValue: "Messages · \(count)")
+    }
+    static let contactAbout = LocalizedStringResource("contact.about", defaultValue: "About")
+
+    static let group = LocalizedStringResource("group", defaultValue: "Group")
+    static let groupAddMembers = LocalizedStringResource("group.addMembers", defaultValue: "Add members")
+    static let groupAdd = LocalizedStringResource("group.add", defaultValue: "Add")
+    static let groupAdmin = LocalizedStringResource("group.admin", defaultValue: "Admin")
+    static let groupCreate = LocalizedStringResource("group.create", defaultValue: "Create")
+    static let groupEdit = LocalizedStringResource("group.edit", defaultValue: "Edit group")
+    static let groupName = LocalizedStringResource("group.name", defaultValue: "Group name")
+    static let groupPhoto = LocalizedStringResource("group.photo", defaultValue: "Choose group photo")
+    static func groupCount(_ count: Int, of max: Int) -> LocalizedStringResource {
+        LocalizedStringResource("group.count", defaultValue: "\(count) of \(max)")
+    }
+    static func groupMembers(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("group.members", defaultValue: "\(count) members")
+    }
+    static func groupSubtitle(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("group.subtitle", defaultValue: "Group · \(count) members")
+    }
+    static func groupRemove(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("group.remove", defaultValue: "Remove \(name)")
+    }
+    static let groupLeave = LocalizedStringResource("group.leave", defaultValue: "Leave group")
+    static let groupLeaveTitle = LocalizedStringResource("group.leaveTitle", defaultValue: "Leave this group?")
+    static let groupLeaveMessage = LocalizedStringResource("group.leaveMessage", defaultValue: "You won't get its messages anymore.")
+    static let groupLeaveAdminMessage = LocalizedStringResource("group.leaveAdminMessage", defaultValue: "You won't get its messages anymore. The oldest member becomes the admin.")
+
+    static let groupCreatedMe = LocalizedStringResource("group.createdMe", defaultValue: "You created the group")
+    static func groupCreated(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("group.created", defaultValue: "\(name) created the group")
+    }
+    static let groupJoinedMe = LocalizedStringResource("group.joinedMe", defaultValue: "You joined the group")
+    static func groupJoined(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("group.joined", defaultValue: "\(name) joined the group")
+    }
+    static let groupLeftMe = LocalizedStringResource("group.leftMe", defaultValue: "You left the group")
+    static func groupLeft(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("group.left", defaultValue: "\(name) left the group")
+    }
     //
 }
