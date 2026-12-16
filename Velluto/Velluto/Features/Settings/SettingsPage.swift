@@ -11,13 +11,19 @@ import VellutoKit
 struct SettingsPage: View {
     @State private var notifications: Bool = true
     @State private var isDeleting: Bool = false
+    @AppStorage(AppearanceKey.theme) private var theme: AppTheme = .automatic
     @Environment(AppRouter.self) private var router
     @Environment(AuthViewModel.self) private var auth
+    @Environment(ChatViewModel.self) private var chats
 
     var body: some View {
         ScrollView {
             VStack(spacing: VSpace.m) {
-                ProfileCard()
+                if let profile = chats.profile {
+                    NavigationLink(value: HomeRoute.profile(profile)) {
+                        ProfileCard(profile: profile)
+                    }
+                }
 
                 SettingsGroup {
                     SettingsRow(Strings.settingsStarred, icon: VImagePath.star)
@@ -33,7 +39,7 @@ struct SettingsPage: View {
 
                     NavigationLink(value: HomeRoute.themePage) {
                         SettingsRow(Strings.settingsAppearance, icon: VImagePath.appearance) {
-                            AppText.message(Strings.themeObsidian, tone: .secondary)
+                            AppText.message(theme.title, tone: .secondary)
                             Chevron()
                         }
                     }
@@ -82,7 +88,6 @@ struct SettingsPage: View {
         .navigationTitle(Text(Strings.tabSettings))
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
-            /// ios 18 has no largeTitle placement, it shows the navigationTitle
             if #available(iOS 26, *) {
                 ToolbarItem(placement: .largeTitle) {
                     AppText.largeTitle(Strings.tabSettings)
@@ -121,17 +126,22 @@ struct SettingsPage: View {
 }
 
 private struct ProfileCard: View {
+    let profile: Contact
+
     var body: some View {
         HStack(spacing: VSpace.m) {
-            /// TODO: solve imageSource
-            UserImage(title: "Sofia Conti")
-            
+            UserImage(title: profile.name, imageURL: profile.imageSource)
+
             VStack(alignment: .leading, spacing: VSpace.xs) {
-                AppText(verbatim: "Sofia Conti", role: .storyCaption)
-                AppText(verbatim: "Designing, slowly", role: .subhead)
+                AppText(verbatim: profile.name, role: .storyCaption)
+                if let about = profile.about {
+                    AppText(verbatim: about, role: .subhead)
+                }
             }
 
             Spacer()
+
+            Chevron()
         }
         .padding(.horizontal, VSpace.m)
         .padding(.vertical, VSpace.s)
@@ -140,7 +150,7 @@ private struct ProfileCard: View {
     }
 }
 
-private struct SettingsGroup<Content: View>: View {
+struct SettingsGroup<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -162,7 +172,7 @@ private struct SettingsGroup<Content: View>: View {
     }
 }
 
-private struct SettingsRow<Trailing: View>: View {
+struct SettingsRow<Trailing: View>: View {
     let title: LocalizedStringResource
     let titleTone: TextTone?
     let icon: String
@@ -202,7 +212,7 @@ extension SettingsRow where Trailing == Chevron {
     }
 }
 
-private struct Chevron: View {
+struct Chevron: View {
     var body: some View {
         Image(systemName: VImagePath.rightArrow)
             .font(.footnote.weight(.semibold))
@@ -215,6 +225,7 @@ private struct Chevron: View {
         SettingsPage()
             .environment(AppRouter())
             .environment(AppContainer().auth)
+            .environment(AppContainer().chat)
             .preferredColorScheme(.dark)
 
   
@@ -224,6 +235,7 @@ private struct Chevron: View {
         SettingsPage()
             .environment(AppRouter())
             .environment(AppContainer().auth)
+            .environment(AppContainer().chat)
             .preferredColorScheme(.light)
 
     
