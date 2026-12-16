@@ -34,6 +34,10 @@ extension String {
     var nameShortCut: String {
         String(split(separator: " ").prefix(2).compactMap(\.first)).uppercased()
     }
+
+    var firstName: String { String(prefix { $0 != " " }) }
+
+    var isBlank: Bool { allSatisfy(\.isWhitespace) }
 }
 
 extension Date {
