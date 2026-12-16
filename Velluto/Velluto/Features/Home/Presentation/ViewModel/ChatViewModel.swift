@@ -13,14 +13,17 @@ final class ChatViewModel {
     private let chat: ChatRepositoryProtocol
     private let searchUseCase: SearchForUserUseCase
     private let chatsUseCase: ChatsUseCase
+    private let createGroupUseCase: CreateGroupUseCase
     init(
         chat: ChatRepositoryProtocol,
         searchUseCase: SearchForUserUseCase,
-        chatsUseCase: ChatsUseCase
+        chatsUseCase: ChatsUseCase,
+        createGroupUseCase: CreateGroupUseCase
     ) {
         self.chat = chat
         self.searchUseCase = searchUseCase
         self.chatsUseCase = chatsUseCase
+        self.createGroupUseCase = createGroupUseCase
         
     }
 
@@ -31,6 +34,10 @@ final class ChatViewModel {
     var chats: [Chat] = []
     var isLoadingChats = true
     var hasLoadedChats = false
+
+    var profile: Contact?
+    var hits: [MessageHit]?
+    var isCreatingGroup = false
     // ------
     
     private var query = ""
@@ -77,6 +84,43 @@ final class ChatViewModel {
         }
     }
     
+    // ------
+
+    func loadProfile() async {
+        if let profile = try? await chat.profile() { self.profile = profile }
+    }
+
+    func searchMessages(_ text: String) async {
+        guard !text.isBlank else {
+            hits = nil
+            return
+        }
+        do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
+        do {
+            let hits = try await chat.searchMessages(
+                text.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
+            guard !Task.isCancelled else { return }
+            self.hits = hits
+        } catch .cancelled {
+            return
+        } catch {
+            hits = hits ?? []
+            toast = error
+        }
+    }
+
+    func createGroup(_ draft: GroupDraft) async -> Chat? {
+        isCreatingGroup = true
+        defer { isCreatingGroup = false }
+        do {
+            return try await createGroupUseCase.callback(draft)
+        } catch {
+            toast = error
+            return nil
+        }
+    }
+
     // ------
     
     func loadChats() async {
