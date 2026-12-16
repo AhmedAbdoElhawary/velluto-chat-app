@@ -9,6 +9,12 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
     private let data: ChatDataSource
     init(data: ChatDataSource) { self.data = data }
 
+    func profile() async throws(AppError) -> Contact {
+        try await withAppError {
+            try await self.data.profile().contact
+        }
+    }
+
     func contacts(page: Int) async throws(AppError) -> [Contact] {
         try await withAppError {
             try await self.data.users(page: page).map(\.contact)
@@ -21,6 +27,12 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
         }
     }
     
+    func searchMessages(_ text: String) async throws(AppError) -> [MessageHit] {
+        try await withAppError {
+            try await self.data.searchMessages(text).map(\.hit)
+        }
+    }
+
     func chats(page: Int) async throws(AppError) -> [Chat] {
         try await withAppError {
             try await self.data.chats(page: page).map(\.chat)
