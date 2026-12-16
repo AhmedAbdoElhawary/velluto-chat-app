@@ -8,27 +8,6 @@
 import SwiftUI
 import VellutoKit
 
-private enum AppTheme: CaseIterable {
-    case obsidian, pearl, automatic
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .obsidian: Strings.themeObsidian
-        case .pearl: Strings.themePearl
-        case .automatic: Strings.themeAutomatic
-        }
-    }
-
-    /// nil follows the system, same value `.preferredColorScheme` takes
-    var scheme: ColorScheme? {
-        switch self {
-        case .obsidian: .dark
-        case .pearl: .light
-        case .automatic: nil
-        }
-    }
-}
-
 private enum AppIcon: CaseIterable {
     case obsidian, pearl, graphite
 
@@ -39,12 +18,23 @@ private enum AppIcon: CaseIterable {
         case .graphite: Strings.appIconGraphite
         }
     }
+
+    var assetName: String? {
+        switch self {
+        case .obsidian: nil
+        case .pearl: "AppIcon-Pearl"
+        case .graphite: "AppIcon-Graphite"
+        }
+    }
 }
 
 struct ThemePage: View {
-    @State private var theme: AppTheme = .automatic
-    @State private var textSize: Double = 3
-    @State private var icon: AppIcon = .obsidian
+    @AppStorage(AppearanceKey.theme) private var theme: AppTheme = .automatic
+    @State private var icon = AppIcon.allCases.first {
+        $0.assetName == UIApplication.shared.alternateIconName
+    } ?? .obsidian
+    @State private var toast: AppError?
+
 
     var body: some View {
         ScrollView {
@@ -61,28 +51,11 @@ struct ThemePage: View {
                     }
                 }
 
-                AppearanceSection(title: Strings.appearanceTextSize) {
-                    VStack(spacing: VSpace.m) {
-                        ChatBubble(Strings.appearanceSample)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .dynamicTypeSize(DynamicTypeSize.allCases[Int(textSize)])
-
-                        Slider(value: $textSize, in: 0...6, step: 1) {
-                            Text(Strings.appearanceTextSize)
-                        } minimumValueLabel: {
-                            AppText(verbatim: "A", role: .caption, tone: .primary)
-                        } maximumValueLabel: {
-                            AppText(verbatim: "A", role: .headline)
-                        }
-                        .tint(.vAccent)
-                    }
-                }
-
                 AppearanceSection(title: Strings.appearanceAppIcon) {
                     HStack(spacing: VSpace.m) {
                         ForEach(AppIcon.allCases, id: \.self) { item in
                             Button {
-                                icon = item
+                                pick(item)
                             } label: {
                                 AppIconTile(icon: item, isSelected: item == icon)
                             }
@@ -104,7 +77,19 @@ struct ThemePage: View {
                 AppText.headerName(Strings.settingsAppearance)
             }
         }
-        .preferredColorScheme(theme.scheme)
+        .toast($toast)
+    }
+
+    private func pick(_ item: AppIcon) {
+        guard item != icon else { return }
+        Task {
+            do {
+                try await UIApplication.shared.setAlternateIconName(item.assetName)
+                icon = item
+            } catch {
+                toast = .unknown
+            }
+        }
     }
 }
 
@@ -172,7 +157,6 @@ private struct ThemePreview: View {
     }
 }
 
-/// a tiny chat drawn in the card's own scheme, not the app's
 private struct ThemeSample: View {
     var body: some View {
         VStack(alignment: .leading, spacing: VSpace.s) {
@@ -219,7 +203,6 @@ private struct AppIconTile: View {
                     RoundedRectangle(cornerRadius: VRadius.appIcon, style: .continuous)
                         .strokeBorder(isSelected ? Color.vAccent : .clear, lineWidth: VSize.selectedOutline)
                 }
-//                .accessibilityHidden(true)
 
             AppText.footnote(icon.title, tone: isSelected ? .primary : nil)
         }
