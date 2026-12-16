@@ -109,7 +109,14 @@ struct ProfilePage: View {
 
     private func save() {
         Task {
-            guard let profile = await vm.edit(name: name, about: about, photo: photo) else { return }
+            guard
+                let profile = await vm.edit(
+                    name: name,
+                    about: about,
+                    photo: photo,
+                    oldPhoto: profile.avatarPath
+                )
+            else { return }
             chats.profile = profile
             dismiss()
         }
