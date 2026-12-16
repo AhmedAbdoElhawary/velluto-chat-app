@@ -108,10 +108,11 @@ Velluto (app)   Features/<Section>/{Data,Domain,Presentation} · Core (AppContai
 Check this list when I say "release", "App Store" or tag `v1.0.0`, and don't let the build ship until each line is done.
 
 - Custom SMTP sender on a domain I own (e.g. Resend), with SPF and DKIM set. Supabase's built-in mailer only reaches the project team, so real users never get their code without it.
-- All three email templates ("Confirm sign up", "Magic link or OTP" and "Reset password") are pasted from `supabase/templates/` (`confirmation`, `magic_link`, `recovery`), with the subject `{{ .Token }} · Velluto`, and send from that domain. Code only, no link: the app has no deep link to open one.
+- All four email templates ("Confirm sign up", "Magic link or OTP", "Reset password" and "Change email address") are pasted from `supabase/templates/` (`confirmation`, `magic_link`, `recovery`, `email_change`), with the subject `{{ .Token }} · Velluto`, and send from that domain. Code only, no link: the app has no deep link to open one.
 - Email OTP length is 6 and expiry is 600s, the same as the app and the "expires in 10 minutes" in the emails. The SMTP sender name is "Velluto".
 - The "Password changed" notification is decided: turn it on only if setting the first password on 1.8 doesn't send it.
 - Minimum password length is 8 in Auth settings, the same as the app.
+- "Secure email change" is on, so 9.8 gets a code on both the current and the new email.
 - The `sign-in` Edge Function has the `SB_SECRET_KEY` secret and auth IP forwarding is on, so @username sign-ins aren't rate limited as one user.
 - Row-level security is on for every table.
 - Terms of Service and Privacy Policy links point to real URLs.
