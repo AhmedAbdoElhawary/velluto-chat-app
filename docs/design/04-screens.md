@@ -62,6 +62,13 @@ Common chrome: status bar, then a large title or a custom header, then content o
 **9.4 Appearance.** "THEME": three preview cards Obsidian · Pearl · Automatic (selected = pearl outline + check). Switching crossfades the window over 0.35s (`.preferredColorScheme`). "TEXT SIZE": slider between small and large "A" with a live sample bubble "This is how messages will look." "APP ICON": Obsidian · Pearl · Graphite (`setAlternateIconName`; images in `assets/AppIcon`). Footer: "Motion follows Reduce Motion in iOS Settings → Accessibility."
 **9.5 Storage.** "4.2 GB" (display) "used by Velluto". Stacked bar (Swift Charts `BarMark`, 4 greys + pearl) grows on appear. Legend: Photos · 1.9 GB, Videos · 1.0 GB, Files · 0.5 GB, Other · 0.8 GB. "LARGEST CHATS" rows. "AUTO-DOWNLOAD": Photos "Wi-Fi and cellular", Videos "Wi-Fi". Outline button "Clear cache · 380 MB".
 
+9.6 to 9.9 aren't in the handoff. They open from the profile card on 9.1, which gets a chevron.
+
+**9.6 Profile.** Back chevron, "Profile", and "Save" enabled only after a change. 120pt avatar with a camera badge (the one from 1.7). Field card: name, about (clearing it is allowed). Caption: "Contacts see your name, photo and about." Second group, value + chevron: Username "@sofiaconti" → 9.7, Email → 9.8, Password → 9.9.
+**9.7 Username.** Back chevron, "Username", "Save". One "@" field with the same live check as 1.7. Caption: "3 to 20 characters: a–z, 0–9 and _. You sign in with it too." No limit on changes, and the old name is free for anyone right away.
+**9.8 Email.** Current email in secondary, then a "New email" field and "Continue". 1.6 is reused twice: the code sent to the current email, then the one sent to the new email. The email changes only after both.
+**9.9 Password.** "Current password" with "Forgot password?" under it (→ 1.10), then "New password". Caption: "At least 8 characters." "Save" checks the current password, fires `VHaptic.success` and signs out every other device.
+
 ## 10 States
 **10.1 Empty · no chats.** Floating glyph group (replaces the glow). "No conversations yet" / "Start a chat with someone in your contacts, or invite them to Velluto." / "Start a chat".
 **10.2 Empty · no calls.** Same float on a phone glyph group. "No calls yet" / "Voice and video calls you make or receive will appear here." / "Call a contact".

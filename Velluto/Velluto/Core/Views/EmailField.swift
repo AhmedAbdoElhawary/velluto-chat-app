@@ -9,11 +9,12 @@ import VellutoKit
 
 struct EmailField: View {
     @Binding var text: String
+    var prompt = Strings.fieldEmail
 
     var body: some View {
         TextField(
             text: $text,
-            prompt: Text(Strings.fieldEmail, role: .subhead)
+            prompt: Text(prompt, role: .subhead)
         ) {
         }
         .keyboardType(.emailAddress)

@@ -15,7 +15,7 @@ An Account that verified its email but has no Profile or no password yet. Openin
 _Avoid_: Partial user, pending account
 
 **Verification code**:
-The six-digit code emailed to prove the Account owns its email, at sign-up and when resetting the password.
+The six-digit code emailed to prove the Account owns its email, at sign-up, when resetting the password and when changing the email.
 _Avoid_: OTP, PIN, token
 
 **Profile**:

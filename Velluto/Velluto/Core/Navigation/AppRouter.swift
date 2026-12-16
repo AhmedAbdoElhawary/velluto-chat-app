@@ -25,6 +25,7 @@ enum AuthRoute: Hashable {
 enum HomeRoute: Hashable {
     case chat(chat: ChatTarget); case contactInfo(Contact); case groupInfo(Chat);
     case settings; case themePage; case blockedUsers;
+    case profile(Contact); case username; case email; case emailCode(newEmail: String); case password;
 }
 
 @Observable final class AppRouter {

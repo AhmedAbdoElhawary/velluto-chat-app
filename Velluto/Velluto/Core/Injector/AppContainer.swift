@@ -44,6 +44,18 @@ final class AppContainer {
         )
     }
 
+    func profile() -> ProfileViewModel {
+        let repo = ProfileRepositoryImpl(data: ProfileDataSource(client: Self.client))
+        return ProfileViewModel(
+            profile: repo,
+            editProfileUseCase: EditProfileUseCase(profile: repo),
+            emailValidation: EmailValidationUseCase(
+                auth: AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
+            ),
+            changePasswordUseCase: ChangePasswordUseCase(profile: repo)
+        )
+    }
+
     init() {
         let repo = AuthRepositoryImpl(data: AuthDataSource(client: Self.client))
         auth = AuthViewModel(

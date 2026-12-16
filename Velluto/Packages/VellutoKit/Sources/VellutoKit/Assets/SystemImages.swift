@@ -22,6 +22,8 @@ public enum VImagePath {
     public static let appearance: String = "circle.lefthalf.filled"
     public static let blocked: String = "hand.raised"
     public static let lock: String = "lock"
+    public static let at: String = "at"
+    public static let mail: String = "envelope"
     public static let eye: String = "eye"
     public static let eyeSlash: String = "eye.slash"
     public static let document: String = "doc"
