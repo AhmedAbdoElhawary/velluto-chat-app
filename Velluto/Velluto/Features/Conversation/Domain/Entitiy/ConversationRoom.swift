@@ -5,6 +5,8 @@
 //  Created by ahmed elhawary on 15/12/2026.
 //
 
+import Foundation
+
 struct ConversationRoom {
     let chat: Chat
     let contacts: [Contact]
@@ -28,17 +30,22 @@ struct ConversationRoom {
     }
 }
 
-/// a contact or a new group may have no chat yet, so there is no chat id to open with
+/// a contact may have no chat yet, so there is no chat id to open with
 enum ChatTarget: Hashable {
     case existing(Chat)
     case contact(Contact)
-    case newGroup([Contact])
 
     var title: String {
         switch self {
         case .existing(let chat): chat.title
         case .contact(let contact): contact.name
-        case .newGroup(let contacts): contacts.map(\.name).joined(separator: ", ")
+        }
+    }
+
+    var imageURL: URL? {
+        switch self {
+        case .existing(let chat): chat.imageSource
+        case .contact(let contact): contact.imageSource
         }
     }
 }
