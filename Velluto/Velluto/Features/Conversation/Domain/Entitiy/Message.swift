@@ -26,6 +26,7 @@ struct Message: Identifiable, Hashable {
     var myReaction: Reaction?
     var othersReactions: [Contact.ID: Reaction] = [:]
 
+    var event: GroupEvent? { kind == .system ? GroupEvent(rawValue: body ?? "") : nil }
     var reactions: [Reaction] { [myReaction].compactMap(\.self) + othersReactions.values }
 }
 

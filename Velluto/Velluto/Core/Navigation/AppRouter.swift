@@ -23,7 +23,7 @@ enum AuthRoute: Hashable {
     case password(PasswordFlow)
 }
 enum HomeRoute: Hashable {
-    case chat(chat: ChatTarget); case chatInfo;
+    case chat(chat: ChatTarget); case contactInfo(Contact); case groupInfo(Chat);
     case settings; case themePage; case blockedUsers;
 }
 

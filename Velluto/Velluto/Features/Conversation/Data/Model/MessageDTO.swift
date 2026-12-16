@@ -21,9 +21,10 @@ nonisolated struct MessageDTO: Decodable {
     let updatedAt: Date?
     /// user id to reaction
     let reactions: [String: String]
+    let sender: UserDTO?
 
     enum CodingKeys: String, CodingKey {
-        case id, kind, body, latitude, longitude, reactions
+        case id, kind, body, latitude, longitude, reactions, sender
         case chatId = "chat_id"
         case senderId = "sender_id"
         case mediaPath = "media_path"

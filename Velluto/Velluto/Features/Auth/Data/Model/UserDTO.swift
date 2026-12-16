@@ -5,7 +5,7 @@
 //  Created by ahmed elhawary on 12/12/2026.
 //
 
-struct UserDTO: Codable {
+nonisolated struct UserDTO: Codable {
     let id: String
     let name: String
     let username: String

@@ -19,6 +19,12 @@ struct ChatPage: View {
         vm.room?.messages.first { $0.id == highlightedID }
     }
     
+    private var infoRoute: HomeRoute? {
+        guard let room = vm.room else { return nil }
+        return room.chat.kind == .group
+            ? .groupInfo(room.chat) : room.contacts.first.map(HomeRoute.contactInfo)
+    }
+    
     private func highlight(_ message: Message) {
         /// the last one could still be dropping
         guard highlightedID == nil else { return }
@@ -72,8 +78,12 @@ struct ChatPage: View {
             .toolbar {
                 /// faded not removed, an empty bar collapses and the list jumps
                 ToolbarItem(placement: .principal) {
-                    ChatInfoBar(title: vm.title)
-                        .opacity(isLifted ? 0 : 1)
+                    NavigationLink(value: infoRoute) {
+                        ChatInfoBar(title: vm.title, imageURL: vm.imageURL)
+                    }
+                    .buttonStyle(.plain)
+                    .opacity(isLifted ? 0 : 1)
+                    .allowsHitTesting(!isLifted)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
@@ -84,10 +94,12 @@ struct ChatPage: View {
     
     private struct ChatInfoBar: View {
         let title: String
+        let imageURL: URL?
         
         var body: some View {
             HStack {
-                UserImage(size: .small, title: title)
+                UserImage(size: .small, title: title, imageURL: imageURL)
+                    .accessibilityHidden(true)
                 AppText(verbatim: title, role: .headerName)
             }
             .padding(.vertical, VSpace.s)
@@ -121,20 +133,28 @@ struct ChatPage: View {
                             
                             if showSepepratorDay { MessageDate(date: message.createdAt) }
                             
-                            SingleMessage(
-                                message: message,
-                                sender: room.sender(of: message),
-                                messagePadding: proxy.size.width / 4
-                            )
-                            .anchorPreference(key: LiftedRowKey.self, value: .bounds) {
-                                message.id == highlightedID ? $0 : nil
-                            }
-                            .opacity(message.id == highlightedID ? 0 : 1)
-                            .padding(.top,isNotSimmialrSender ? VSpace.s : 0)
-                            .padding(.bottom,message == room.messages.last ? VSpace.s : 0)
-                            .onLongPressGesture(minimumDuration: 0.35) {
-                                liftCount += 1
-                                onLift(message)
+                            if let event = message.event {
+                                GroupEventRow(
+                                    event: event,
+                                    isMine: message.isMine,
+                                    sender: room.sender(of: message)
+                                )
+                            } else {
+                                SingleMessage(
+                                    message: message,
+                                    sender: room.sender(of: message),
+                                    messagePadding: proxy.size.width / 4
+                                )
+                                .anchorPreference(key: LiftedRowKey.self, value: .bounds) {
+                                    message.id == highlightedID ? $0 : nil
+                                }
+                                .opacity(message.id == highlightedID ? 0 : 1)
+                                .padding(.top,isNotSimmialrSender ? VSpace.s : 0)
+                                .padding(.bottom,message == room.messages.last ? VSpace.s : 0)
+                                .onLongPressGesture(minimumDuration: 0.35) {
+                                    liftCount += 1
+                                    onLift(message)
+                                }
                             }
                         }
                     }
@@ -160,6 +180,22 @@ struct ChatPage: View {
             AppText(text, role: .caption)
                 .textCase(.uppercase)
                 .padding(.top, VSpace.xm)
+        }
+    }
+    
+    private struct GroupEventRow: View {
+        let event: GroupEvent
+        let isMine: Bool
+        let sender: Contact?
+        
+        var body: some View {
+            /// a new member has no name until the room reloads, and no name reads as me
+            if isMine || sender != nil {
+                AppText.caption(event.text(name: sender?.name.firstName), lineLimit: 2)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, VSpace.s)
+            }
         }
     }
     

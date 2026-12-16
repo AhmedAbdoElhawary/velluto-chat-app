@@ -5,6 +5,7 @@
 //  Created by ahmed elhawary on 15/12/2026.
 //
 
+import Foundation
 import Observation
 
 @Observable
@@ -30,12 +31,12 @@ final class ConversationViewModel {
     var toast: AppError?
 
     var title: String { room?.chat.title ?? target.title }
+    var imageURL: URL? { room?.chat.imageSource ?? target.imageURL }
 
     func open() async {
         do {
             let room = try await conversation.openChat(target)
             self.room = room
-            /// open runs again when coming back to the page, a new group would be created twice
             target = .existing(room.chat)
             markRead(room.chat.id)
             for await message in try await conversation.messageChanges(
@@ -44,6 +45,9 @@ final class ConversationViewModel {
                 let isNew = self.room?.messages.contains { $0.id == message.id } == false
                 self.room?.upsert(message)
                 if isNew, !message.isMine { markRead(room.chat.id) }
+                if isNew, message.event == .joined,
+                    let room = try? await conversation.openChat(target)
+                { self.room = room }
             }
         } catch .cancelled {
             return

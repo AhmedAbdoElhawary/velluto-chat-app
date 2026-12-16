@@ -7,6 +7,7 @@
 
 public enum VImagePath {
     public static let chat: String = "bubble.left.and.bubble.right"
+    public static let message: String = "bubble.left"
     public static let story: String = "circle.dashed"
     public static let call: String = "phone"
     public static let settings: String = "gearshape"

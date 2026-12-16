@@ -41,12 +41,24 @@ A thread of messages between the Account and one or more Contacts, either direct
 _Avoid_: Conversation (only the name of the screen that shows a Chat), thread, room
 
 **Group**:
-A Chat of kind group: it has a title and members can be added to it. A Group with only two people in it is still a Group.
+A Chat of kind group: it has a title and a photo, and holds up to 32 Contacts plus the Account. A Group with only two people in it is still a Group.
 _Avoid_: Group chat as a separate thing, channel
+
+**Member**:
+A person in a Group, the Account included. Any Member can leave.
+_Avoid_: Participant, user
+
+**Admin**:
+The Member who can edit a Group and add people to it. At first the one who created it; when the Admin leaves, the oldest Member takes over.
+_Avoid_: Owner, creator
 
 **Message**:
 One thing sent in a Chat, like a line of text or an image. Only the people in the Chat can read it.
 _Avoid_: Post, text (it can be an image)
+
+**System message**:
+A line the Chat writes by itself when a Group is created or a Member joins or leaves. It can't be edited or reacted to.
+_Avoid_: Event, notification
 
 **Reaction**:
 The one symbol a person puts on a Message: one of the main six, like a heart, or a custom icon. Each person has at most one per Message, and picking it again removes it.
