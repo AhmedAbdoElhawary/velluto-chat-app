@@ -136,7 +136,13 @@ class AuthDataSource {
     func deleteAccount() async throws {
         let id = try await client.auth.session.user.id.uuidString.lowercased()
         /// the avatar isnt tied to the user data, so deleting the user leaves it behind
-        _ = try await client.storage.from("avatars").remove(paths: ["\(id)/avatar.jpg"])
+        /// a folder has no id, the groups one holds the group photos
+        let photos = try await client.storage.from("avatars").list(path: id)
+            .filter { $0.id != nil }
+            .map { "\(id)/\($0.name)" }
+        if !photos.isEmpty {
+            _ = try await client.storage.from("avatars").remove(paths: photos)
+        }
         try await client.rpc("delete_account").execute()
         await signOut()
     }
