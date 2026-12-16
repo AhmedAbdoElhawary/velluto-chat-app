@@ -13,7 +13,12 @@ class ProfileRepositoryImpl: ProfileRepositoryProtocol {
 
     var email: String { data.email ?? "" }
 
-    func update(name: String, about: String?, photo: Data?) async throws(AppError) -> Contact {
+    func update(
+        name: String,
+        about: String?,
+        photo: Data?,
+        oldPhoto: URL?
+    ) async throws(AppError) -> Contact {
         try await withAppError {
             var path: String?
             if let photo { path = try await self.data.uploadPhoto(photo) }
@@ -22,8 +27,9 @@ class ProfileRepositoryImpl: ProfileRepositoryProtocol {
                 about: about,
                 photoPath: path
             )
-            /// the profile is saved by now, a leftover photo shouldn't fail it
-            if let path { try? await self.data.removeOldPhotos(keeping: path) }
+            if photo != nil, let oldPhoto {
+                Task { try? await self.data.removePhoto(oldPhoto) }
+            }
             return user.contact
         }
     }
