@@ -87,7 +87,6 @@ class ChatDataSource {
         ]
         return AsyncStream { continuation in
             let task = Task {
-                /// opening the app offline fails the first subscribe
                 while !Task.isCancelled, (try? await channel.subscribeWithError()) == nil {
                     try? await Task.sleep(for: .seconds(5))
                 }
