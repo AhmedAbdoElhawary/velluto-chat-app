@@ -11,16 +11,17 @@ struct PasswordField: View {
     @Binding var text: String
     var isFocused: FocusState<Bool>.Binding
     let isNew: Bool
+    var prompt = Strings.fieldPassword
     @State private var isShown = false
 
     var body: some View {
         HStack(spacing: VSpace.s) {
             Group {
                 if isShown {
-                    TextField(text: $text, prompt: Text(Strings.fieldPassword, role: .subhead)) {
+                    TextField(text: $text, prompt: Text(prompt, role: .subhead)) {
                     }
                 } else {
-                    SecureField(text: $text, prompt: Text(Strings.fieldPassword, role: .subhead)) {
+                    SecureField(text: $text, prompt: Text(prompt, role: .subhead)) {
                     }
                 }
             }
