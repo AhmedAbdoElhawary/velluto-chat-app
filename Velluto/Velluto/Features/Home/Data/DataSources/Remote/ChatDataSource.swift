@@ -14,6 +14,15 @@ class ChatDataSource {
 
     private static let pageSize = 20
 
+    func profile() async throws -> UserDTO {
+        let id = try await client.auth.session.user.id
+        return try await client.from("profiles")
+            .select()
+            .eq("id", value: id)
+            .single()
+            .execute().value
+    }
+
     func users(page: Int) async throws -> [UserDTO] {
         let id = try await client.auth.session.user.id
         let from = page * Self.pageSize
@@ -38,6 +47,11 @@ class ChatDataSource {
             .execute().value
     }
     
+    func searchMessages(_ text: String) async throws -> [MessageHitDTO] {
+        try await client.rpc("search_messages", params: ["query": text])
+            .execute().value
+    }
+
     func chats(page: Int) async throws -> [ChatDTO] {
         let from = page * Self.pageSize
         return try await client.rpc("my_chats")
