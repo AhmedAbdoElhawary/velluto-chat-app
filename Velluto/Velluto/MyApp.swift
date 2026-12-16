@@ -11,6 +11,7 @@ import VellutoKit
 
 struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage(AppearanceKey.theme) private var theme: AppTheme = .automatic
     @State private var router = AppRouter()
     private static let container = AppContainer()
     @State private var auth = Self.container.auth
@@ -94,6 +95,16 @@ struct RootView: View {
                                 GroupInfoPage(vm: Self.container.groupInfo(chat))
                             case .settings:
                                 SettingsPage()
+                            case .profile(let profile):
+                                ProfilePage(profile: profile, vm: Self.container.profile())
+                            case .username:
+                                UsernamePage(vm: Self.container.profile())
+                            case .email:
+                                EmailPage(vm: Self.container.profile())
+                            case .emailCode(let newEmail):
+                                EmailCodePage(newEmail: newEmail, vm: Self.container.profile())
+                            case .password:
+                                ChangePasswordPage(vm: Self.container.profile())
                             case .themePage:
                                 ThemePage()
                             case .blockedUsers:
@@ -102,6 +113,8 @@ struct RootView: View {
                         }
                 }
                 .environment(chat)
+                /// the next account must not open on this one's profile
+                .onDisappear { chat.profile = nil }
                 .task {
                     await chat.loadChats()
                     await chat.listenToChats()
@@ -121,6 +134,7 @@ struct RootView: View {
                 router.open(.signedOut)
             }
         }
+        .preferredColorScheme(theme.scheme)
     }
 }
 #Preview("Obsidian") {
