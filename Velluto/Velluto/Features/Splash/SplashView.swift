@@ -6,7 +6,6 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            /// the launch screen centres it on the whole screen, not the safe area, so this must too or it jumps
             Image(.launchMonogram)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .ignoresSafeArea()
