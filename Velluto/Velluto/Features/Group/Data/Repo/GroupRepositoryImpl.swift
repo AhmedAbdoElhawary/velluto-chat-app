@@ -29,6 +29,10 @@ class GroupRepositoryImpl: GroupRepositoryProtocol {
             var path: String?
             if let photo { path = try await self.data.uploadPhoto(photo) }
             try await self.data.update(chatId: chat.id, title: name, photoPath: path)
+            /// the group is saved by now, so the cleanup shouldn't fail it or keep me waiting
+            if photo != nil, let oldPhoto = chat.imageSource {
+                Task { try? await self.data.removePhoto(oldPhoto) }
+            }
             return self.chat(id: chat.id, title: name, photo: path?.avatarURL ?? chat.imageSource)
         }
     }
