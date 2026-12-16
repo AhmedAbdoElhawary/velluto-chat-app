@@ -88,8 +88,10 @@ struct RootView: View {
                                 ChatPage(
                                     vm: Self.container.conversation(target)
                                 )
-                            case .chatInfo:
-                                ChatInfoPage()
+                            case .contactInfo(let contact):
+                                ContactInfoPage(contact: contact)
+                            case .groupInfo(let chat):
+                                GroupInfoPage(vm: Self.container.groupInfo(chat))
                             case .settings:
                                 SettingsPage()
                             case .themePage:
