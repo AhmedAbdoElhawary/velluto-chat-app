@@ -23,7 +23,7 @@ enum AuthRoute: Hashable {
     case password(PasswordFlow)
 }
 enum HomeRoute: Hashable {
-    case chat(chat: ChatTarget, messageID: Message.ID? = nil); case contactInfo(Contact); case groupInfo(Chat);
+    case chat(chat: ChatTarget, messageID: Message.ID? = nil); case contactInfo(Contact, chat: Chat? = nil); case groupInfo(Chat);
     case settings; case themePage; case blockedUsers; case starred;
     case profile(Contact); case username; case email; case emailCode(newEmail: String); case password;
     case deleteAccount
