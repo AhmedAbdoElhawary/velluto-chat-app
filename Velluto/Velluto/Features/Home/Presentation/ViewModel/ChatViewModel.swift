@@ -86,6 +86,14 @@ final class ChatViewModel {
     
     // ------
 
+    func reset() {
+        profile = nil
+        chats = []
+        hasLoadedChats = false
+        contacts = []
+        hits = nil
+    }
+
     func loadProfile() async {
         if let profile = try? await chat.profile() { self.profile = profile }
     }
@@ -136,7 +144,10 @@ final class ChatViewModel {
 
     func listenToChats() async {
         do {
-            for await items in try await chat.chatChanges() { upsert(items) }
+            for await items in try await chat.chatChanges() {
+                /// its last message was deleted, so the chat isn't listed anymore
+                if items.isEmpty { await loadChats() } else { upsert(items) }
+            }
         } catch .cancelled {
             return
         } catch {
