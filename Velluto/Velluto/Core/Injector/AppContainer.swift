@@ -25,16 +25,23 @@ final class AppContainer {
     let auth: AuthViewModel
     let chat: ChatViewModel
     
-    func conversation(_ target: ChatTarget) -> ConversationViewModel {
+    func conversation(_ target: ChatTarget, startID: Message.ID? = nil) -> ConversationViewModel {
         let repo = ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
         return ConversationViewModel(
             target: target,
+            startID: startID,
             conversation: repo,
             sendMessageUseCase: SendMessageUseCase(conversation: repo),
             editMessageUseCase: EditMessageUseCase(conversation: repo)
         )
     }
     
+    func starred() -> StarredViewModel {
+        StarredViewModel(
+            conversation: ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
+        )
+    }
+
     func groupInfo(_ chat: Chat) -> GroupInfoViewModel {
         let repo = GroupRepositoryImpl(data: GroupDataSource(client: Self.client))
         return GroupInfoViewModel(
