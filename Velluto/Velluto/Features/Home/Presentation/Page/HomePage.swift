@@ -119,12 +119,7 @@ struct ChatRow: View {
                     AppText(verbatim: chat.lastMessage, role: .subhead)
                     Spacer()
                     if let unreadBadge = chat.unreadBadge {
-                        AppText(verbatim: unreadBadge, role: .button, tone: .onAccent)
-                            .monospacedDigit()
-                            .contentTransition(reduceMotion ? .opacity : .numericText())
-                            .padding(.horizontal, 6)
-                            .frame(minWidth: 20, minHeight: 20)
-                            .background(.vAccent, in: .capsule)
+                        UnreadBadge(unreadBadge)
                     }
                 }
                 .animation(
