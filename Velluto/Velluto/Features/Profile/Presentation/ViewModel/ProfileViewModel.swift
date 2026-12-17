@@ -103,4 +103,19 @@ final class ProfileViewModel {
             return false
         }
     }
+    
+    func checkPassword(_ password: String) async -> Bool {
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            try await profile.checkPassword(password)
+            return true
+        } catch .invalidCredentials {
+            toast = .custom(error: Strings.passwordWrong)
+            return false
+        } catch {
+            toast = error
+            return false
+        }
+    }
 }
