@@ -84,7 +84,7 @@ struct HomePage: View {
             /// ios 18 has no largeTitle placement, it shows the navigationTitle
             if #available(iOS 26, *) {
                 ToolbarItem(placement: .largeTitle) {
-                    AppText.largeTitle(Strings.tabChats)
+                    AppText.largeTitle(Strings.velluto)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

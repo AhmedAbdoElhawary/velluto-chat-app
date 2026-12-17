@@ -116,3 +116,8 @@ Check this list when I say "release", "App Store" or tag `v1.0.0`, and don't let
 - The `sign-in` Edge Function has the `SB_SECRET_KEY` secret and auth IP forwarding is on, so @username sign-ins aren't rate limited as one user.
 - Row-level security is on for every table.
 - Terms of Service and Privacy Policy links point to real URLs.
+- Registration is fine-tuned and tested by hand, 1.5 to 1.11, with an email outside the project team: a new sign-up, a wrong code, an expired code, resend, a taken @username, an email that already has an account, forgot password, and closing the app on 1.7 and on 1.8 then opening it again ([ADR 0006](docs/adr/0006-auth-flow-rules.md)).
+- Reports are tested: report a message, report a user, and "Report and block" each save their row in `message_reports`, `user_reports` and `blocks`. The report buttons stay, App Store guideline 1.2 requires them.
+- Reports are acted on without me reading each one. The plan is to suspend an account after reports from different people, the numbers aren't decided yet.
+- The rest of guideline 1.2 is in: a filter for objectionable content and contact info users can reach.
+- `blocks`, `user_reports` and `report_user` have a migration in `supabase/migrations/`. They're live in the database but not in the repo.
