@@ -85,7 +85,18 @@ final class ChatViewModel {
     }
     
     // ------
-
+    
+    func clear(_ chat: Chat) async -> Bool {
+        do {
+            try await self.chat.clearChat(id: chat.id)
+            await loadChats()
+            return true
+        } catch {
+            toast = error
+            return false
+        }
+    }
+    
     func reset() {
         profile = nil
         chats = []
