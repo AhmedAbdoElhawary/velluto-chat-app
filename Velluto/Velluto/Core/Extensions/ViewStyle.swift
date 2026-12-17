@@ -23,3 +23,9 @@ extension View {
             .listRowBackground(Color.clear)
     }
 }
+extension Binding where Value == Bool {
+    /// an alert has no item version like a sheet has
+    init<Item: Sendable>(presenting item: Binding<Item?>) {
+        self.init { item.wrappedValue != nil } set: { if !$0 { item.wrappedValue = nil } }
+    }
+}
