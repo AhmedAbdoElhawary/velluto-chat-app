@@ -22,6 +22,7 @@ final class AppContainer {
         )
     )
 
+    
     let auth: AuthViewModel
     let chat: ChatViewModel
     
