@@ -85,9 +85,9 @@ struct RootView: View {
                         .navigationDestination(for: HomeRoute.self) { route in
 
                             switch route {
-                            case .chat(let target):
+                            case .chat(let target, let messageID):
                                 ChatPage(
-                                    vm: Self.container.conversation(target)
+                                    vm: Self.container.conversation(target, startID: messageID)
                                 )
                             case .contactInfo(let contact):
                                 ContactInfoPage(contact: contact)
@@ -109,12 +109,14 @@ struct RootView: View {
                                 ThemePage()
                             case .blockedUsers:
                                 BlockedUsersPage()
+                            case .starred:
+                                StarredPage(vm: Self.container.starred())
                             }
                         }
                 }
                 .environment(chat)
-                /// the next account must not open on this one's profile
-                .onDisappear { chat.profile = nil }
+                /// the next account must not open on this one's chats
+                .onDisappear { chat.reset() }
                 .task {
                     await chat.loadChats()
                     await chat.listenToChats()
