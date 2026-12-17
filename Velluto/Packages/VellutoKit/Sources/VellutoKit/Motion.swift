@@ -40,4 +40,15 @@ public enum VMotion {
     public static let lift = Animation.spring(response: 0.38, dampingFraction: 0.84)
     public static let liftScale: CGFloat = 1.03
 
+    public static let listGlide = Animation.spring(response: 0.45, dampingFraction: 0.9)
+
+    public static let highlightHold: Duration = .seconds(1.5)
+
+    public static let swipeRelease = Animation.spring(response: 0.4, dampingFraction: 0.86)
+    public static let swipeMinimum: CGFloat = 12
+    public static let swipeThreshold: CGFloat = 56
+    /// the bubble follows slower the further the finger goes
+    public static func swipeOffset(_ distance: CGFloat) -> CGFloat {
+        80 * (1 - 1 / (distance / 160 + 1))
+    }
 }
