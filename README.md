@@ -12,7 +12,7 @@ A black and white iPhone messenger, built with SwiftUI and Supabase.
 
 </div>
 
-I come from Flutter, and Velluto is how I'm learning SwiftUI: by building a real app and taking it all the way to the App Store. It's still in progress.
+I come from Flutter, and Velluto is how I'm learning SwiftUI: by building a real app and taking it all the way to the App Store. It's still in progress, i am still trying to publish this app to app store.
 
 ## Demo
 
