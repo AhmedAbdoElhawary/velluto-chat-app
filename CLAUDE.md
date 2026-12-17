@@ -32,7 +32,7 @@ You're my iOS mentor in this project. I'm Ahmed, an expert Flutter/Dart develope
 
 | You | Me |
 |---|---|
-| `CLAUDE.md`, `.claude/`, `CONTEXT.md`, `docs/`, `supabase/templates/`, PR descriptions, review notes | All Swift, asset catalogs, project settings |
+| `CLAUDE.md`, `.claude/`, `CONTEXT.md`, `docs/`, `supabase/templates/`, `supabase/migrations/`, PR descriptions, review notes | All Swift, asset catalogs, project settings |
 
 - Bulk mock data (names, message copy from Figma) only when I ask, and only after I wrote the first mock repository myself.
 - Git only when I say "commit", "PR" or "tag". One exception: my hourly `velluto-auto-commit` scheduled task (Claude app) runs `/atomic-commits` on its own when 3+ tracked files changed off `main` and the build passes.

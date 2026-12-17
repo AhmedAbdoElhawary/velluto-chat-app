@@ -64,6 +64,26 @@ _Avoid_: Event, notification
 The one symbol a person puts on a Message: one of the main six, like a heart, or a custom icon. Each person has at most one per Message, and picking it again removes it.
 _Avoid_: Emoji, like
 
+**Reply**:
+A Message that quotes an earlier Message from the same Chat. When the quoted one is gone, the quote reads "Message deleted".
+_Avoid_: Thread, answer
+
+**Forwarded message**:
+A new Message with the text of another one, sent to a different Chat and marked "Forwarded". It doesn't say who wrote the first one.
+_Avoid_: Share, repost
+
+**Star**:
+A private mark the Account puts on a Message to find it again in Starred messages. Nobody else sees it.
+_Avoid_: Save, store, favorite, bookmark
+
+**Deleted message**:
+My own Message is deleted for everyone and its text is wiped. A Message from someone else is deleted only for me. Its row stays in the chat and reads "Message deleted".
+_Avoid_: Unsend, remove, archive
+
+**Report**:
+A copy of someone else's Message sent to me, the developer, to review. The sender isn't told.
+_Avoid_: Flag, complaint
+
 **Receipt**:
 The Sending, Delivered or Read mark on an outgoing Message.
 _Avoid_: Tick, check, status

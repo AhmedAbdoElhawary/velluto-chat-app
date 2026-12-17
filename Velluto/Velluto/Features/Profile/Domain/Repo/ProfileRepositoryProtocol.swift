@@ -9,7 +9,12 @@ import Foundation
 
 protocol ProfileRepositoryProtocol: Sendable {
     var email: String { get }
-    func update(name: String, about: String?, photo: Data?) async throws(AppError) -> Contact
+    func update(
+        name: String,
+        about: String?,
+        photo: Data?,
+        oldPhoto: URL?
+    ) async throws(AppError) -> Contact
     func update(username: String) async throws(AppError) -> Contact
     func changeEmail(to email: String) async throws(AppError)
     func verifyEmailChange(email: String, code: String) async throws(AppError)

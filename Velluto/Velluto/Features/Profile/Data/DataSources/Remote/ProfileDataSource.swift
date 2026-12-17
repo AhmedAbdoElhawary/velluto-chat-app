@@ -49,16 +49,9 @@ class ProfileDataSource {
         return path
     }
 
-    
-    func removeOldPhotos(keeping path: String) async throws {
-        let id = try await myId()
-        /// a folder has no id, the groups one holds the group photos
-        let old = try await client.storage.from("avatars").list(path: id)
-            .filter { $0.id != nil }
-            .map { "\(id)/\($0.name)" }
-            .filter { $0 != path }
-        guard !old.isEmpty else { return }
-        _ = try await client.storage.from("avatars").remove(paths: old)
+    func removePhoto(_ url: URL) async throws {
+        let path = try await "\(myId())/\(url.lastPathComponent)"
+        _ = try await client.storage.from("avatars").remove(paths: [path])
     }
 
     func changeEmail(to email: String) async throws {

@@ -28,6 +28,17 @@ extension ConversationRoomDTO {
         }
         let other = kind == .direct ? contacts.first : nil
 
+        var quotes: [Message.ID: Quote] = [:]
+        for message in messages {
+            guard let id = message.replyTo, let quoted = message.quoted else { continue }
+            quotes[id] = Quote(
+                senderId: quoted.senderId,
+                isMine: quoted.senderId == myId,
+                body: quoted.body
+            )
+        }
+        let starred = messages.filter { $0.stars?.isEmpty == false }.map(\.id)
+
         let messages = messages.reversed().map { $0.message(myId: myId) }
 
         return ConversationRoom(
@@ -40,7 +51,9 @@ extension ConversationRoomDTO {
                 lastAt: messages.last?.createdAt
             ),
             contacts: contacts,
-            messages: messages
+            messages: messages,
+            starred: Set(starred),
+            quotes: quotes
         )
     }
 }

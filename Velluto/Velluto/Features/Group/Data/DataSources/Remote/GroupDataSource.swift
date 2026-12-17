@@ -24,6 +24,12 @@ class GroupDataSource {
         return path
     }
 
+    /// after a hand over the photo is in the old admin's folder, so nothing matches and it stays
+    func removePhoto(_ url: URL) async throws {
+        let path = try await "\(myId())/groups/\(url.lastPathComponent)"
+        _ = try await client.storage.from("avatars").remove(paths: [path])
+    }
+
     func create(title: String, photoPath: String, userIds: [String]) async throws -> String {
         let params: [String: AnyJSON] = [
             "title": .string(title),

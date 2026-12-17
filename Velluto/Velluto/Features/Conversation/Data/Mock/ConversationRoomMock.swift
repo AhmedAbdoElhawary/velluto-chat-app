@@ -16,6 +16,7 @@ extension ConversationRoom {
             .mock("2", from: .elena, "Heavier than I expected. Like a tombstone, but nicer.", daysAgo: 1),
             .mock("3", "Ha. Keep it on the table for Sunday.", daysAgo: 1),
             .mock("4", "Shall we go Thursday instead?", daysAgo: 1),
+            .mock("deleted", from: .elena, nil),
             .mock("5", from: .elena, "Thursday works."),
             .mock("6", from: .elena, "I’ll book Volta for eight. Wear the grey coat."),
         ]
@@ -55,7 +56,7 @@ private extension Message {
     static func mock(
         _ id: String,
         from sender: Contact? = nil,
-        _ body: String,
+        _ body: String?,
         daysAgo: Int = 0
     ) -> Message {
         Message(
@@ -64,7 +65,8 @@ private extension Message {
             isMine: sender == nil,
             kind: .text,
             body: body,
-            createdAt: Calendar.current.date(byAdding: .day, value: -daysAgo, to: .now)!
+            createdAt: Calendar.current.date(byAdding: .day, value: -daysAgo, to: .now)!,
+            isDeleted: body == nil
         )
     }
 }

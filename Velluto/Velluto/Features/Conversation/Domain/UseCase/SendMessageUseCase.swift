@@ -10,9 +10,9 @@ import Foundation
 struct SendMessageUseCase {
     let conversation: ConversationRepositoryProtocol
 
-    func callback(chatId: String, body: String) async throws(AppError) -> Message {
+    func callback(chatId: String, body: String, replyTo: Message.ID?) async throws(AppError) -> Message {
         let body = body.trimmingCharacters(in: .whitespacesAndNewlines)
-        return try await conversation.sendMessage(chatId: chatId, body: body)
+        return try await conversation.sendMessage(chatId: chatId, body: body, replyTo: replyTo)
     }
 }
 
