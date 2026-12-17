@@ -17,6 +17,7 @@ struct ChatPage: View {
     @State private var deleting: Message?
     @Environment(AppRouter.self) private var router
     @Environment(ChatViewModel.self) private var chats
+    @Environment(BlockViewModel.self) private var blocks
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var isTyping: Bool
     
@@ -27,7 +28,13 @@ struct ChatPage: View {
     private var infoRoute: HomeRoute? {
         guard let room = vm.room else { return nil }
         return room.chat.kind == .group
-            ? .groupInfo(room.chat) : room.contacts.first.map(HomeRoute.contactInfo)
+            ? .groupInfo(room.chat) : room.contacts.first.map { .contactInfo($0, chat: room.chat) }
+    }
+    
+    /// a block only changes the direct chat
+    private var blocked: Contact? {
+        guard let room = vm.room, room.chat.kind == .direct else { return nil }
+        return room.contacts.first.flatMap { blocks.isBlocked($0) ? $0 : nil }
     }
     
     private func highlight(_ message: Message) {
@@ -42,6 +49,7 @@ struct ChatPage: View {
     }
     
     private func reply(to message: Message) {
+        guard blocked == nil else { return }
         compose { vm.startReply(to: message) }
         isTyping = true
     }
@@ -53,6 +61,7 @@ struct ChatPage: View {
         case .forward: forwarding = message
         case .star, .unstar: Task { await vm.toggleStar(message) }
         case .edit:
+            guard blocked == nil else { return }
             compose { vm.startEdit(message) }
             isTyping = true
         case .report: reporting = message
@@ -105,15 +114,22 @@ struct ChatPage: View {
             .contentShape(.rect)
             .simultaneousGesture(TapGesture().onEnded { withAnimation{isTyping = false} })
             .toast($vm.toast)
+            .toast(Bindable(blocks).toast)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                MessageField(
-                    text: $vm.draft,
-                    isTyping: $isTyping,
-                    composing: vm.composing,
-                    quoteName: vm.composing.flatMap { vm.room?.name(of: $0.message.quote) },
-                    onCancel: { compose(vm.cancelComposing) },
-                    onSend: { Task { await vm.send() } }
-                )
+                if let blocked {
+                    BlockedBar(name: blocked.name.firstName) {
+                        Task { await blocks.unblock(blocked) }
+                    }
+                } else {
+                    MessageField(
+                        text: $vm.draft,
+                        isTyping: $isTyping,
+                        composing: vm.composing,
+                        quoteName: vm.composing.flatMap { vm.room?.name(of: $0.message.quote) },
+                        onCancel: { compose(vm.cancelComposing) },
+                        onSend: { Task { await vm.send() } }
+                    )
+                }
             }
             .overlayPreferenceValue(LiftedRowKey.self) { row in
                 if let room = vm.room, let highlighted, let row {
@@ -715,19 +731,13 @@ private extension Reaction {
     var icon: Reactions { Reactions(rawValue: rawValue) }
 }
 
-private extension Binding where Value == Bool {
-    /// an alert has no item version like a sheet has
-    init(presenting message: Binding<Message?>) {
-        self.init { message.wrappedValue != nil } set: { if !$0 { message.wrappedValue = nil } }
-    }
-}
-
 #Preview("Obsidian") {
     NavigationStack {
         ChatPage(vm: .preview(.mock))
     }
     .environment(AppRouter())
     .environment(AppContainer().chat)
+    .environment(AppContainer().blocks)
     .preferredColorScheme(.dark)
 }
 
@@ -737,6 +747,7 @@ private extension Binding where Value == Bool {
     }
     .environment(AppRouter())
     .environment(AppContainer().chat)
+    .environment(AppContainer().blocks)
     .preferredColorScheme(.light)
 }
 
@@ -746,5 +757,6 @@ private extension Binding where Value == Bool {
     }
     .environment(AppRouter())
     .environment(AppContainer().chat)
+    .environment(AppContainer().blocks)
     .preferredColorScheme(.dark)
 }

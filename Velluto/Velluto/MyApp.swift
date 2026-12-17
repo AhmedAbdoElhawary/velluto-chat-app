@@ -16,6 +16,7 @@ struct RootView: View {
     private static let container = AppContainer()
     @State private var auth = Self.container.auth
     @State private var chat = Self.container.chat
+    @State private var blocks = Self.container.blocks
 
     var body: some View {
         ZStack {
@@ -90,8 +91,8 @@ struct RootView: View {
                                 ChatPage(
                                     vm: Self.container.conversation(target, startID: messageID)
                                 )
-                            case .contactInfo(let contact):
-                                ContactInfoPage(contact: contact)
+                            case .contactInfo(let contact, let chat):
+                                ContactInfoPage(contact: contact, chat: chat)
                             case .groupInfo(let chat):
                                 GroupInfoPage(vm: Self.container.groupInfo(chat))
                             case .settings:
@@ -118,8 +119,13 @@ struct RootView: View {
                         }
                 }
                 .environment(chat)
+                .environment(blocks)
                 /// the next account must not open on this one's chats
-                .onDisappear { chat.reset() }
+                .onDisappear {
+                    chat.reset()
+                    blocks.reset()
+                }
+                .task { await blocks.load() }
                 .task {
                     await chat.loadChats()
                     await chat.listenToChats()

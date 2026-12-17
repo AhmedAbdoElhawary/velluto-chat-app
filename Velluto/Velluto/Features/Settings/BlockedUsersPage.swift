@@ -9,39 +9,40 @@ import SwiftUI
 import VellutoKit
 
 struct BlockedUsersPage: View {
-    @State private var users: [BlockedUser] = [
-        BlockedUser(name: "Alessandro Bruni", username: "@ale.bruni", initials: "AB"),
-        BlockedUser(name: "Davide Russo", username: "@davide", initials: "DR"),
-    ]
-
+    @Environment(BlockViewModel.self) private var blocks
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: VSpace.s) {
-                AppText.footnote(Strings.blockedCount(users.count))
+                AppText.footnote(Strings.blockedCount(blocks.users.count))
                     .textCase(.uppercase)
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.horizontal, VSpace.m)
 
                 VStack(spacing: 0) {
-                    ForEach(users) { user in
+                    ForEach(blocks.users) { user in
                         BlockedRow(user: user) {
-                            withAnimation(VMotion.resolved(VMotion.counter, reduce: reduceMotion)) {
-                                users.removeAll { $0.id == user.id }
-                            }
+                            Task { await blocks.unblock(user) }
                         }
                     }
-                }
+
+                }.frame(maxWidth: .infinity)
 
                 AppText(Strings.blockedFooter, role: .footnote, lineLimit: nil)
                     .padding(.horizontal, VSpace.m)
+                    .background(.vBackground)
+
             }
             .padding(.vertical, VSpace.m)
+            .animation(
+                VMotion.resolved(VMotion.counter, reduce: reduceMotion),
+                value: blocks.users
+            )
+            .background(.vBackground)
         }
         .buttonStyle(.plain)
-        .background(.vBackground)
         .navigationTitle(Text(Strings.blockedTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -49,30 +50,28 @@ struct BlockedUsersPage: View {
                 AppText.headerName(Strings.blockedTitle)
             }
         }
+        .task { await blocks.load() }
+        .toast(Bindable(blocks).toast)
+        .background(.vBackground)
     }
 }
 
-private struct BlockedUser: Identifiable {
-    let name: String
-    let username: String
-    let initials: String
-
-    var id: String { username }
-}
-
 private struct BlockedRow: View {
-    let user: BlockedUser
+    let user: Contact
     let onUnblock: () -> Void
 
     var body: some View {
         HStack(spacing: VSpace.xm) {
-            /// TODO: solve imageSource
-            UserImage(size: .small, title: user.name)
+            UserImage(
+                size: .small,
+                title: user.name,
+                imageURL: user.imageSource
+            )
 
             HStack {
                 VStack(alignment: .leading, spacing: VSpace.xs) {
                     AppText(verbatim: user.name, role: .headline)
-                    AppText(verbatim: user.username, role: .subhead)
+                    AppText(verbatim: "@\(user.username)", role: .subhead)
                 }
 
                 Spacer()
@@ -93,16 +92,25 @@ private struct BlockedRow: View {
     }
 }
 
-#Preview("Obsidian") {
-    NavigationStack {
-        BlockedUsersPage()
+private struct PreviewHost: View {
+    private let blocks: BlockViewModel = {
+        let blocks = AppContainer().blocks
+                blocks.users = ConversationRoom.mockGroup.contacts
+        return blocks
+    }()
+
+    var body: some View {
+        NavigationStack { BlockedUsersPage() }
+            .environment(blocks)
     }
-    .preferredColorScheme(.dark)
+}
+
+#Preview("Obsidian") {
+    PreviewHost()
+        .preferredColorScheme(.dark)
 }
 
 #Preview("Pearl") {
-    NavigationStack {
-        BlockedUsersPage()
-    }
-    .preferredColorScheme(.light)
+    PreviewHost()
+        .preferredColorScheme(.light)
 }

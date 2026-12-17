@@ -44,4 +44,8 @@ class ChatRepositoryImpl: ChatRepositoryProtocol {
             try await self.data.chatChanges().map { @MainActor in $0.map(\.chat) }
         }
     }
+    
+    func clearChat(id: Chat.ID) async throws(AppError) {
+    try await withAppError { try await self.data.clearChat(id: id) }
+    }
 }

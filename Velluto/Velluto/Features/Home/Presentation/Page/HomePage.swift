@@ -11,13 +11,13 @@ import VellutoKit
 struct HomePage: View {
     @State private var text: String = ""
     @State private var isPresented = false
+    @State private var clearing: Chat?
 
     @Environment(AppRouter.self) private var router
     @Environment(ChatViewModel.self) private var vm
 
     var body: some View {
         VStack(spacing: VSpace.s) {
-            /// not .searchable, the nav bar would take the refresh spinner above it
             SearchField(text: $text)
 
             if !text.isBlank {
@@ -37,6 +37,8 @@ struct HomePage: View {
                         .onTapGesture {
                             router.homePath.append(.chat(chat: .existing(chat)))
                         }
+                    .onLongPressGesture(minimumDuration: 0.35) { clearing = chat }
+                    .accessibilityAction(named: Text(Strings.chatClear)) { clearing = chat }
                         .task {
                             if chat.id == vm.chats.last?.id {
                                 await vm.loadMoreChats()
@@ -92,6 +94,7 @@ struct HomePage: View {
         }
         .task { await vm.loadProfile() }
         .task(id: text) { await vm.searchMessages(text) }
+        .clearChatAlert($clearing)
         .toast(Bindable(vm).toast)
     }
 }

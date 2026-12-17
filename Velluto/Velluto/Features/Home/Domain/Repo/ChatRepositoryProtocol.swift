@@ -12,4 +12,5 @@ protocol ChatRepositoryProtocol: Sendable {
     func searchMessages(_ text: String) async throws(AppError) -> [MessageHit]
     func chats(page: Int) async throws(AppError) -> [Chat]
     func chatChanges() async throws(AppError) -> any AsyncSequence<[Chat], Never>
+    func clearChat(id: Chat.ID) async throws(AppError)
 }

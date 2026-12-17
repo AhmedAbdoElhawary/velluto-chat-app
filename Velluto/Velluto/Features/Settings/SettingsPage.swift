@@ -15,6 +15,7 @@ struct SettingsPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthViewModel.self) private var auth
     @Environment(ChatViewModel.self) private var chats
+    @Environment(BlockViewModel.self) private var blocks
 
     var body: some View {
         ScrollView {
@@ -48,7 +49,7 @@ struct SettingsPage: View {
 
                     NavigationLink(value: HomeRoute.blockedUsers) {
                         SettingsRow(Strings.settingsBlocked, icon: VImagePath.blocked) {
-                            AppText(verbatim: "2", tone: .secondary)
+                            AppText(Text(blocks.users.count, format: .number), tone: .secondary)
                                 .monospacedDigit()
                             Chevron()
                         }
@@ -229,6 +230,7 @@ struct Chevron: View {
             .environment(AppRouter())
             .environment(AppContainer().auth)
             .environment(AppContainer().chat)
+            .environment(AppContainer().blocks)
             .preferredColorScheme(.dark)
 
   
@@ -239,6 +241,7 @@ struct Chevron: View {
             .environment(AppRouter())
             .environment(AppContainer().auth)
             .environment(AppContainer().chat)
+            .environment(AppContainer().blocks)
             .preferredColorScheme(.light)
 
     

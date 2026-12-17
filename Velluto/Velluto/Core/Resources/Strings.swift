@@ -132,7 +132,7 @@ struct Strings {
         LocalizedStringResource("blocked.count", defaultValue: "\(count) blocked")
     }
     static let blockedUnblock = LocalizedStringResource("blocked.unblock", defaultValue: "Unblock")
-    static let blockedFooter = LocalizedStringResource("blocked.footer", defaultValue: "Blocked people can't message you or see your profile. They aren't told that you blocked them.")
+    static let blockedFooter = LocalizedStringResource("blocked.footer", defaultValue: "Blocked people can't message you or find you in search. They aren't told that you blocked them.")
 
     static let chatsEmptyTitle = LocalizedStringResource("chats.emptyTitle", defaultValue: "No conversations yet")
     static let chatsEmptyBody = LocalizedStringResource("chats.emptyBody", defaultValue: "Search for someone's @username to start your first chat.")
@@ -236,4 +236,28 @@ struct Strings {
     static let settingsDeleteMessage = LocalizedStringResource("settings.deleteMessage", defaultValue: "Your profile, photo and messages are deleted for good. This can't be undone.")
     static let settingsDeletePassword = LocalizedStringResource("settings.deletePassword", defaultValue: "Enter your password to confirm it's you.")
     static let accountDeleted = LocalizedStringResource("account.deleted", defaultValue: "Deleted account")
+    static let chatClear = LocalizedStringResource("chat.clear", defaultValue: "Clear chat")
+    static let chatClearTitle = LocalizedStringResource("chat.clearTitle", defaultValue: "Clear this chat?")
+    static let chatClearMessage = LocalizedStringResource("chat.clearMessage", defaultValue: "Its messages are deleted only for you. This can't be undone.")
+    
+    static func blockedBar(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("blocked.bar", defaultValue: "You blocked \(name)")
+    }
+
+    static func contactBlock(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("contact.block", defaultValue: "Block \(name)")
+    }
+    static func contactBlockTitle(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("contact.blockTitle", defaultValue: "Block \(name)?")
+    }
+    static let contactBlockMessage = LocalizedStringResource("contact.blockMessage", defaultValue: "They can't message you or find you in search. They aren't told.")
+    static func contactReport(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("contact.report", defaultValue: "Report \(name)")
+    }
+    static func contactReportTitle(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("contact.reportTitle", defaultValue: "Report \(name)?")
+    }
+    static let contactReportMessage = LocalizedStringResource("contact.reportMessage", defaultValue: "We get a copy of their last 5 messages to review. They aren't told.")
+    static let contactReportAndBlock = LocalizedStringResource("contact.reportAndBlock", defaultValue: "Report and block")
+    static let noBlockedUsers = LocalizedStringResource("contact.noBlockedUsers", defaultValue: "There is no blocked users yet.")
 }
