@@ -41,7 +41,7 @@ extension ChatDTO {
         Chat(
             id: id,
             kind: kind,
-            title: (kind == .group ? title : name) ?? "",
+            title: (kind == .group ? title : name) ?? String(localized: Strings.accountDeleted),
             avatarPath: avatarPath?.avatarURL,
             lastBody: preview,
             lastAt: lastAt,

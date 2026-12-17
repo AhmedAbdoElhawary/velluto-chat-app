@@ -5,6 +5,7 @@
 //  Created by ahmed elhawary on 15/12/2026.
 //
 
+import Foundation
 nonisolated struct ConversationRoomDTO: Decodable {
     let id: String
     let kind: ChatKind
@@ -45,7 +46,7 @@ extension ConversationRoomDTO {
             chat: Chat(
                 id: id,
                 kind: kind,
-                title: other?.name ?? title ?? "",
+                title: other?.name ?? title ?? String(localized: Strings.accountDeleted),
                 avatarPath: other?.avatarPath ?? avatarPath?.avatarURL,
                 lastBody: messages.last?.body,
                 lastAt: messages.last?.createdAt
