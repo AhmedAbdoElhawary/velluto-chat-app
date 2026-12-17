@@ -25,6 +25,9 @@ final class AppContainer {
     
     let auth: AuthViewModel
     let chat: ChatViewModel
+    let blocks = BlockViewModel(
+        blocks: BlockRepositoryImpl(data: BlockDataSource(client: AppContainer.client))
+    )
     
     func conversation(_ target: ChatTarget, startID: Message.ID? = nil) -> ConversationViewModel {
         let repo = ConversationRepositoryImpl(data: ConversationDataSource(client: Self.client))
