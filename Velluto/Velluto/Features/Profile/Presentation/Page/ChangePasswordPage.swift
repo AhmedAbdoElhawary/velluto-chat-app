@@ -36,15 +36,9 @@ struct ChangePasswordPage: View {
                 .onSubmit { isNewFocused = true }
             }
 
-            Button {
-                isForgotten = true
-            } label: {
-                AppText.footnote(Strings.welcomeBackForgot, tone: .primary)
-            }
-            .buttonStyle(.plain)
-            .padding(.horizontal, VSpace.m)
-            .padding(.bottom, VSpace.s)
-
+            ForgotPasswordButton()
+                .padding(.bottom, VSpace.s)
+            
             FieldCard {
                 PasswordField(
                     text: $new,
