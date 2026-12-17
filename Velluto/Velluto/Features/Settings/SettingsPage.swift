@@ -11,7 +11,6 @@ import VellutoKit
 struct SettingsPage: View {
     @State private var notifications: Bool = true
     @State private var isSigningOut: Bool = false
-    @State private var isDeleting: Bool = false
     @AppStorage(AppearanceKey.theme) private var theme: AppTheme = .automatic
     @Environment(AppRouter.self) private var router
     @Environment(AuthViewModel.self) private var auth
@@ -72,11 +71,11 @@ struct SettingsPage: View {
                     } label: {
                         SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut){}
                     }
-                    
-                    Button {
-                        isDeleting = true
-                    } label: {
-                        SettingsRow(Strings.settingsDelete,titleTone: .error, icon: VImagePath.delete){}
+               
+                    NavigationLink(value: HomeRoute.deleteAccount) {
+                        SettingsRow(Strings.settingsDelete, titleTone: .error, icon: VImagePath.delete) {
+                            Chevron()
+                        }
                     }
                 }
             }
@@ -111,17 +110,6 @@ struct SettingsPage: View {
         } message: {
             Text(Strings.settingsSignOutMessage)
         }
-        .alert(Text(Strings.settingsDeleteTitle), isPresented: $isDeleting) {
-            Button(role: .cancel) {} label: {
-                Text(Strings.cancel)
-            }
-            Button(role: .destructive, action: deleteAccount) {
-                Text(Strings.settingsDelete)
-            }
-        } message: {
-            Text(Strings.settingsDeleteMessage)
-        }
-        .loadingIndicator(auth.deleteAccountState.isLoading)
     }
 
     private func signOut() {

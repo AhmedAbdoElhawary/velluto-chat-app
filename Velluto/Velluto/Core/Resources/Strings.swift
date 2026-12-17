@@ -111,7 +111,6 @@ struct Strings {
     static let settingsSignOutMessage = LocalizedStringResource("settings.signOutMessage", defaultValue: "You can sign back in any time.")
     static let settingsDelete = LocalizedStringResource("settings.delete", defaultValue: "Delete account")
     static let settingsDeleteTitle = LocalizedStringResource("settings.deleteTitle", defaultValue: "Delete your account?")
-    static let settingsDeleteMessage = LocalizedStringResource("settings.deleteMessage", defaultValue: "Your profile and photo are deleted for good. This can't be undone.")
     static let themeObsidian = LocalizedStringResource("theme.obsidian", defaultValue: "Obsidian")
     static let cancel = LocalizedStringResource("cancel", defaultValue: "Cancel")
     static let next = LocalizedStringResource("next", defaultValue: "Next")
@@ -234,4 +233,7 @@ struct Strings {
         LocalizedStringResource("group.left", defaultValue: "\(name) left the group")
     }
     //
+    static let settingsDeleteMessage = LocalizedStringResource("settings.deleteMessage", defaultValue: "Your profile, photo and messages are deleted for good. This can't be undone.")
+    static let settingsDeletePassword = LocalizedStringResource("settings.deletePassword", defaultValue: "Enter your password to confirm it's you.")
+    static let accountDeleted = LocalizedStringResource("account.deleted", defaultValue: "Deleted account")
 }
