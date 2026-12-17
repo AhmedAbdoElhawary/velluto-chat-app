@@ -29,6 +29,7 @@ class ChatDataSource {
         return try await client.from("profiles")
             .select()
             .neq("id", value: id)
+            .eq("is_blocked", value: false)
             .order("username")
             .range(from: from, to: from + Self.pageSize - 1)
             .execute().value
@@ -41,6 +42,7 @@ class ChatDataSource {
         return try await client.from("profiles")
             .select()
             .neq("id", value: id)
+            .eq("is_blocked", value: false)
             .ilike("username", pattern: text)
             .order("username")
             .range(from: from, to: from + Self.pageSize - 1)
@@ -106,5 +108,9 @@ class ChatDataSource {
                 Task { await client.removeChannel(channel) }
             }
         }
+    }
+    
+    func clearChat(id: String) async throws {
+    try await client.rpc("clear_chat", params: ["chat": id]).execute()
     }
 }
