@@ -83,7 +83,8 @@ struct RootView: View {
                 NavigationStack(path: $router.homePath) {
                     HomePage()
                         .navigationDestination(for: HomeRoute.self) { route in
-
+                            let profileC = Self.container.profile()
+                            
                             switch route {
                             case .chat(let target, let messageID):
                                 ChatPage(
@@ -96,15 +97,17 @@ struct RootView: View {
                             case .settings:
                                 SettingsPage()
                             case .profile(let profile):
-                                ProfilePage(profile: profile, vm: Self.container.profile())
+                                ProfilePage(profile: profile, vm:profileC)
                             case .username:
-                                UsernamePage(vm: Self.container.profile())
+                                UsernamePage(vm: profileC)
                             case .email:
-                                EmailPage(vm: Self.container.profile())
+                                EmailPage(vm: profileC)
                             case .emailCode(let newEmail):
                                 EmailCodePage(newEmail: newEmail, vm: Self.container.profile())
                             case .password:
-                                ChangePasswordPage(vm: Self.container.profile())
+                                ChangePasswordPage(vm: profileC)
+                            case .deleteAccount:
+                                DeleteAccountPage(vm: profileC)
                             case .themePage:
                                 ThemePage()
                             case .blockedUsers:
