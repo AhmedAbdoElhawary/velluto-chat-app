@@ -10,6 +10,7 @@ import VellutoKit
 
 struct SettingsPage: View {
     @State private var notifications: Bool = true
+    @State private var isSigningOut: Bool = false
     @State private var isDeleting: Bool = false
     @AppStorage(AppearanceKey.theme) private var theme: AppTheme = .automatic
     @Environment(AppRouter.self) private var router
@@ -26,7 +27,9 @@ struct SettingsPage: View {
                 }
 
                 SettingsGroup {
-                    SettingsRow(Strings.settingsStarred, icon: VImagePath.star)
+                    NavigationLink(value: HomeRoute.starred) {
+                        SettingsRow(Strings.settingsStarred, icon: VImagePath.star)
+                    }
 
                     SettingsRow(Strings.settingsNotifications, icon: VImagePath.bell) {
                         Toggle(isOn: $notifications) {
@@ -64,7 +67,9 @@ struct SettingsPage: View {
                 }
 
                 SettingsGroup {
-                    Button(action: signOut) {
+                    Button {
+                        isSigningOut = true
+                    } label: {
                         SettingsRow(Strings.settingsSignOut, icon: VImagePath.signOut){}
                     }
                     
@@ -95,6 +100,16 @@ struct SettingsPage: View {
                         .padding(.top, 10)
                 }
             }
+        }
+        .alert(Text(Strings.settingsSignOutTitle), isPresented: $isSigningOut) {
+            Button(role: .cancel) {} label: {
+                Text(Strings.cancel)
+            }
+            Button(role: .destructive, action: signOut) {
+                Text(Strings.settingsSignOut)
+            }
+        } message: {
+            Text(Strings.settingsSignOutMessage)
         }
         .alert(Text(Strings.settingsDeleteTitle), isPresented: $isDeleting) {
             Button(role: .cancel) {} label: {
