@@ -51,6 +51,7 @@ public enum VSize {
     public static let caretWidth: CGFloat = 2
     public static let caretHeight: CGFloat = 26
     public static let outline: CGFloat = 1
+    public static let quoteBar: CGFloat = 2
     public static let selectedOutline: CGFloat = 2
     public static let glowWidth: CGFloat = 420
     public static let glowHeight: CGFloat = 360
